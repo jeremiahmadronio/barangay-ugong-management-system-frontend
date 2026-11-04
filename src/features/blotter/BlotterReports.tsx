@@ -747,6 +747,7 @@ export const BlotterReports = () => {
         title={`${trendObj.granularityLabel} Case Filing Trend`}
         description={`Blotter cases filed per ${deltaObj.unit} within the applied date range — each point is that ${deltaObj.unit} alone, not a running total`}
         valueNoun="cases"
+        showHeaderIcon={false}
       />
 
       {/* Two Column Section: Donut Chart + Horizontal Bar Chart */}

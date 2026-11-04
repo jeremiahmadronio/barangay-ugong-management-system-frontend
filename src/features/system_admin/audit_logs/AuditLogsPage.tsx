@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   AlertTriangle,
-  Eye,
   Filter,
   Search,
   ShieldAlert,
@@ -13,7 +12,7 @@ import { StatsCards, type StatCard } from '@/components/ui/StatsCards'
 import { Avatar } from '@/components/ui/table/Avatar'
 import { Badge } from '@/components/ui/table/Badge'
 import { DataTable } from '@/components/ui/table/DataTable'
-import type { Column, RowAction } from '@/components/ui/table/types'
+import type { Column } from '@/components/ui/table/types'
 import { auditLogsService } from '@/config/api/audit_logs/audit_logs.service'
 import { formatDateTime, formatEnumLabel } from '@/utils/formatters'
 import type {
@@ -21,7 +20,6 @@ import type {
   AuditLogResponse,
   AuditLogStatsResponse,
 } from '@/config/api/audit_logs/audit_logs.types'
-import { AuditLogDetailsModal } from './components/AuditLogDetailsModal'
 
 interface AuditLogFilters {
   search: string
@@ -87,7 +85,6 @@ export function AuditLogsPage() {
   const [appliedFilters, setAppliedFilters] = useState<AuditLogFilters>(DEFAULT_FILTERS)
   const [currentPage, setCurrentPage] = useState(1)
   const [loading, setLoading] = useState(false)
-  const [selectedLog, setSelectedLog] = useState<AuditLogResponse | null>(null)
 
   const fetchStats = useCallback(async () => {
     try {
@@ -178,7 +175,7 @@ export function AuditLogsPage() {
           <div className="flex items-center gap-3">
             <Avatar name={row.userName || 'System'} />
             <div className="min-w-0">
-              <p className="font-semibold leading-tight text-slate-800">{row.userName || 'System'}</p>
+              <p className="font-medium leading-tight text-slate-800 text-sm">{row.userName || 'System'}</p>
               <p className="mt-0.5 text-xs leading-tight text-slate-400">
                 {formatEnumLabel(row.userRole) || 'System'}
               </p>
@@ -190,7 +187,7 @@ export function AuditLogsPage() {
         key: 'action',
         header: 'ACTION',
         render: (row) => (
-          <span className="font-semibold text-slate-800">
+          <span className="font-medium text-slate-800 text-sm">
             {formatEnumLabel(row.action) || '—'}
           </span>
         ),
@@ -199,7 +196,7 @@ export function AuditLogsPage() {
         key: 'module',
         header: 'MODULE',
         render: (row) => (
-          <span className="text-slate-600 font-medium text-xs">
+          <span className="text-slate-600 font-normal text-sm">
             {formatModuleLabel(row.module || 'SYSTEM')}
           </span>
         ),
@@ -208,7 +205,7 @@ export function AuditLogsPage() {
         key: 'timestamp',
         header: 'DATE & TIME',
         render: (row) => (
-          <span className="text-xs text-slate-500 font-medium whitespace-nowrap">
+          <span className="text-sm text-slate-600 font-normal whitespace-nowrap">
             {formatTimestamp(row.timestamp)}
           </span>
         ),
@@ -217,7 +214,7 @@ export function AuditLogsPage() {
         key: 'ipAddress',
         header: 'IP ADDRESS',
         render: (row) => (
-          <span className="font-mono text-xs text-slate-600">{row.ipAddress || '—'}</span>
+          <span className="text-sm font-normal text-slate-600 tabular-nums">{row.ipAddress || '—'}</span>
         ),
       },
       {
@@ -228,19 +225,6 @@ export function AuditLogsPage() {
             {formatEnumLabel(row.severity) || 'Info'}
           </Badge>
         ),
-      },
-    ],
-    []
-  )
-
-  const rowActions = useMemo<RowAction<AuditLogResponse>[]>(
-    () => [
-      {
-        id: 'view-audit-log',
-        label: 'View Details',
-        icon: Eye,
-        tone: 'default',
-        onClick: (row) => setSelectedLog(row),
       },
     ],
     []
@@ -293,7 +277,7 @@ export function AuditLogsPage() {
               value={draftFilters.search}
               onChange={(event) => setDraftFilters((prev) => ({ ...prev, search: event.target.value }))}
               placeholder="Search by user, role, action, module, or IP…"
-              className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-9 pr-3 text-xs text-slate-800 placeholder:text-slate-400 outline-none transition-all focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/10"
+              className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-9 pr-3 text-xs text-slate-800 placeholder:text-slate-400 outline-none transition-all focus:border-slate-400 focus:bg-white"
             />
           </div>
 
@@ -301,7 +285,7 @@ export function AuditLogsPage() {
             <select
               value={draftFilters.severity}
               onChange={(event) => setDraftFilters((prev) => ({ ...prev, severity: event.target.value }))}
-              className="h-9 w-full appearance-none rounded-xl border border-slate-200 bg-slate-50/50 px-3 text-xs font-medium text-slate-700 outline-none transition-all focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/10"
+              className="h-9 w-full appearance-none rounded-xl border border-slate-200 bg-slate-50/50 px-3 text-xs font-medium text-slate-700 outline-none transition-all focus:border-slate-400 focus:bg-white"
             >
               <option value="all">All Severities</option>
               <option value="INFO">Info</option>
@@ -315,7 +299,7 @@ export function AuditLogsPage() {
               type="date"
               value={draftFilters.fromDate}
               onChange={(event) => setDraftFilters((prev) => ({ ...prev, fromDate: event.target.value }))}
-              className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 text-xs font-medium text-slate-700 outline-none transition-all focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/10"
+              className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 text-xs font-medium text-slate-700 outline-none transition-all focus:border-slate-400 focus:bg-white"
             />
           </div>
 
@@ -324,13 +308,13 @@ export function AuditLogsPage() {
               type="date"
               value={draftFilters.toDate}
               onChange={(event) => setDraftFilters((prev) => ({ ...prev, toDate: event.target.value }))}
-              className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 text-xs font-medium text-slate-700 outline-none transition-all focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/10"
+              className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 text-xs font-medium text-slate-700 outline-none transition-all focus:border-slate-400 focus:bg-white"
             />
           </div>
 
           <button
             type="submit"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 text-xs font-semibold text-white shadow-xs transition-all hover:bg-blue-700 cursor-pointer"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 text-xs font-medium text-white shadow-xs transition-all hover:bg-blue-700 cursor-pointer"
           >
             <Filter size={14} />
             Apply
@@ -353,7 +337,6 @@ export function AuditLogsPage() {
         data={pageData.content}
         columns={columns}
         rowKey={(row) => row.id}
-        actions={rowActions}
         pageSize={5}
         serverPagination={{
           page: typeof pageData.number === 'number' && !Number.isNaN(pageData.number)
@@ -368,26 +351,8 @@ export function AuditLogsPage() {
             }
           },
         }}
-        header={(
-          <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="text-sm font-semibold text-slate-900">Audit Entry Registry</h2>
-              <p className="text-xs text-slate-500">
-                {loading
-                  ? 'Refreshing audit entries...'
-                  : `${pageData.totalElements} audit records matched your current filters.`}
-              </p>
-            </div>
-          </div>
-        )}
         emptyTitle="No audit logs found"
         emptyDescription="No audit entries matched your current filters. Try broadening the date range or search term."
-      />
-
-      <AuditLogDetailsModal
-        open={Boolean(selectedLog)}
-        auditLog={selectedLog}
-        onClose={() => setSelectedLog(null)}
       />
     </div>
   )

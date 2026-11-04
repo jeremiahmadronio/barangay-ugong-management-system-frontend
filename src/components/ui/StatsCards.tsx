@@ -84,25 +84,25 @@ function renderMetricSubtitle(card: StatCard) {
 
     if (rate > 0 || card.trendDirection === 'up' || card.trend === 'up') {
       return (
-        <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700 border border-emerald-200/60">
-          <TrendingUp size={13} className="shrink-0 text-emerald-600" />
-          <span>+{absRateStr}% {compLabel}</span>
+        <div className="mt-1.5 sm:mt-2.5 inline-flex items-center gap-1 sm:gap-1.5 rounded-md bg-emerald-50 px-1.5 py-0.5 sm:px-2 text-[10px] sm:text-xs font-semibold text-emerald-700 border border-emerald-200/60 max-w-full truncate">
+          <TrendingUp size={12} className="shrink-0 text-emerald-600 sm:w-3.5 sm:h-3.5" />
+          <span className="truncate">+{absRateStr}% {compLabel}</span>
         </div>
       )
     }
 
     if (rate < 0 || card.trendDirection === 'down' || card.trend === 'down') {
       return (
-        <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-md bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-700 border border-rose-200/60">
-          <TrendingDown size={13} className="shrink-0 text-rose-600" />
-          <span>-{absRateStr}% {compLabel}</span>
+        <div className="mt-1.5 sm:mt-2.5 inline-flex items-center gap-1 sm:gap-1.5 rounded-md bg-rose-50 px-1.5 py-0.5 sm:px-2 text-[10px] sm:text-xs font-semibold text-rose-700 border border-rose-200/60 max-w-full truncate">
+          <TrendingDown size={12} className="shrink-0 text-rose-600 sm:w-3.5 sm:h-3.5" />
+          <span className="truncate">-{absRateStr}% {compLabel}</span>
         </div>
       )
     }
 
     return (
-      <div className="mt-2.5 inline-flex items-center gap-1 rounded-md bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-600 border border-slate-200/60">
-        <span>0.0% {compLabel}</span>
+      <div className="mt-1.5 sm:mt-2.5 inline-flex items-center gap-1 rounded-md bg-slate-50 px-1.5 py-0.5 sm:px-2 text-[10px] sm:text-xs font-medium text-slate-600 border border-slate-200/60 max-w-full truncate">
+        <span className="truncate">0.0% {compLabel}</span>
       </div>
     )
   }
@@ -114,8 +114,8 @@ function renderMetricSubtitle(card: StatCard) {
     const details = card.ratioDetails ? ` ${card.ratioDetails}` : ''
 
     return (
-      <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700 border border-emerald-200/60">
-        <span>{rateStr}{label}{details}</span>
+      <div className="mt-1.5 sm:mt-2.5 inline-flex items-center gap-1 sm:gap-1.5 rounded-md bg-emerald-50 px-1.5 py-0.5 sm:px-2 text-[10px] sm:text-xs font-semibold text-emerald-700 border border-emerald-200/60 max-w-full truncate">
+        <span className="truncate">{rateStr}{label}{details}</span>
       </div>
     )
   }
@@ -134,8 +134,8 @@ function renderMetricSubtitle(card: StatCard) {
       .replace(/(\d+\.\d{2,})%/, (_, n) => `${formatNumber(parseFloat(n))}%`) // Format max 1 decimal
 
     return (
-      <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700 border border-emerald-200/60">
-        <span>{cleaned}</span>
+      <div className="mt-1.5 sm:mt-2.5 inline-flex items-center gap-1 sm:gap-1.5 rounded-md bg-emerald-50 px-1.5 py-0.5 sm:px-2 text-[10px] sm:text-xs font-semibold text-emerald-700 border border-emerald-200/60 max-w-full truncate">
+        <span className="truncate">{cleaned}</span>
       </div>
     )
   }
@@ -154,25 +154,25 @@ function renderMetricSubtitle(card: StatCard) {
 
       if (isPos && num > 0) {
         return (
-          <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700 border border-emerald-200/60">
-            <TrendingUp size={13} className="shrink-0 text-emerald-600" />
-            <span>+{formatNumber(Math.abs(num))}% {compStr}</span>
+          <div className="mt-1.5 sm:mt-2.5 inline-flex items-center gap-1 sm:gap-1.5 rounded-md bg-emerald-50 px-1.5 py-0.5 sm:px-2 text-[10px] sm:text-xs font-semibold text-emerald-700 border border-emerald-200/60 max-w-full truncate">
+            <TrendingUp size={12} className="shrink-0 text-emerald-600 sm:w-3.5 sm:h-3.5" />
+            <span className="truncate">+{formatNumber(Math.abs(num))}% {compStr}</span>
           </div>
         )
       }
 
       if (isNeg && num !== 0) {
         return (
-          <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-md bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-700 border border-rose-200/60">
-            <TrendingDown size={13} className="shrink-0 text-rose-600" />
-            <span>-{formatNumber(Math.abs(num))}% {compStr}</span>
+          <div className="mt-1.5 sm:mt-2.5 inline-flex items-center gap-1 sm:gap-1.5 rounded-md bg-rose-50 px-1.5 py-0.5 sm:px-2 text-[10px] sm:text-xs font-semibold text-rose-700 border border-rose-200/60 max-w-full truncate">
+            <TrendingDown size={12} className="shrink-0 text-rose-600 sm:w-3.5 sm:h-3.5" />
+            <span className="truncate">-{formatNumber(Math.abs(num))}% {compStr}</span>
           </div>
         )
       }
 
       return (
-        <div className="mt-2.5 inline-flex items-center gap-1 rounded-md bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-600 border border-slate-200/60">
-          <span>0.0% {compStr}</span>
+        <div className="mt-1.5 sm:mt-2.5 inline-flex items-center gap-1 rounded-md bg-slate-50 px-1.5 py-0.5 sm:px-2 text-[10px] sm:text-xs font-medium text-slate-600 border border-slate-200/60 max-w-full truncate">
+          <span className="truncate">0.0% {compStr}</span>
         </div>
       )
     }
@@ -180,8 +180,8 @@ function renderMetricSubtitle(card: StatCard) {
 
   // Static text indicator
   return (
-    <p className="mt-2.5 flex items-center gap-1 text-xs font-medium text-slate-500">
-      <span>{trimmed}</span>
+    <p className="mt-1 sm:mt-2 flex items-center gap-1 text-[10px] sm:text-xs font-medium text-slate-400 sm:text-slate-500 line-clamp-1 truncate">
+      <span className="truncate">{trimmed}</span>
     </p>
   )
 }
@@ -208,19 +208,19 @@ export function StatsCards({
   if (loading) {
     return (
       <div
-        className={`grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 ${className}`}
+        className={`grid grid-cols-2 gap-2.5 sm:gap-4 xl:grid-cols-4 ${className}`}
       >
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={i}
-            className="flex items-start justify-between rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs animate-pulse"
+            className="flex items-start justify-between rounded-2xl border border-slate-200/80 bg-white p-3 sm:p-4 shadow-2xs animate-pulse"
           >
-            <div className="space-y-2.5 w-full pr-4">
-              <div className="h-3.5 w-24 bg-slate-200/80 rounded-md" />
-              <div className="h-7 w-20 bg-slate-200/80 rounded-lg" />
-              <div className="h-3 w-32 bg-slate-100 rounded-md" />
+            <div className="space-y-1.5 sm:space-y-2.5 w-full pr-2 sm:pr-4">
+              <div className="h-3 w-16 sm:w-24 bg-slate-200/80 rounded-md" />
+              <div className="h-5 sm:h-7 w-12 sm:w-20 bg-slate-200/80 rounded-lg" />
+              <div className="h-2.5 sm:h-3 w-20 sm:w-32 bg-slate-100 rounded-md" />
             </div>
-            <div className="h-10 w-10 shrink-0 bg-slate-100 rounded-xl" />
+            <div className="h-8 w-8 sm:h-10 sm:w-10 shrink-0 bg-slate-100 rounded-lg sm:rounded-xl" />
           </div>
         ))}
       </div>
@@ -242,7 +242,7 @@ export function StatsCards({
 
   return (
     <div
-      className={`grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 ${className}`}
+      className={`grid grid-cols-2 gap-2.5 sm:gap-4 xl:grid-cols-4 ${className}`}
     >
       {list.map((card, idx) => {
         const Icon = card.icon
@@ -251,17 +251,22 @@ export function StatsCards({
         return (
           <div
             key={`${card.id || cardTitle || 'stat'}-${idx}`}
-            className="group flex items-start justify-between rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+            className="group flex items-start justify-between rounded-2xl border border-slate-200/80 bg-white p-3 sm:p-4 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
           >
-            <div className="min-w-0">
-              <p className="text-xs font-medium text-slate-500">{cardTitle}</p>
+            <div className="min-w-0 flex-1">
               <p
-                className={`mt-1 font-bold tracking-tight text-slate-900 leading-tight ${
+                className="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wide truncate"
+                title={cardTitle}
+              >
+                {cardTitle}
+              </p>
+              <p
+                className={`mt-0.5 sm:mt-1 font-bold tracking-tight text-slate-900 leading-tight ${
                   String(card.value).length > 20
-                    ? 'text-sm font-semibold line-clamp-2'
+                    ? 'text-xs sm:text-sm font-semibold line-clamp-2'
                     : String(card.value).length > 12
-                    ? 'text-lg font-bold'
-                    : 'text-2xl font-bold'
+                    ? 'text-base sm:text-lg font-bold'
+                    : 'text-xl sm:text-2xl font-bold'
                 }`}
                 title={String(card.value)}
               >
@@ -271,11 +276,12 @@ export function StatsCards({
             </div>
             {Icon && (
               <div
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                className={`flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg sm:rounded-xl ml-1.5 sm:ml-2 ${
                   TONES[card.tone ?? 'indigo']
                 }`}
               >
-                <Icon size={18} />
+                <Icon size={16} className="sm:hidden" />
+                <Icon size={18} className="hidden sm:block" />
               </div>
             )}
           </div>

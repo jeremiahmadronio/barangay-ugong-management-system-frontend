@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Search, Check, AlertCircle, Loader2, CheckCircle2, XCircle } from 'lucide-react'
+import { useEffect, useMemo, useState, useRef } from 'react'
+import { Search, Check, AlertCircle, Loader2, CheckCircle2, XCircle, ChevronDown } from 'lucide-react'
 import { FormModal } from '@/components/ui/FormModal'
 import { FormSection } from '@/components/ui/FormSection'
 import { sharedService } from '@/config/api/shared_api/shared.service'
@@ -28,25 +28,25 @@ function formatDepartmentDisplayLabel(rawName: string): string {
   const upper = rawName.trim().toUpperCase()
 
   if (upper === 'BCPC' || upper.includes('COUNCIL FOR THE PROTECTION OF CHILDREN')) {
-    return 'BCPC (Council for the Protection of Children)'
+    return 'BCPC Desk'
   }
   if (upper === 'CLEARANCE' || upper.includes('BARANGAY CLEARANCE')) {
-    return 'Barangay Clearance & Certification'
+    return 'Barangay Clearance'
   }
   if (upper === 'BLOTTER' || upper.includes('BLOTTER MANAGEMENT')) {
     return 'Blotter Management'
   }
   if (upper === 'FTJS' || upper.includes('FIRST TIME JOB SEEKERS')) {
-    return 'FTJS (First Time Job Seekers)'
+    return 'FTJS Desk'
   }
   if (upper === 'LUPON' || upper.includes('LUPONG TAGAPAMAYAPA')) {
     return 'Lupong Tagapamayapa'
   }
   if (upper === 'KAPITANA' || upper.includes('PUNONG') || upper.includes('BARANGAY CAPTAIN')) {
-    return 'Office of the Barangay Captain'
+    return 'Office of the Captain'
   }
   if (upper === 'VAWC' || upper.includes('VIOLENCE AGAINST WOMEN')) {
-    return 'VAWC (Violence Against Women and Children)'
+    return 'VAWC Desk'
   }
 
   return rawName
@@ -83,6 +83,8 @@ export function CreateUserAccountModal({
   const [isEmailAvailable, setIsEmailAvailable] = useState(false)
 
   const [selectedDepartmentId, setSelectedDepartmentId] = useState<string | number>('')
+  const [isDeptDropdownOpen, setIsDeptDropdownOpen] = useState(false)
+  const deptDropdownRef = useRef<HTMLDivElement>(null)
   const [selectedPermissionIds, setSelectedPermissionIds] = useState<(string | number)[]>([])
   const [activateImmediately, setActivateImmediately] = useState(true)
 
@@ -218,7 +220,20 @@ export function CreateUserAccountModal({
     setSelectedDepartmentId('')
     setSelectedPermissionIds([])
     setActivateImmediately(true)
+    setIsDeptDropdownOpen(false)
   }, [open])
+
+  // Close department dropdown on outside click
+  useEffect(() => {
+    if (!isDeptDropdownOpen) return
+    const handleClickOutside = (e: MouseEvent) => {
+      if (deptDropdownRef.current && !deptDropdownRef.current.contains(e.target as Node)) {
+        setIsDeptDropdownOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [isDeptDropdownOpen])
 
   // ─── Department Specific Permission Mapping ──────────────────────────────
   const filteredPermissions = useMemo(() => {
@@ -634,29 +649,72 @@ export function CreateUserAccountModal({
         {/* Access Setup */}
         <FormSection title="ACCESS SETUP">
           <div className="space-y-4">
-            <div>
+            <div className="relative" ref={deptDropdownRef}>
               <label className="block text-sm font-medium text-slate-700">
                 Departments <span className="text-rose-500">*</span>
               </label>
-              <select
-                required
-                value={selectedDepartmentId}
-                onChange={(e) => {
-                  const newDeptId = e.target.value
-                  setSelectedDepartmentId(newDeptId)
-                  setSelectedPermissionIds([])
-                }}
-                className={inputClassName}
+
+              {/* Custom Dropdown Trigger Button */}
+              <button
+                type="button"
+                onClick={() => setIsDeptDropdownOpen((prev) => !prev)}
+                className={`${inputClassName} flex items-center justify-between text-left cursor-pointer`}
               >
-                <option value="">
-                  {isLoadingDropdowns ? 'Loading departments...' : 'Select a department'}
-                </option>
-                {userDepartments.map((dept) => (
-                  <option key={dept.id} value={dept.id}>
-                    {formatDepartmentDisplayLabel(dept.name)}
-                  </option>
-                ))}
-              </select>
+                <span
+                  className={`truncate text-xs sm:text-sm ${
+                    selectedDepartmentId ? 'text-slate-900 font-medium' : 'text-slate-400'
+                  }`}
+                >
+                  {isLoadingDropdowns
+                    ? 'Loading departments...'
+                    : (() => {
+                        const dept = userDepartments.find(
+                          (d) => String(d.id) === String(selectedDepartmentId)
+                        )
+                        return dept ? formatDepartmentDisplayLabel(dept.name) : 'Select a department'
+                      })()}
+                </span>
+                <ChevronDown
+                  size={16}
+                  className={`text-slate-400 shrink-0 ml-2 transition-transform duration-150 ${
+                    isDeptDropdownOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {/* Custom Dropdown Menu (Strictly bounded to left-0 right-0 of container) */}
+              {isDeptDropdownOpen && (
+                <div className="absolute left-0 right-0 z-30 mt-1 max-h-52 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1 shadow-xl">
+                  {userDepartments.length === 0 ? (
+                    <div className="px-3 py-2 text-xs text-slate-400">
+                      {isLoadingDropdowns ? 'Loading...' : 'No departments available'}
+                    </div>
+                  ) : (
+                    userDepartments.map((dept) => {
+                      const isSelected = String(dept.id) === String(selectedDepartmentId)
+                      return (
+                        <button
+                          key={dept.id}
+                          type="button"
+                          onClick={() => {
+                            setSelectedDepartmentId(dept.id)
+                            setSelectedPermissionIds([])
+                            setIsDeptDropdownOpen(false)
+                          }}
+                          className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs sm:text-sm transition-colors cursor-pointer ${
+                            isSelected
+                              ? 'bg-blue-50 text-blue-700 font-semibold'
+                              : 'text-slate-700 hover:bg-slate-100'
+                          }`}
+                        >
+                          <span className="truncate">{formatDepartmentDisplayLabel(dept.name)}</span>
+                          {isSelected && <Check size={14} className="text-blue-600 shrink-0 ml-2" />}
+                        </button>
+                      )
+                    })
+                  )}
+                </div>
+              )}
             </div>
 
             <div>

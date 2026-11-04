@@ -42,7 +42,7 @@ export function DetailCaseHistoryCard({ items, onViewRecord }: DetailCaseHistory
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-sm font-bold text-slate-900">{item.caseNo}</span>
                   {item.isPast && <Badge tone="slate">PAST RECORD</Badge>}
-                  {item.isLatestActive && <Badge tone="violet">LATEST ACTIVE CASE</Badge>}
+                  {item.isLatestActive && <Badge tone="emerald">LATEST ACTIVE CASE</Badge>}
 
                 </div>
                 <p className="text-xs text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-1">

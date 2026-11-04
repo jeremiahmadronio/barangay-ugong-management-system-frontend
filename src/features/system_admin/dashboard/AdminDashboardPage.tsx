@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { StatsCards, type StatCard } from '@/components/ui/StatsCards'
 import {
   Users,
   UserCheck,
@@ -119,6 +120,41 @@ export function AdminDashboardPage() {
     recentActions: [],
   }
 
+  const statCards: StatCard[] = [
+    {
+      id: 'total-users',
+      label: 'Total Users',
+      value: stats.totalUsers,
+      hint: 'All registered system accounts',
+      icon: Users,
+      tone: 'indigo',
+    },
+    {
+      id: 'total-residents',
+      label: 'Total Residents',
+      value: stats.totalResidents,
+      hint: 'All registered resident records',
+      icon: UserCheck,
+      tone: 'emerald',
+    },
+    {
+      id: 'total-officers',
+      label: 'Total Officers',
+      value: stats.totalOfficers,
+      hint: 'All registered barangay officers',
+      icon: ShieldCheck,
+      tone: 'amber',
+    },
+    {
+      id: 'total-audits',
+      label: 'Total Audit Entries',
+      value: stats.totalAuditEntries.toLocaleString(),
+      hint: 'All logged system audit events',
+      icon: FileText,
+      tone: 'slate',
+    },
+  ]
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -136,81 +172,18 @@ export function AdminDashboardPage() {
       </div>
 
       {/* 1. Top KPI Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {/* Total Users */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs flex items-start justify-between">
-          <div>
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
-              Total Users
-            </p>
-            <p className="text-3xl font-bold text-slate-900 mt-2">{stats.totalUsers}</p>
-            <p className="text-xs text-slate-400 mt-1">All registered system accounts</p>
-          </div>
-          <div className="p-3 bg-slate-100/80 text-slate-600 rounded-xl">
-            <Users size={22} />
-          </div>
-        </div>
-
-        {/* Total Residents */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs flex items-start justify-between">
-          <div>
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
-              Total Residents
-            </p>
-            <p className="text-3xl font-bold text-slate-900 mt-2">{stats.totalResidents}</p>
-            <p className="text-xs text-slate-400 mt-1">All registered resident records</p>
-          </div>
-          <div className="p-3 bg-slate-100/80 text-slate-600 rounded-xl">
-            <UserCheck size={22} />
-          </div>
-        </div>
-
-        {/* Total Officers */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs flex items-start justify-between">
-          <div>
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
-              Total Officers
-            </p>
-            <p className="text-3xl font-bold text-slate-900 mt-2">{stats.totalOfficers}</p>
-            <p className="text-xs text-slate-400 mt-1 leading-tight">
-              All registered barangay officers
-            </p>
-          </div>
-          <div className="p-3 bg-slate-100/80 text-slate-600 rounded-xl">
-            <ShieldCheck size={22} />
-          </div>
-        </div>
-
-        {/* Total Audit Entries */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs flex items-start justify-between">
-          <div>
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
-              Total Audit Entries
-            </p>
-            <p className="text-3xl font-bold text-slate-900 mt-2">
-              {stats.totalAuditEntries.toLocaleString()}
-            </p>
-            <p className="text-xs text-slate-400 mt-1">All logged system audit events</p>
-          </div>
-          <div className="p-3 bg-slate-100/80 text-slate-600 rounded-xl">
-            <FileText size={22} />
-          </div>
-        </div>
-      </div>
+      <StatsCards cards={statCards} />
 
       {/* 2. Middle Section: Registration & Account Growth (Left) & System Health (Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Column: Registration & Account Growth (7 Cols) */}
         <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <TrendingUp className="h-5 w-5 text-blue-600" />
-              <div>
-                <h2 className="text-base font-bold text-slate-900">Registration & Account Growth</h2>
-                <p className="text-xs text-slate-500">
-                  Monthly new registrations of residents & system accounts
-                </p>
-              </div>
+            <div>
+              <h2 className="text-base font-bold text-slate-900">Registration & Account Growth</h2>
+              <p className="text-xs text-slate-500">
+                Monthly new registrations of residents & system accounts
+              </p>
             </div>
             <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
               Last 6 Months
@@ -338,10 +311,7 @@ export function AdminDashboardPage() {
         {/* Recent System Actions (7 Cols) */}
         <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <div className="flex items-center gap-2">
-              <Activity className="h-5 w-5 text-blue-600" />
-              <h2 className="text-base font-bold text-slate-900">Recent System Actions</h2>
-            </div>
+            <h2 className="text-base font-bold text-slate-900">Recent System Actions</h2>
             <button
               onClick={() => navigate('/audit-logs')}
               className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1 cursor-pointer"
@@ -479,21 +449,7 @@ function AdminDashboardSkeleton({ isSystemAdmin }: { isSystemAdmin: boolean }) {
       </div>
 
       {/* 1. Top 4 KPI Stats Cards Skeleton */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <div
-            key={i}
-            className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs flex items-start justify-between animate-pulse"
-          >
-            <div className="space-y-2.5 w-full pr-4">
-              <div className="h-3 w-24 bg-slate-200/80 rounded-md" />
-              <div className="h-7 w-16 bg-slate-200/80 rounded-lg" />
-              <div className="h-2.5 w-32 bg-slate-100 rounded-md" />
-            </div>
-            <div className="h-10 w-10 shrink-0 bg-slate-100 rounded-xl" />
-          </div>
-        ))}
-      </div>
+      <StatsCards loading={true} />
 
       {/* 2. Middle Row: Chart (7 Cols) & System Health (5 Cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

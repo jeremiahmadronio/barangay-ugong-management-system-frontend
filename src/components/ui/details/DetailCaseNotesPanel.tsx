@@ -88,6 +88,11 @@ export function DetailCaseNotesPanel({
   const [error, setError] = useState<string | null>(null)
   const [fetchError, setFetchError] = useState<string | null>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const onFetchNotesRef = useRef(onFetchNotes)
+  const onNotesCountChangeRef = useRef(onNotesCountChange)
+
+  onFetchNotesRef.current = onFetchNotes
+  onNotesCountChangeRef.current = onNotesCountChange
 
   // Fetch DB case notes if caseId is provided
   const fetchNotes = useCallback(async () => {
@@ -99,8 +104,8 @@ export function DetailCaseNotesPanel({
     setDbNotes([])
     setFetchError(null)
     try {
-      if (onFetchNotes) {
-        setDbNotes(await onFetchNotes(caseId))
+      if (onFetchNotesRef.current) {
+        setDbNotes(await onFetchNotesRef.current(caseId))
       } else {
         setDbNotes(await blotterService.getCaseNotes(caseId))
       }
@@ -111,7 +116,7 @@ export function DetailCaseNotesPanel({
     } finally {
       setIsLoading(false)
     }
-  }, [caseId, onFetchNotes])
+  }, [caseId])
 
   useEffect(() => {
     fetchNotes()
@@ -131,8 +136,8 @@ export function DetailCaseNotesPanel({
 
   // Update total count up to parent if needed
   useEffect(() => {
-    onNotesCountChange?.(allNotes.length)
-  }, [allNotes.length, onNotesCountChange])
+    onNotesCountChangeRef.current?.(allNotes.length)
+  }, [allNotes.length])
 
   const handleOpenAddForm = () => {
     if (isReadOnly) return

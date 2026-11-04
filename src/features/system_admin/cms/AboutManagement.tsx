@@ -24,17 +24,17 @@ const SectionHeader = ({
   onCancel: () => void;
   onSave: () => void;
 }) => (
-  <div className="flex justify-between items-center mb-6 pb-3 border-b border-slate-100">
+  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-3.5 border-b border-slate-100">
     <div>
-      <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wide">{title}</h3>
+      <h3 className="text-base font-medium text-slate-900">{title}</h3>
       {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
     </div>
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2 shrink-0">
       {!isEditing ? (
         <button
           type="button"
           onClick={onEdit}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 text-slate-700 text-xs font-medium rounded-lg hover:bg-slate-50 transition-colors cursor-pointer"
         >
           <Pencil className="w-3.5 h-3.5" /> Edit
         </button>
@@ -44,7 +44,7 @@ const SectionHeader = ({
             type="button"
             onClick={onCancel}
             disabled={saving}
-            className="px-3 py-1.5 bg-white border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg hover:bg-slate-50 transition-colors disabled:opacity-50 cursor-pointer"
+            className="px-3 py-1.5 bg-white border border-slate-200 text-slate-700 text-xs font-medium rounded-lg hover:bg-slate-50 transition-colors disabled:opacity-50 cursor-pointer"
           >
             Cancel
           </button>
@@ -52,7 +52,7 @@ const SectionHeader = ({
             type="button"
             onClick={onSave}
             disabled={saving}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-lg transition-colors disabled:opacity-50 cursor-pointer"
           >
             <Save className="w-3.5 h-3.5" />
             {saving ? "Saving..." : "Save Changes"}
@@ -69,8 +69,8 @@ const CharCount = ({ value, max, min }: { value?: string; max: number; min?: num
   const isUnder = min !== undefined && len > 0 && len < min;
   return (
     <span
-      className={`text-[11px] font-medium font-mono ${
-        isOver ? "text-rose-500 font-bold" : isUnder ? "text-amber-500" : "text-slate-400"
+      className={`text-[11px] font-normal ${
+        isOver ? "text-rose-500 font-medium" : isUnder ? "text-amber-500" : "text-slate-400"
       }`}
     >
       {len}/{max}
@@ -81,7 +81,7 @@ const CharCount = ({ value, max, min }: { value?: string; max: number; min?: num
 const FieldError = ({ error }: { error?: string }) => {
   if (!error) return null;
   return (
-    <p className="mt-1 text-xs text-rose-500 font-medium">
+    <p className="mt-1.5 text-xs text-rose-600 font-normal">
       {error}
     </p>
   );
@@ -759,8 +759,10 @@ export const AboutManagement = () => {
   };
 
   const inputClass = (hasError = false) =>
-    `w-full px-3 py-2 text-sm border rounded-lg outline-none bg-white text-slate-800 placeholder:text-slate-400 transition-colors ${
-      hasError ? "border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20" : "border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+    `mt-1.5 w-full px-3.5 py-2.5 text-sm border rounded-lg outline-none bg-white text-slate-800 placeholder:text-slate-400 transition-colors ${
+      hasError
+        ? "border-rose-400 bg-rose-50/20 focus:border-rose-500"
+        : "border-slate-300 focus:border-slate-400 focus:bg-slate-50/40"
     }`;
 
   if (loading) {
@@ -808,9 +810,9 @@ export const AboutManagement = () => {
             {statsData.map((stat, i) => {
               const stErr = statsErrors[i];
               return (
-                <div key={i} className="border border-slate-300 rounded-xl p-4 text-center bg-slate-50/70 shadow-2xs space-y-2">
+                <div key={i} className="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Stat #{i + 1}</span>
+                    <span className="text-xs font-medium text-slate-500">Stat #{i + 1}</span>
                     <CharCount value={stat.value} max={LIMITS.stats.value.max} />
                   </div>
                   <input
@@ -823,14 +825,14 @@ export const AboutManagement = () => {
                       d[i] = { ...d[i], value: e.target.value };
                       setStatsData(d);
                     }}
-                    className={`w-full text-center text-lg font-bold text-slate-900 bg-white border rounded-lg px-2 py-1 outline-none ${
-                      stErr?.value ? "border-rose-400" : "border-slate-300 focus:border-blue-500"
+                    className={`w-full text-center text-base font-semibold text-slate-900 bg-white border rounded-lg px-2.5 py-1.5 outline-none ${
+                      stErr?.value ? "border-rose-400" : "border-slate-300 focus:border-slate-400"
                     }`}
                   />
                   <FieldError error={stErr?.value} />
 
                   <div className="flex items-center justify-between pt-1">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Label</span>
+                    <span className="text-xs font-medium text-slate-500">Label</span>
                     <CharCount value={stat.label} max={LIMITS.stats.label.max} min={LIMITS.stats.label.min} />
                   </div>
                   <input
@@ -843,8 +845,8 @@ export const AboutManagement = () => {
                       d[i] = { ...d[i], label: e.target.value };
                       setStatsData(d);
                     }}
-                    className={`w-full text-center text-xs font-semibold text-slate-700 bg-white border rounded-lg px-2 py-1 outline-none ${
-                      stErr?.label ? "border-rose-400" : "border-slate-300 focus:border-blue-500"
+                    className={`w-full text-center text-xs font-normal text-slate-700 bg-white border rounded-lg px-2.5 py-1.5 outline-none ${
+                      stErr?.label ? "border-rose-400" : "border-slate-300 focus:border-slate-400"
                     }`}
                   />
                   <FieldError error={stErr?.label} />
@@ -855,9 +857,9 @@ export const AboutManagement = () => {
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {statsData.map((stat, i) => (
-              <div key={i} className="border border-slate-100 bg-slate-50/50 rounded-xl p-4 text-center">
-                <div className="text-2xl font-bold text-slate-900">{stat.value}</div>
-                <div className="text-xs text-slate-500 font-medium mt-1">{stat.label}</div>
+              <div key={i} className="border border-slate-200/80 bg-slate-50/50 rounded-xl p-4 text-center">
+                <div className="text-xl font-semibold text-slate-900">{stat.value}</div>
+                <div className="text-xs text-slate-500 font-normal mt-1">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -876,11 +878,11 @@ export const AboutManagement = () => {
           onSave={handleSaveVisionMission}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Vision */}
-          <div className="p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+          <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-bold text-blue-600 uppercase tracking-wider">Vision Statement <span className="text-rose-500">*</span></h4>
+              <h4 className="text-sm font-medium text-slate-800">Vision Statement <span className="text-rose-500">*</span></h4>
               {isEditingVisionMission && (
                 <CharCount value={aboutSectionData.visionMission.vision} max={LIMITS.vision.max} min={LIMITS.vision.min} />
               )}
@@ -904,15 +906,15 @@ export const AboutManagement = () => {
               </>
             ) : (
               <p className="text-xs text-slate-600 leading-relaxed whitespace-pre-wrap">
-                {aboutSectionData.visionMission.vision || <span className="text-slate-400 italic">No vision statement set.</span>}
+                {aboutSectionData.visionMission.vision || <span className="text-slate-400">No vision statement set.</span>}
               </p>
             )}
           </div>
 
           {/* Mission */}
-          <div className="p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+          <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-bold text-emerald-600 uppercase tracking-wider">Mission Statement <span className="text-rose-500">*</span></h4>
+              <h4 className="text-sm font-medium text-slate-800">Mission Statement <span className="text-rose-500">*</span></h4>
               {isEditingVisionMission && (
                 <CharCount value={aboutSectionData.visionMission.mission} max={LIMITS.mission.max} min={LIMITS.mission.min} />
               )}
@@ -936,7 +938,7 @@ export const AboutManagement = () => {
               </>
             ) : (
               <p className="text-xs text-slate-600 leading-relaxed whitespace-pre-wrap">
-                {aboutSectionData.visionMission.mission || <span className="text-slate-400 italic">No mission statement set.</span>}
+                {aboutSectionData.visionMission.mission || <span className="text-slate-400">No mission statement set.</span>}
               </p>
             )}
           </div>
@@ -959,19 +961,12 @@ export const AboutManagement = () => {
           {/* History Image & Title/Description Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
             {/* Image Preview & Upload */}
-            <div className="border border-slate-200 rounded-xl p-4 bg-slate-50/60 space-y-3">
-              <div className="flex items-center justify-between">
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-                  Community Photo
-                </label>
-                {aboutSectionData.history.imageUrl && (
-                  <span className="text-[10px] bg-emerald-50 text-emerald-700 font-semibold px-2 py-0.5 rounded-full border border-emerald-200">
-                    Uploaded
-                  </span>
-                )}
-              </div>
+            <div className="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-3">
+              <label className="block text-sm font-medium text-slate-700">
+                Community Photo
+              </label>
 
-              <div className="w-full h-44 rounded-lg overflow-hidden border border-slate-200 bg-white flex items-center justify-center relative shadow-2xs">
+              <div className="w-full h-44 rounded-lg overflow-hidden border border-slate-200 bg-white flex items-center justify-center relative">
                 {aboutSectionData.history.imageUrl ? (
                   <img
                     src={sharedService.resolveAssetUrl(aboutSectionData.history.imageUrl)}
@@ -983,9 +978,9 @@ export const AboutManagement = () => {
                   />
                 ) : (
                   <div className="flex flex-col items-center justify-center text-slate-400 p-4 text-center">
-                    <ImageIcon className="w-8 h-8 mb-1 text-slate-300" />
-                    <span className="text-xs font-medium">Default Photo in use</span>
-                    <span className="text-[10px] text-slate-400">Upload a custom image to replace</span>
+                    <ImageIcon className="w-7 h-7 mb-1 text-slate-300" />
+                    <span className="text-xs font-medium">Default photo in use</span>
+                    <span className="text-[11px] text-slate-400">Upload a custom image to replace</span>
                   </div>
                 )}
               </div>
@@ -1004,7 +999,7 @@ export const AboutManagement = () => {
                       type="button"
                       disabled={uploadingHistoryImage}
                       onClick={() => historyFileInputRef.current?.click()}
-                      className="flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold rounded-lg hover:bg-blue-100 transition-colors cursor-pointer disabled:opacity-50"
+                      className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-white border border-slate-300 text-slate-700 text-xs font-medium rounded-lg hover:bg-slate-50 transition-colors cursor-pointer disabled:opacity-50"
                     >
                       <Upload className="w-3.5 h-3.5" />
                       {uploadingHistoryImage ? "Uploading..." : "Upload Photo"}
@@ -1018,14 +1013,14 @@ export const AboutManagement = () => {
                             history: { ...prev.history, imageUrl: "" },
                           }))
                         }
-                        className="px-2.5 py-1.5 text-xs text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-lg transition-colors cursor-pointer"
+                        className="px-3 py-2 text-xs text-slate-600 hover:text-rose-600 hover:bg-rose-50 bg-white border border-slate-200 hover:border-rose-200 rounded-lg transition-colors cursor-pointer"
                         title="Reset to default image"
                       >
                         Reset
                       </button>
                     )}
                   </div>
-                  <p className="text-[10px] text-slate-400 text-center">PNG, JPG, or WEBP up to 5MB</p>
+                  <p className="text-[11px] text-slate-400 text-center">PNG, JPG, or WEBP up to 5MB</p>
                 </div>
               )}
             </div>
@@ -1033,8 +1028,8 @@ export const AboutManagement = () => {
             {/* Title & Description Fields */}
             <div className="lg:col-span-2 space-y-4">
               <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider">
+                <div className="flex items-center justify-between">
+                  <label className="block text-sm font-medium text-slate-700">
                     History Title <span className="text-rose-500">*</span>
                   </label>
                   {isEditingHistory && (
@@ -1059,13 +1054,13 @@ export const AboutManagement = () => {
                     <FieldError error={historyErrors.title} />
                   </>
                 ) : (
-                  <h4 className="text-sm font-bold text-slate-900">{aboutSectionData.history.title}</h4>
+                  <h4 className="mt-1 text-sm font-medium text-slate-800">{aboutSectionData.history.title}</h4>
                 )}
               </div>
 
               <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider">
+                <div className="flex items-center justify-between">
+                  <label className="block text-sm font-medium text-slate-700">
                     History Narrative Description <span className="text-rose-500">*</span>
                   </label>
                   {isEditingHistory && (
@@ -1090,7 +1085,7 @@ export const AboutManagement = () => {
                     <FieldError error={historyErrors.description} />
                   </>
                 ) : (
-                  <p className="text-xs text-slate-600 leading-relaxed whitespace-pre-wrap">{aboutSectionData.history.description}</p>
+                  <p className="mt-1 text-xs text-slate-600 leading-relaxed whitespace-pre-wrap">{aboutSectionData.history.description}</p>
                 )}
               </div>
             </div>
@@ -1099,9 +1094,9 @@ export const AboutManagement = () => {
           {/* Timeline Milestones */}
           <div className="pt-4 border-t border-slate-100 space-y-3">
             <div className="flex items-center justify-between">
-              <h5 className="text-xs font-bold text-slate-700 uppercase tracking-wider">Historical Timeline Milestones</h5>
+              <h5 className="text-sm font-medium text-slate-700">Historical Timeline Milestones</h5>
               {isEditingHistory && (
-                <span className="text-[11px] text-slate-400">Pairs of Year & milestone description</span>
+                <span className="text-xs text-slate-400">Year & milestone description</span>
               )}
             </div>
 
@@ -1110,15 +1105,15 @@ export const AboutManagement = () => {
                 const tlErr = historyErrors.timeline?.[idx];
                 return (
                   <div key={idx} className="space-y-1">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2.5">
                       {isEditingHistory ? (
                         <>
                           <input
                             type="text"
                             placeholder="Year"
                             maxLength={LIMITS.history.year.max}
-                            className={`w-28 px-3 py-1.5 text-xs font-bold border rounded-lg outline-none bg-white font-mono ${
-                              tlErr?.year ? "border-rose-400" : "border-slate-300 focus:border-blue-500"
+                            className={`w-24 px-3 py-2 text-sm border rounded-lg outline-none bg-white text-slate-800 ${
+                              tlErr?.year ? "border-rose-400" : "border-slate-300 focus:border-slate-400"
                             }`}
                             value={item.year}
                             onChange={(e) => {
@@ -1134,8 +1129,8 @@ export const AboutManagement = () => {
                             type="text"
                             placeholder="Milestone description..."
                             maxLength={LIMITS.history.text.max}
-                            className={`flex-1 px-3 py-1.5 text-xs border rounded-lg outline-none bg-white ${
-                              tlErr?.text ? "border-rose-400" : "border-slate-300 focus:border-blue-500"
+                            className={`flex-1 px-3 py-2 text-sm border rounded-lg outline-none bg-white text-slate-800 ${
+                              tlErr?.text ? "border-rose-400" : "border-slate-300 focus:border-slate-400"
                             }`}
                             value={item.text}
                             onChange={(e) => {
@@ -1157,21 +1152,21 @@ export const AboutManagement = () => {
                                 history: { ...p.history, timeline: next },
                               }));
                             }}
-                            className="p-1 text-slate-400 hover:text-rose-500 transition-colors cursor-pointer"
+                            className="p-1.5 text-slate-400 hover:text-rose-600 transition-colors cursor-pointer"
                             title="Delete milestone"
                           >
-                            <Trash2 className="w-4 h-4" />
+                            <X className="w-4 h-4" />
                           </button>
                         </>
                       ) : (
                         <div className="flex items-start gap-3 py-1 text-xs">
-                          <span className="font-bold text-blue-600 font-mono w-16 shrink-0">{item.year}</span>
+                          <span className="font-medium text-blue-600 w-14 shrink-0">{item.year}</span>
                           <span className="text-slate-600">{item.text}</span>
                         </div>
                       )}
                     </div>
                     {isEditingHistory && (tlErr?.year || tlErr?.text) && (
-                      <p className="text-[11px] text-rose-500 font-medium pl-1">
+                      <p className="text-xs text-rose-600 pl-1">
                         {tlErr?.year || tlErr?.text}
                       </p>
                     )}
@@ -1189,9 +1184,9 @@ export const AboutManagement = () => {
                       history: { ...p.history, timeline: next },
                     }));
                   }}
-                  className="flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700 cursor-pointer pt-2"
+                  className="text-xs font-medium text-blue-600 hover:underline cursor-pointer pt-1"
                 >
-                  <Plus className="w-3.5 h-3.5" /> Add timeline milestone
+                  Add timeline milestone
                 </button>
               )}
             </div>
@@ -1213,8 +1208,8 @@ export const AboutManagement = () => {
 
         <div className="space-y-4">
           <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider">
+            <div className="flex items-center justify-between">
+              <label className="block text-sm font-medium text-slate-700">
                 Purpose Section Title <span className="text-rose-500">*</span>
               </label>
               {isEditingPurpose && (
@@ -1239,15 +1234,15 @@ export const AboutManagement = () => {
                 <FieldError error={purposeErrors.title} />
               </>
             ) : (
-              <h4 className="text-sm font-bold text-slate-900">{aboutSectionData.purpose.title}</h4>
+              <h4 className="mt-1 text-sm font-medium text-slate-800">{aboutSectionData.purpose.title}</h4>
             )}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider">
-                  Primary Statement (Description 1) <span className="text-rose-500">*</span>
+              <div className="flex items-center justify-between">
+                <label className="block text-sm font-medium text-slate-700">
+                  Primary Statement <span className="text-rose-500">*</span>
                 </label>
                 {isEditingPurpose && (
                   <CharCount value={aboutSectionData.purpose.description1} max={LIMITS.purpose.description1.max} min={LIMITS.purpose.description1.min} />
@@ -1271,14 +1266,14 @@ export const AboutManagement = () => {
                   <FieldError error={purposeErrors.description1} />
                 </>
               ) : (
-                <p className="text-xs text-slate-600 leading-relaxed whitespace-pre-wrap">{aboutSectionData.purpose.description1}</p>
+                <p className="mt-1 text-xs text-slate-600 leading-relaxed whitespace-pre-wrap">{aboutSectionData.purpose.description1}</p>
               )}
             </div>
 
             <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider">
-                  Callout Statement (Description 2) <span className="text-rose-500">*</span>
+              <div className="flex items-center justify-between">
+                <label className="block text-sm font-medium text-slate-700">
+                  Callout Statement <span className="text-rose-500">*</span>
                 </label>
                 {isEditingPurpose && (
                   <CharCount value={aboutSectionData.purpose.description2} max={LIMITS.purpose.description2.max} min={LIMITS.purpose.description2.min} />
@@ -1302,37 +1297,36 @@ export const AboutManagement = () => {
                   <FieldError error={purposeErrors.description2} />
                 </>
               ) : (
-                <p className="text-xs text-blue-700 font-medium leading-relaxed whitespace-pre-wrap">{aboutSectionData.purpose.description2}</p>
+                <p className="mt-1 text-xs text-slate-600 leading-relaxed whitespace-pre-wrap">{aboutSectionData.purpose.description2}</p>
               )}
             </div>
           </div>
 
           {/* Core Feature Badges */}
-          <div className="pt-3 border-t border-slate-100 space-y-2">
+          <div className="pt-3 border-t border-slate-100 space-y-2.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                <label className="block text-sm font-medium text-slate-700">
                   Highlight Feature Badges <span className="text-rose-500">*</span>
                 </label>
-                <span className="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full border border-slate-200">
+                <span className="text-xs text-slate-400 font-normal">
                   {aboutSectionData.purpose.features.length}/{LIMITS.purpose.maxFeatures}
                 </span>
               </div>
-              <span className="text-[11px] text-slate-400">Cards shown at the bottom of the Purpose tab</span>
             </div>
 
-            <div className="flex flex-wrap gap-2 pt-1 min-h-[34px]">
+            <div className="flex flex-wrap gap-2 pt-0.5 min-h-[32px]">
               {aboutSectionData.purpose.features.map((feature, idx) => (
                 <span
                   key={idx}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-xs font-semibold text-blue-800 shadow-2xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-normal text-slate-700"
                 >
                   {feature}
                   {isEditingPurpose && (
                     <button
                       type="button"
                       onClick={() => handleRemoveFeature(idx)}
-                      className="text-blue-400 hover:text-rose-600 transition-colors cursor-pointer"
+                      className="text-slate-400 hover:text-rose-600 transition-colors cursor-pointer"
                       title="Remove badge"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -1341,12 +1335,12 @@ export const AboutManagement = () => {
                 </span>
               ))}
               {aboutSectionData.purpose.features.length === 0 && (
-                <span className="text-xs text-slate-400 italic py-1">No feature badges added yet.</span>
+                <span className="text-xs text-slate-400 py-1">No feature badges added yet.</span>
               )}
             </div>
 
             {isEditingPurpose && (
-              <div className="pt-2 max-w-lg space-y-1.5">
+              <div className="pt-1 max-w-lg space-y-1.5">
                 <div className="flex items-center gap-2">
                   <div className="relative flex-1">
                     <input
@@ -1365,10 +1359,10 @@ export const AboutManagement = () => {
                           handleAddFeature();
                         }
                       }}
-                      className={`w-full px-3 py-1.5 text-xs border rounded-lg outline-none pr-16 ${
+                      className={`w-full px-3 py-2 text-sm border rounded-lg outline-none pr-14 bg-white ${
                         featureInputError
-                          ? "border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20"
-                          : "border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                          ? "border-rose-400 focus:border-rose-500"
+                          : "border-slate-300 focus:border-slate-400"
                       } disabled:bg-slate-100 disabled:cursor-not-allowed`}
                     />
                     <div className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">
@@ -1379,20 +1373,20 @@ export const AboutManagement = () => {
                     type="button"
                     onClick={handleAddFeature}
                     disabled={aboutSectionData.purpose.features.length >= LIMITS.purpose.maxFeatures}
-                    className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer shrink-0 disabled:opacity-50 disabled:cursor-not-allowed shadow-2xs"
+                    className="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-lg transition-colors cursor-pointer shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    + Add Badge
+                    Add
                   </button>
                 </div>
 
                 {featureInputError && (
-                  <p className="text-xs text-rose-500 font-medium">
+                  <p className="text-xs text-rose-600 font-normal">
                     {featureInputError}
                   </p>
                 )}
 
                 {aboutSectionData.purpose.features.length >= LIMITS.purpose.maxFeatures && (
-                  <p className="text-xs text-amber-600 font-medium">
+                  <p className="text-xs text-amber-600 font-normal">
                     Maximum limit of {LIMITS.purpose.maxFeatures} feature badges reached.
                   </p>
                 )}
@@ -1419,15 +1413,15 @@ export const AboutManagement = () => {
           onSave={handleSavePageHeaders}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Announcements Header */}
           <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
-            <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider">Announcements Page</h4>
+            <h4 className="text-sm font-medium text-slate-800">Announcements Page</h4>
             {isEditingPageHeaders ? (
-              <div className="space-y-2">
+              <div className="space-y-3">
                 <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase">Page Title</span>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-medium text-slate-600">Page Title</span>
                     <CharCount value={pageHeadersData.announcements.title} max={LIMITS.pageHeaders.title.max} />
                   </div>
                   <input
@@ -1446,8 +1440,8 @@ export const AboutManagement = () => {
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase">Page Subtitle / Description</span>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-medium text-slate-600">Page Subtitle / Description</span>
                     <CharCount value={pageHeadersData.announcements.description} max={LIMITS.pageHeaders.description.max} />
                   </div>
                   <textarea
@@ -1467,7 +1461,7 @@ export const AboutManagement = () => {
               </div>
             ) : (
               <div>
-                <div className="text-sm font-bold text-slate-900">{pageHeadersData.announcements.title}</div>
+                <div className="text-sm font-medium text-slate-800">{pageHeadersData.announcements.title}</div>
                 <div className="text-xs text-slate-500 mt-1 leading-relaxed">{pageHeadersData.announcements.description}</div>
               </div>
             )}
@@ -1475,12 +1469,12 @@ export const AboutManagement = () => {
 
           {/* Officials Header */}
           <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
-            <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider">Officials Page</h4>
+            <h4 className="text-sm font-medium text-slate-800">Officials Page</h4>
             {isEditingPageHeaders ? (
-              <div className="space-y-2">
+              <div className="space-y-3">
                 <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase">Page Title</span>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-medium text-slate-600">Page Title</span>
                     <CharCount value={pageHeadersData.officials.title} max={LIMITS.pageHeaders.title.max} />
                   </div>
                   <input
@@ -1499,8 +1493,8 @@ export const AboutManagement = () => {
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase">Page Subtitle / Description</span>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-medium text-slate-600">Page Subtitle / Description</span>
                     <CharCount value={pageHeadersData.officials.description} max={LIMITS.pageHeaders.description.max} />
                   </div>
                   <textarea
@@ -1520,7 +1514,7 @@ export const AboutManagement = () => {
               </div>
             ) : (
               <div>
-                <div className="text-sm font-bold text-slate-900">{pageHeadersData.officials.title}</div>
+                <div className="text-sm font-medium text-slate-800">{pageHeadersData.officials.title}</div>
                 <div className="text-xs text-slate-500 mt-1 leading-relaxed">{pageHeadersData.officials.description}</div>
               </div>
             )}

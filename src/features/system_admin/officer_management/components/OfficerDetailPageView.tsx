@@ -124,12 +124,7 @@ export function OfficerDetailPageView({
           { label: 'POSITION / ROLE', value: officer.position || '—' },
           {
             label: 'DEPARTMENT',
-            value: (
-              <Badge tone="slate">
-                <Building2 size={13} className="inline mr-1" />
-                {formattedDept}
-              </Badge>
-            ),
+            value: formattedDept,
           },
           {
             label: 'OFFICER STATUS',
@@ -143,7 +138,6 @@ export function OfficerDetailPageView({
             label: 'ACTIVE CASES HANDLED',
             value: `${officer.activeCases ?? 0} cases`,
           },
-          { label: 'SYSTEM EMAIL', value: officer.email || '—' },
           { label: 'OFFICER RECORD ID', value: `OFF-${String(officer.id).padStart(4, '0')}` },
           { label: 'CREATED AT', value: formatDateTime(officer.createdAt) },
           { label: 'LAST UPDATED AT', value: formatDateTime(officer.updatedAt) },
@@ -211,12 +205,11 @@ export function OfficerDetailPageView({
   const casesHandledContent = (
     <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs space-y-4">
       <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between border-b border-slate-100 pb-3">
-        <div className="flex items-center gap-2.5 shrink-0">
-          <Scale className="h-5 w-5 text-blue-600 shrink-0" />
-          <h3 className="text-base font-bold text-slate-900 whitespace-nowrap">
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="text-sm font-medium text-slate-800">
             Cases Handled & Records
           </h3>
-          <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600 whitespace-nowrap">
+          <span className="hidden sm:inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600 font-normal whitespace-nowrap">
             {filteredCases.length} {filteredCases.length === 1 ? 'case' : 'cases'}
           </span>
         </div>
@@ -327,42 +320,68 @@ export function OfficerDetailPageView({
           </p>
         </div>
       ) : (
-        <div className="max-h-[460px] overflow-y-auto overflow-x-auto rounded-xl border border-slate-200/80">
-          <table className="w-full text-left text-xs">
-            <thead className="sticky top-0 bg-slate-50 z-10 shadow-2xs">
-              <tr className="border-b border-slate-200 bg-slate-50 text-slate-600 font-bold uppercase tracking-wider text-[11px]">
-                <th className="py-3 px-3.5 whitespace-nowrap">Case Number</th>
-                <th className="py-3 px-3 whitespace-nowrap">Department</th>
-                <th className="py-3 px-3 whitespace-nowrap">Role</th>
-                <th className="py-3 px-3 text-center whitespace-nowrap">Status</th>
-                <th className="py-3 px-3.5 text-right whitespace-nowrap">Issued Date</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 text-slate-700 bg-white">
-              {filteredCases.map((c) => (
-                <tr key={c.id || c.caseNumber} className="hover:bg-slate-50/60 transition-colors">
-                  <td className="py-3 px-3.5 font-semibold text-slate-900 whitespace-nowrap">
-                    {c.caseNumber}
-                  </td>
-                  <td className="py-3 px-3 text-slate-600 whitespace-nowrap">
-                    {c.department || '—'}
-                  </td>
-                  <td className="py-3 px-3 text-slate-600 whitespace-nowrap">
-                    {c.role || officer.position || 'Assigned Officer'}
-                  </td>
-                  <td className="py-3 px-3 text-center whitespace-nowrap">
-                    <Badge tone={getStatusBadgeTone(c.status)}>
-                      {c.status.replace(/_/g, ' ')}
-                    </Badge>
-                  </td>
-                  <td className="py-3 px-3.5 text-right text-slate-500 font-medium whitespace-nowrap">
+        <>
+          {/* Mobile Card View */}
+          <div className="md:hidden divide-y divide-slate-100 rounded-xl border border-slate-200/80 overflow-hidden bg-white">
+            {filteredCases.map((c) => (
+              <div key={c.id || c.caseNumber} className="p-4 hover:bg-slate-50/60 transition-colors space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-bold text-xs text-slate-900 tracking-tight">{c.caseNumber}</span>
+                  <Badge tone={getStatusBadgeTone(c.status)}>
+                    {c.status.replace(/_/g, ' ')}
+                  </Badge>
+                </div>
+                <div className="flex items-center justify-between text-xs text-slate-600">
+                  <span>{c.department || '—'}</span>
+                  <span className="text-[11px] text-slate-400">
                     {c.issuedDate ? formatDate(c.issuedDate) : '—'}
-                  </td>
+                  </span>
+                </div>
+                <div className="text-[11px] text-slate-500 font-medium">
+                  Role: <span className="font-semibold text-slate-700">{c.role || officer.position || 'Assigned Officer'}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Table View */}
+          <div className="hidden md:block max-h-[460px] overflow-y-auto overflow-x-auto rounded-xl border border-slate-200/80">
+            <table className="w-full text-left text-xs">
+              <thead className="sticky top-0 bg-slate-50 z-10 shadow-2xs">
+                <tr className="border-b border-slate-200 bg-slate-50 text-slate-500 font-medium uppercase tracking-wider text-[11px]">
+                  <th className="py-3 px-3.5 whitespace-nowrap">Case Number</th>
+                  <th className="py-3 px-3 whitespace-nowrap">Department</th>
+                  <th className="py-3 px-3 whitespace-nowrap">Role</th>
+                  <th className="py-3 px-3 text-center whitespace-nowrap">Status</th>
+                  <th className="py-3 px-3.5 text-right whitespace-nowrap">Issued Date</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700 bg-white">
+                {filteredCases.map((c) => (
+                  <tr key={c.id || c.caseNumber} className="hover:bg-slate-50/60 transition-colors">
+                    <td className="py-3 px-3.5 font-medium text-slate-800 whitespace-nowrap">
+                      {c.caseNumber}
+                    </td>
+                    <td className="py-3 px-3 text-slate-600 font-normal whitespace-nowrap">
+                      {c.department || '—'}
+                    </td>
+                    <td className="py-3 px-3 text-slate-600 font-normal whitespace-nowrap">
+                      {c.role || officer.position || 'Assigned Officer'}
+                    </td>
+                    <td className="py-3 px-3 text-center whitespace-nowrap">
+                      <Badge tone={getStatusBadgeTone(c.status)}>
+                        {c.status.replace(/_/g, ' ')}
+                      </Badge>
+                    </td>
+                    <td className="py-3 px-3.5 text-right text-slate-500 font-normal whitespace-nowrap">
+                      {c.issuedDate ? formatDate(c.issuedDate) : '—'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </div>
   )

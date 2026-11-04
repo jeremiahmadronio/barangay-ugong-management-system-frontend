@@ -266,21 +266,21 @@ export const userService = {
   },
 
   /**
-   * 14. POST /api/v1/user-profile/profile/photo or /api/v1/user-profile/{userId}/photo
+   * 14. POST /api/v1/user-profile/photo or /api/v1/user-profile/{userId}/photo
    * Upload and update user profile photo
    */
   uploadProfilePhoto: async (
     file: File,
     userId?: number | string
-  ): Promise<{ photo: string; message: string }> => {
+  ): Promise<{ photo: string; message?: string }> => {
     const formData = new FormData()
     formData.append('file', file)
 
     const url = userId
       ? `/api/v1/user-profile/${userId}/photo`
-      : '/api/v1/user-profile/profile/photo'
+      : '/api/v1/user-profile/photo'
 
-    const response = await axiosInstance.post<{ photo: string; message: string }>(
+    const response = await axiosInstance.post<{ photo: string; message?: string }>(
       url,
       formData,
       {

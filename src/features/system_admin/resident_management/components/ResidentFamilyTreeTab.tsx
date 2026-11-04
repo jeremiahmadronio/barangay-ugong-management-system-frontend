@@ -5,7 +5,7 @@ import {
   Search,
   X,
   Edit3,
-  ExternalLink,
+  ArrowRight,
   Users,
 } from 'lucide-react'
 import { Avatar } from '@/components/ui/table/Avatar'
@@ -85,13 +85,13 @@ export function ResidentFamilyTreeTab({
   return (
     <div className="space-y-6">
       {/* ── Subheader Bar ─────────────────────────────────────────────────── */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-slate-200 bg-white px-5 py-3.5 shadow-2xs">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-2xs">
         <div>
-          <h3 className="text-sm font-bold tracking-tight text-slate-900">
+          <h3 className="text-sm font-medium text-slate-800">
             Family Tree & Lineage Chart
           </h3>
           <p className="mt-0.5 text-xs text-slate-500">
-            Recorded household associations and kinship hierarchy for {primaryPerson?.fullName || 'Resident'}.
+            Recorded household associations and kinship hierarchy for {primaryPerson?.fullName || 'Resident'}
           </p>
         </div>
 
@@ -389,13 +389,13 @@ function PrimaryResidentNodeCard({
   primaryPerson: ResidentDetailResponse['personInfo']
 }) {
   return (
-    <div className="w-60 rounded-xl border border-slate-300 bg-white p-3.5 shadow-2xs text-left">
+    <div className="w-60 rounded-xl border border-slate-200/90 bg-white p-3.5 shadow-2xs text-left">
       <div className="flex items-center justify-between border-b border-slate-100 pb-2 mb-2.5">
-        <span className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-bold text-blue-700 uppercase tracking-wider">
-          PRIMARY RESIDENT
+        <span className="rounded-md border border-blue-100 bg-blue-50/70 px-2 py-0.5 text-[10px] font-semibold text-blue-700 uppercase tracking-wider">
+          Primary Resident
         </span>
         {residentDetail.isHeadOfFamily && (
-          <span className="text-[10px] font-semibold text-slate-500">
+          <span className="text-[10px] text-slate-500 font-normal">
             Head of Family
           </span>
         )}
@@ -408,10 +408,10 @@ function PrimaryResidentNodeCard({
           className="h-10 w-10 rounded-full border border-slate-200 shrink-0"
         />
         <div className="min-w-0 flex-1">
-          <p className="font-bold text-slate-900 text-xs truncate" title={primaryPerson?.fullName}>
+          <p className="font-semibold text-slate-900 text-xs truncate" title={primaryPerson?.fullName}>
             {primaryPerson?.fullName || 'Resident'}
           </p>
-          <p className="text-[11px] font-mono font-medium text-blue-600 truncate mt-0.5">
+          <p className="text-[11px] font-medium text-blue-600 truncate mt-0.5">
             {residentDetail.barangayIdNumber || 'No ID Number'}
           </p>
           <p className="text-[11px] text-slate-500 mt-0.5 truncate">
@@ -436,13 +436,13 @@ function OrgChartNodeCard({
   return (
     <div
       onClick={onView}
-      className="group w-60 rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs hover:border-slate-300 transition-all cursor-pointer text-left"
+      className="group w-60 rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-2xs hover:border-slate-300 hover:shadow-xs transition-all cursor-pointer text-left"
     >
       <div className="flex items-center justify-between border-b border-slate-100 pb-1.5 mb-2">
-        <span className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-700">
+        <span className="rounded-md border border-slate-200/80 bg-slate-50 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-slate-600">
           {relative.relationshipType || 'Relative'}
         </span>
-        <span className="text-[10px] font-mono text-slate-400 truncate max-w-[90px]">
+        <span className="text-[10px] text-slate-400 truncate max-w-[90px]">
           {relative.barangayIdNumber || '—'}
         </span>
       </div>
@@ -454,7 +454,7 @@ function OrgChartNodeCard({
           className="h-9 w-9 rounded-full border border-slate-200 shrink-0"
         />
         <div className="min-w-0 flex-1">
-          <p className="font-semibold text-slate-900 text-xs truncate group-hover:text-blue-600 transition-colors" title={relative.fullName}>
+          <p className="font-medium text-slate-800 text-xs truncate group-hover:text-blue-600 transition-colors" title={relative.fullName}>
             {relative.fullName}
           </p>
           <p className="text-[11px] text-slate-500 mt-0.5 truncate">
@@ -474,10 +474,10 @@ function OrgChartNodeCard({
               onView()
             }
           }}
-          className="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-700 cursor-pointer transition-colors"
+          className="inline-flex items-center gap-1 font-medium text-blue-600 hover:text-blue-700 cursor-pointer transition-colors"
         >
-          <ExternalLink size={11} />
-          View Details
+          <span>View Details</span>
+          <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
         </button>
       </div>
     </div>

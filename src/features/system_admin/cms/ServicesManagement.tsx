@@ -13,6 +13,7 @@ import {
   Map,
   Pencil,
   Trash2,
+  X,
 } from 'lucide-react'
 import { servicesService } from '@/config/api/cms/cms.service'
 import { PageHeader } from '@/components/ui/PageHeader'
@@ -196,6 +197,176 @@ const CLAIMING_SUGGESTIONS = [
   'Same-day release upon payment',
   'Release via Authorized Representative',
 ]
+
+const REQUIREMENT_SUGGESTIONS = [
+  '1 Valid Government-Issued ID',
+  'Cedula (Community Tax Certificate)',
+  'Proof of Residency',
+  'Barangay Clearance Form',
+  '2x2 ID Picture',
+  'Birth Certificate / PSA',
+]
+
+const STEP_SUGGESTIONS = [
+  'Fill out application form',
+  'Submit requirements for validation',
+  'Pay corresponding fee at treasury',
+  'Claim document at release window',
+]
+
+interface ListBuilderFieldProps {
+  label: string
+  value: string
+  max: number
+  placeholder: string
+  suggestions: string[]
+  numbered?: boolean
+  error?: string
+  onChange: (nextValue: string) => void
+}
+
+function ListBuilderField({
+  label,
+  value,
+  max,
+  placeholder,
+  suggestions,
+  numbered = false,
+  error,
+  onChange,
+}: ListBuilderFieldProps) {
+  const [draft, setDraft] = useState('')
+
+  const items = useMemo(
+    () =>
+      value
+        .split('\n')
+        .map((line) => line.trim())
+        .filter((line) => line !== ''),
+    [value]
+  )
+
+  const commitItems = (nextItems: string[]) => {
+    const joined = nextItems.join('\n')
+    if (joined.length <= max) {
+      onChange(joined)
+    }
+  }
+
+  const handleAdd = () => {
+    const trimmed = draft.trim()
+    if (!trimmed) return
+    if (items.includes(trimmed)) {
+      setDraft('')
+      return
+    }
+    commitItems([...items, trimmed])
+    setDraft('')
+  }
+
+  const handleToggleSuggestion = (suggestion: string) => {
+    if (items.includes(suggestion)) {
+      commitItems(items.filter((item) => item !== suggestion))
+    } else {
+      commitItems([...items, suggestion])
+    }
+  }
+
+  const handleRemove = (index: number) => {
+    commitItems(items.filter((_, idx) => idx !== index))
+  }
+
+  return (
+    <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-3">
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <label className="text-sm font-medium text-slate-700">{label}</label>
+          <span className="text-xs font-normal text-slate-400">
+            {items.length} {items.length === 1 ? 'item' : 'items'}
+          </span>
+        </div>
+
+        {/* Add Input */}
+        <div className="flex gap-2">
+          <input
+            type="text"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault()
+                handleAdd()
+              }
+            }}
+            placeholder={placeholder}
+            className="flex-1 min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 outline-none focus:border-slate-400"
+          />
+          <button
+            type="button"
+            onClick={handleAdd}
+            disabled={!draft.trim()}
+            className="rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer shrink-0"
+          >
+            Add
+          </button>
+        </div>
+
+        {/* Quick Suggestions (Clean plain text chips matching Release Location / Claiming Process) */}
+        <div className="flex flex-wrap gap-1.5">
+          {suggestions.map((suggestion) => {
+            const isAdded = items.includes(suggestion)
+            return (
+              <button
+                key={suggestion}
+                type="button"
+                onClick={() => handleToggleSuggestion(suggestion)}
+                className={`text-[11px] px-2.5 py-1 rounded-md border transition-colors cursor-pointer text-left ${
+                  isAdded
+                    ? 'bg-blue-600 text-white border-blue-600'
+                    : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
+                }`}
+              >
+                {suggestion}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* Added Items List */}
+      <div className="pt-1">
+        {items.length > 0 ? (
+          <ul className="space-y-1.5 max-h-48 overflow-y-auto">
+            {items.map((item, idx) => (
+              <li
+                key={`${item}-${idx}`}
+                className="flex items-start justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700"
+              >
+                <span className="break-words leading-relaxed">
+                  {numbered ? `${idx + 1}. ${item}` : item}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleRemove(idx)}
+                  aria-label="Remove item"
+                  className="text-slate-400 hover:text-rose-600 transition-colors cursor-pointer shrink-0 pt-0.5"
+                >
+                  <X size={13} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="rounded-lg border border-slate-200 bg-white py-3.5 text-center text-xs text-slate-400">
+            No items added yet.
+          </div>
+        )}
+      </div>
+
+      {error && <p className="text-xs text-rose-600 font-normal">{error}</p>}
+    </div>
+  )
+}
 
 const parseProcessingTime = (
   val: string
@@ -804,8 +975,8 @@ export default function ServicesManagement() {
     const isUnder = min !== undefined && len > 0 && len < min
     return (
       <span
-        className={`text-[11px] font-medium font-mono ${
-          isOver ? 'text-rose-500 font-bold' : isUnder ? 'text-amber-500' : 'text-slate-400'
+        className={`text-[11px] font-normal ${
+          isOver ? 'text-rose-500 font-medium' : isUnder ? 'text-amber-500' : 'text-slate-400'
         }`}
       >
         {len}/{max}
@@ -816,7 +987,7 @@ export default function ServicesManagement() {
   const FieldError = ({ field }: { field: string }) => {
     if (!touched[field] || !errors[field]) return null
     return (
-      <p className="mt-1 text-xs text-rose-500 font-medium">
+      <p className="mt-1.5 text-xs text-rose-600 font-normal">
         {errors[field]}
       </p>
     )
@@ -824,10 +995,10 @@ export default function ServicesManagement() {
 
   const inputClass = (field?: string) => {
     const hasError = field ? touched[field] && Boolean(errors[field]) : false
-    return `w-full px-3.5 py-2.5 rounded-lg border bg-white text-sm text-slate-800 placeholder:text-slate-400 outline-none transition-colors ${
+    return `mt-1.5 w-full px-3.5 py-2.5 rounded-lg border bg-white text-sm text-slate-800 placeholder:text-slate-400 outline-none transition-colors ${
       hasError
-        ? 'border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20'
-        : 'border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20'
+        ? 'border-rose-400 bg-rose-50/20 focus:border-rose-500'
+        : 'border-slate-300 focus:border-slate-400 focus:bg-slate-50/40'
     }`
   }
 
@@ -838,7 +1009,7 @@ export default function ServicesManagement() {
         key: 'iconName',
         header: 'ICON',
         render: (row) => (
-          <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600">
+          <div className="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600">
             {renderIcon(row.iconName)}
           </div>
         ),
@@ -847,9 +1018,9 @@ export default function ServicesManagement() {
         key: 'title',
         header: 'SERVICE DETAILS',
         render: (row) => (
-          <div className="max-w-xs">
-            <div className="font-semibold text-slate-900 text-sm uppercase">{row.title}</div>
-            <div className="text-xs text-slate-400 line-clamp-1 mt-0.5">{row.description}</div>
+          <div className="max-w-md">
+            <p className="font-medium text-slate-800 text-sm leading-snug">{row.title}</p>
+            <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">{row.description}</p>
           </div>
         ),
       },
@@ -857,17 +1028,17 @@ export default function ServicesManagement() {
         key: 'type',
         header: 'TYPE',
         render: (row) => (
-          <Badge tone={row.type === 'DOCUMENT' ? 'sky' : 'emerald'}>
+          <span className="text-sm font-normal text-slate-600">
             {row.type === 'DOCUMENT' ? 'Document Request' : 'Community Service'}
-          </Badge>
+          </span>
         ),
       },
       {
         key: 'fee',
         header: 'FEE',
         render: (row) => (
-          <span className="text-sm font-medium text-slate-700">
-            {row.fee ? row.fee : <span className="text-emerald-600 font-semibold">Free</span>}
+          <span className="text-sm font-normal text-slate-700">
+            {row.fee ? row.fee : 'Free (₱0.00)'}
           </span>
         ),
       },
@@ -875,8 +1046,8 @@ export default function ServicesManagement() {
         key: 'processingTime',
         header: 'TIMEFRAME',
         render: (row) => (
-          <span className="text-sm text-slate-500">
-            {row.processingTime || <span className="text-slate-300">—</span>}
+          <span className="text-sm font-normal text-slate-600">
+            {row.processingTime || '—'}
           </span>
         ),
       },
@@ -973,17 +1144,17 @@ export default function ServicesManagement() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Title */}
                 <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider">
+                  <div className="flex items-center justify-between">
+                    <label className="block text-sm font-medium text-slate-700">
                       Service Title <span className="text-rose-500">*</span>
                     </label>
                     <CharCount value={formData.title} max={LIMITS.title.max} min={LIMITS.title.min} />
                   </div>
                   <input
                     type="text"
-                    placeholder="e.g. BARANGAY CLEARANCE"
+                    placeholder="e.g. Barangay Clearance"
                     maxLength={LIMITS.title.max}
-                    className={`${inputClass('title')} uppercase`}
+                    className={inputClass('title')}
                     value={formData.title}
                     onChange={(e) => handleFieldChange('title', e.target.value)}
                   />
@@ -992,7 +1163,7 @@ export default function ServicesManagement() {
 
                 {/* Type */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+                  <label className="block text-sm font-medium text-slate-700">
                     Service Type <span className="text-rose-500">*</span>
                   </label>
                   <select
@@ -1009,16 +1180,16 @@ export default function ServicesManagement() {
                       }))
                     }}
                   >
-                    <option value="DOCUMENT">Document Request (e.g. Clearances, Permits)</option>
-                    <option value="SERVICE">Community Program (e.g. Free Medical, Relief)</option>
+                    <option value="DOCUMENT">Document Request (Clearances, Permits)</option>
+                    <option value="SERVICE">Community Program (Medical, Relief)</option>
                   </select>
                 </div>
               </div>
 
               {/* Visual Icon */}
               <div>
-                <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">
-                  Select Visual Icon
+                <label className="block text-sm font-medium text-slate-700 mb-1.5">
+                  Icon
                 </label>
                 <div className="grid grid-cols-5 sm:grid-cols-10 gap-2">
                   {Object.keys(iconMap).map((iconName) => (
@@ -1027,10 +1198,10 @@ export default function ServicesManagement() {
                       type="button"
                       onClick={() => setFormData({ ...formData, iconName })}
                       title={iconUsageMap[iconName]}
-                      className={`p-3 rounded-xl border flex flex-col items-center justify-center transition-all cursor-pointer ${
+                      className={`p-2.5 rounded-lg border flex items-center justify-center transition-colors cursor-pointer ${
                         formData.iconName === iconName
-                          ? 'bg-blue-50 border-blue-500 text-blue-600 shadow-xs'
-                          : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'
+                          ? 'bg-blue-50 border-blue-500 text-blue-600'
+                          : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-700'
                       }`}
                     >
                       {renderIcon(iconName)}
@@ -1041,8 +1212,8 @@ export default function ServicesManagement() {
 
               {/* Description */}
               <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider">
+                <div className="flex items-center justify-between">
+                  <label className="block text-sm font-medium text-slate-700">
                     Short Description <span className="text-rose-500">*</span>
                   </label>
                   <CharCount value={formData.description} max={LIMITS.description.max} min={LIMITS.description.min} />
@@ -1050,7 +1221,7 @@ export default function ServicesManagement() {
                 <textarea
                   rows={2}
                   maxLength={LIMITS.description.max}
-                  placeholder="Provide a concise description of who can apply and what this service provides..."
+                  placeholder="Concise description of who can apply and what this service provides..."
                   className={`${inputClass('description')} resize-none`}
                   value={formData.description}
                   onChange={(e) => handleFieldChange('description', e.target.value)}
@@ -1062,60 +1233,52 @@ export default function ServicesManagement() {
 
           {formData.type === 'DOCUMENT' ? (
             <FormSection title="Fees, Timeline & Processing">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                {/* Standard Fee Selector */}
-                <div className="flex flex-col bg-slate-50/70 p-4 rounded-xl border border-slate-200">
-                  <div className="flex items-center justify-between mb-2.5">
-                    <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-                      Standard Fee (PHP)
-                    </label>
-                    <div className="flex items-center gap-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Standard Fee */}
+                <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-3">
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <label className="text-sm font-medium text-slate-700">
+                        Standard Fee (PHP)
+                      </label>
                       <button
                         type="button"
                         onClick={() => setCustomFeeMode((prev) => !prev)}
-                        className="text-[11px] font-semibold text-emerald-600 hover:text-emerald-800 hover:underline"
+                        className="text-xs font-medium text-blue-600 hover:underline cursor-pointer"
                       >
-                        {customFeeMode ? 'Use Fee Presets' : 'Type Custom'}
+                        {customFeeMode ? 'Use presets' : 'Custom'}
                       </button>
-                      <CharCount value={formData.fee} max={LIMITS.fee.max} />
                     </div>
-                  </div>
 
-                  {!customFeeMode ? (
-                    <div className="space-y-3">
-                      {/* Quick preset chips */}
-                      <div className="flex flex-wrap gap-1.5">
-                        {FEE_PRESETS.map((preset) => {
-                          const isSelected =
-                            (preset.value === 'Free' && isFeeFree) ||
-                            (!isFeeFree && formData.fee === preset.value)
-                          return (
-                            <button
-                              key={preset.value}
-                              type="button"
-                              onClick={() => handleApplyFeePreset(preset.value)}
-                              className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-all ${
-                                isSelected
-                                  ? 'bg-emerald-600 text-white shadow-sm ring-1 ring-emerald-500'
-                                  : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
-                              }`}
-                            >
-                              {preset.label}
-                            </button>
-                          )
-                        })}
-                      </div>
+                    {!customFeeMode ? (
+                      <div className="space-y-2.5">
+                        <div className="flex flex-wrap gap-1.5">
+                          {FEE_PRESETS.map((preset) => {
+                            const isSelected =
+                              (preset.value === 'Free' && isFeeFree) ||
+                              (!isFeeFree && formData.fee === preset.value)
+                            return (
+                              <button
+                                key={preset.value}
+                                type="button"
+                                onClick={() => handleApplyFeePreset(preset.value)}
+                                className={`px-2.5 py-1 text-xs rounded-md font-medium transition-colors cursor-pointer ${
+                                  isSelected
+                                    ? 'bg-blue-600 text-white'
+                                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                                }`}
+                              >
+                                {preset.label}
+                              </button>
+                            )
+                          })}
+                        </div>
 
-                      {/* Custom Numeric / Free Toggle */}
-                      {!isFeeFree ? (
-                        <div>
-                          <label className="block text-[11px] font-medium text-slate-500 mb-1">
-                            Or Enter Specific Amount (PHP):
-                          </label>
-                          <div className="relative rounded-lg shadow-2xs">
-                            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                              <span className="text-slate-500 text-sm font-bold">₱</span>
-                            </div>
+                        {!isFeeFree && (
+                          <div className="relative">
+                            <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-sm">
+                              ₱
+                            </span>
                             <input
                               type="number"
                               min="0"
@@ -1123,26 +1286,12 @@ export default function ServicesManagement() {
                               value={feeAmount}
                               onChange={(e) => handleFeeAmountChange(e.target.value)}
                               placeholder="50.00"
-                              className="w-full text-xs font-semibold pl-7 pr-3 py-1.5 border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                              className="w-full text-sm pl-7 pr-3 py-2 border border-slate-300 rounded-lg bg-white text-slate-800 outline-none focus:border-slate-400"
                             />
                           </div>
-                        </div>
-                      ) : (
-                        <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-800 font-medium text-center">
-                          Service is Free of Charge (Libre / Walang Bayad)
-                        </div>
-                      )}
-
-                      {/* Output Preview */}
-                      <div className="bg-white px-3 py-2 rounded-lg border border-slate-200 flex items-center justify-between text-xs">
-                        <span className="text-slate-500">Summary:</span>
-                        <span className="font-semibold text-slate-800">
-                          {formData.fee || <span className="text-slate-400 italic">None specified</span>}
-                        </span>
+                        )}
                       </div>
-                    </div>
-                  ) : (
-                    <div className="space-y-2">
+                    ) : (
                       <input
                         type="text"
                         maxLength={LIMITS.fee.max}
@@ -1151,60 +1300,56 @@ export default function ServicesManagement() {
                         value={formData.fee}
                         onChange={(e) => handleFieldChange('fee', e.target.value)}
                       />
-                      <p className="text-[11px] text-slate-500">
-                        Type custom fee notes. Click "Use Fee Presets" above to switch back.
-                      </p>
-                    </div>
-                  )}
-                  <FieldError field="fee" />
+                    )}
+                    <FieldError field="fee" />
+                  </div>
+
+                  <div className="pt-2 border-t border-slate-200/70 flex items-center justify-between text-xs text-slate-500">
+                    <span>Selected:</span>
+                    <span className="font-medium text-slate-800">
+                      {formData.fee || 'None'}
+                    </span>
+                  </div>
                 </div>
 
-                {/* Processing Time Selector */}
-                <div className="flex flex-col bg-slate-50/70 p-4 rounded-xl border border-slate-200">
-                  <div className="flex items-center justify-between mb-2.5">
-                    <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-                      Processing Time
-                    </label>
-                    <div className="flex items-center gap-2">
+                {/* Processing Time */}
+                <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-3">
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <label className="text-sm font-medium text-slate-700">
+                        Processing Time
+                      </label>
                       <button
                         type="button"
                         onClick={() => setCustomProcMode((prev) => !prev)}
-                        className="text-[11px] font-semibold text-blue-600 hover:text-blue-800 hover:underline"
+                        className="text-xs font-medium text-blue-600 hover:underline cursor-pointer"
                       >
-                        {customProcMode ? 'Use Time Presets' : 'Type Custom'}
+                        {customProcMode ? 'Use presets' : 'Custom'}
                       </button>
-                      <CharCount value={formData.processingTime} max={LIMITS.processingTime.max} />
                     </div>
-                  </div>
 
-                  {!customProcMode ? (
-                    <div className="space-y-3">
-                      {/* Quick preset chips */}
-                      <div className="flex flex-wrap gap-1.5">
-                        {PROCESSING_TIME_PRESETS.map((preset) => {
-                          const isSelected = formData.processingTime === preset.value
-                          return (
-                            <button
-                              key={preset.value}
-                              type="button"
-                              onClick={() => handleApplyProcPreset(preset.value)}
-                              className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-all ${
-                                isSelected
-                                  ? 'bg-blue-600 text-white shadow-sm ring-1 ring-blue-500'
-                                  : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
-                              }`}
-                            >
-                              {preset.label}
-                            </button>
-                          )
-                        })}
-                      </div>
+                    {!customProcMode ? (
+                      <div className="space-y-2.5">
+                        <div className="flex flex-wrap gap-1.5">
+                          {PROCESSING_TIME_PRESETS.map((preset) => {
+                            const isSelected = formData.processingTime === preset.value
+                            return (
+                              <button
+                                key={preset.value}
+                                type="button"
+                                onClick={() => handleApplyProcPreset(preset.value)}
+                                className={`px-2.5 py-1 text-xs rounded-md font-medium transition-colors cursor-pointer ${
+                                  isSelected
+                                    ? 'bg-blue-600 text-white'
+                                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                                }`}
+                              >
+                                {preset.label}
+                              </button>
+                            )
+                          })}
+                        </div>
 
-                      {/* Duration builder (From - To - Unit) */}
-                      <div>
-                        <label className="block text-[11px] font-medium text-slate-500 mb-1">
-                          Or Set Duration Range:
-                        </label>
                         <div className="grid grid-cols-5 gap-1.5 items-center">
                           <input
                             type="number"
@@ -1212,21 +1357,21 @@ export default function ServicesManagement() {
                             value={procNum1}
                             onChange={(e) => handleProcDurationChange(e.target.value, procNum2, procUnit)}
                             placeholder="15"
-                            className="col-span-1 text-xs font-semibold px-2 py-1.5 border border-slate-300 rounded-lg bg-white text-slate-800 text-center focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                            className="col-span-1 text-sm px-2 py-2 border border-slate-300 rounded-lg bg-white text-slate-800 text-center outline-none focus:border-slate-400"
                           />
-                          <span className="text-[11px] text-slate-400 text-center font-bold">to</span>
+                          <span className="text-xs text-slate-400 text-center">to</span>
                           <input
                             type="number"
                             min="1"
                             value={procNum2}
                             onChange={(e) => handleProcDurationChange(procNum1, e.target.value, procUnit)}
                             placeholder="30"
-                            className="col-span-1 text-xs font-semibold px-2 py-1.5 border border-slate-300 rounded-lg bg-white text-slate-800 text-center focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                            className="col-span-1 text-sm px-2 py-2 border border-slate-300 rounded-lg bg-white text-slate-800 text-center outline-none focus:border-slate-400"
                           />
                           <select
                             value={procUnit}
                             onChange={(e) => handleProcDurationChange(procNum1, procNum2, e.target.value)}
-                            className="col-span-2 text-xs font-semibold px-2 py-1.5 border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                            className="col-span-2 text-sm px-2.5 py-2 border border-slate-300 rounded-lg bg-white text-slate-800 outline-none focus:border-slate-400"
                           >
                             <option value="minutes">Minutes</option>
                             <option value="hours">Hours</option>
@@ -1235,17 +1380,7 @@ export default function ServicesManagement() {
                           </select>
                         </div>
                       </div>
-
-                      {/* Output Preview */}
-                      <div className="bg-white px-3 py-2 rounded-lg border border-slate-200 flex items-center justify-between text-xs">
-                        <span className="text-slate-500">Summary:</span>
-                        <span className="font-semibold text-slate-800">
-                          {formData.processingTime || <span className="text-slate-400 italic">None specified</span>}
-                        </span>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="space-y-2">
+                    ) : (
                       <input
                         type="text"
                         maxLength={LIMITS.processingTime.max}
@@ -1254,18 +1389,22 @@ export default function ServicesManagement() {
                         value={formData.processingTime}
                         onChange={(e) => handleFieldChange('processingTime', e.target.value)}
                       />
-                      <p className="text-[11px] text-slate-500">
-                        Type custom processing time phrasing. Click "Use Time Presets" above to switch back.
-                      </p>
-                    </div>
-                  )}
-                  <FieldError field="processingTime" />
+                    )}
+                    <FieldError field="processingTime" />
+                  </div>
+
+                  <div className="pt-2 border-t border-slate-200/70 flex items-center justify-between text-xs text-slate-500">
+                    <span>Selected:</span>
+                    <span className="font-medium text-slate-800">
+                      {formData.processingTime || 'None'}
+                    </span>
+                  </div>
                 </div>
 
-                {/* Release Location with Quick Suggestions */}
-                <div className="flex flex-col bg-slate-50/70 p-4 rounded-xl border border-slate-200">
-                  <div className="flex items-center justify-between mb-1.5">
-                    <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider">
+                {/* Release Location */}
+                <div>
+                  <div className="flex items-center justify-between">
+                    <label className="block text-sm font-medium text-slate-700">
                       Release Location
                     </label>
                     <CharCount value={formData.location} max={LIMITS.location.max} />
@@ -1278,14 +1417,17 @@ export default function ServicesManagement() {
                     value={formData.location}
                     onChange={(e) => handleFieldChange('location', e.target.value)}
                   />
-                  <div className="mt-2 flex flex-wrap gap-1 items-center">
-                    <span className="text-[10px] text-slate-400 font-medium mr-1">Suggestions:</span>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
                     {LOCATION_SUGGESTIONS.map((loc) => (
                       <button
                         key={loc}
                         type="button"
                         onClick={() => handleFieldChange('location', loc)}
-                        className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 hover:border-blue-400 hover:text-blue-600 transition-colors"
+                        className={`text-[11px] px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
+                          formData.location === loc
+                            ? 'bg-blue-600 text-white border-blue-600'
+                            : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+                        }`}
                       >
                         {loc}
                       </button>
@@ -1294,10 +1436,10 @@ export default function ServicesManagement() {
                   <FieldError field="location" />
                 </div>
 
-                {/* Claiming Process with Quick Suggestions */}
-                <div className="flex flex-col bg-slate-50/70 p-4 rounded-xl border border-slate-200">
-                  <div className="flex items-center justify-between mb-1.5">
-                    <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider">
+                {/* Claiming Process */}
+                <div>
+                  <div className="flex items-center justify-between">
+                    <label className="block text-sm font-medium text-slate-700">
                       Claiming Process
                     </label>
                     <CharCount value={formData.claimProcess} max={LIMITS.claimProcess.max} />
@@ -1310,14 +1452,17 @@ export default function ServicesManagement() {
                     value={formData.claimProcess}
                     onChange={(e) => handleFieldChange('claimProcess', e.target.value)}
                   />
-                  <div className="mt-2 flex flex-wrap gap-1 items-center">
-                    <span className="text-[10px] text-slate-400 font-medium mr-1">Suggestions:</span>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
                     {CLAIMING_SUGGESTIONS.map((claim) => (
                       <button
                         key={claim}
                         type="button"
                         onClick={() => handleFieldChange('claimProcess', claim)}
-                        className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 hover:border-blue-400 hover:text-blue-600 transition-colors"
+                        className={`text-[11px] px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
+                          formData.claimProcess === claim
+                            ? 'bg-blue-600 text-white border-blue-600'
+                            : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+                        }`}
                       >
                         {claim}
                       </button>
@@ -1329,80 +1474,72 @@ export default function ServicesManagement() {
             </FormSection>
           ) : (
             <FormSection title="Schedule & Availability">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                {/* Operating Days Selector */}
-                <div className="flex flex-col bg-slate-50/70 p-4 rounded-xl border border-slate-200">
-                  <div className="flex items-center justify-between mb-2.5">
-                    <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-                      Operating Days
-                    </label>
-                    <div className="flex items-center gap-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Operating Days */}
+                <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-3">
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <label className="text-sm font-medium text-slate-700">
+                        Operating Days
+                      </label>
                       <button
                         type="button"
                         onClick={() => setCustomDaysMode((prev) => !prev)}
-                        className="text-[11px] font-semibold text-blue-600 hover:text-blue-800 hover:underline"
+                        className="text-xs font-medium text-blue-600 hover:underline cursor-pointer"
                       >
-                        {customDaysMode ? 'Use Day Selector' : 'Type Custom'}
+                        {customDaysMode ? 'Use selector' : 'Custom'}
                       </button>
-                      <CharCount value={formData.operatingDays} max={LIMITS.operatingDays.max} />
                     </div>
-                  </div>
 
-                  {!customDaysMode ? (
-                    <div className="space-y-3">
-                      {/* Quick preset chips */}
-                      <div className="flex flex-wrap gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => handleApplyDaysPreset(['Mon', 'Tue', 'Wed', 'Thu', 'Fri'])}
-                          className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-all ${
-                            selectedDays.length === 5 && !selectedDays.includes('Sat') && !selectedDays.includes('Sun')
-                              ? 'bg-blue-600 text-white shadow-sm'
-                              : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
-                          }`}
-                        >
-                          Mon – Fri
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleApplyDaysPreset(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'])}
-                          className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-all ${
-                            selectedDays.length === 6 && selectedDays.includes('Sat') && !selectedDays.includes('Sun')
-                              ? 'bg-blue-600 text-white shadow-sm'
-                              : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
-                          }`}
-                        >
-                          Mon – Sat
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleApplyDaysPreset(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'])}
-                          className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-all ${
-                            selectedDays.length === 7
-                              ? 'bg-blue-600 text-white shadow-sm'
-                              : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
-                          }`}
-                        >
-                          Everyday (Mon – Sun)
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleApplyDaysPreset(['Sat', 'Sun'])}
-                          className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-all ${
-                            selectedDays.length === 2 && selectedDays.includes('Sat') && selectedDays.includes('Sun')
-                              ? 'bg-blue-600 text-white shadow-sm'
-                              : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
-                          }`}
-                        >
-                          Weekends (Sat – Sun)
-                        </button>
-                      </div>
+                    {!customDaysMode ? (
+                      <div className="space-y-2.5">
+                        <div className="flex flex-wrap gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => handleApplyDaysPreset(['Mon', 'Tue', 'Wed', 'Thu', 'Fri'])}
+                            className={`px-2.5 py-1 text-xs rounded-md font-medium transition-colors cursor-pointer ${
+                              selectedDays.length === 5 && !selectedDays.includes('Sat') && !selectedDays.includes('Sun')
+                                ? 'bg-blue-600 text-white'
+                                : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                            }`}
+                          >
+                            Mon – Fri
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleApplyDaysPreset(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'])}
+                            className={`px-2.5 py-1 text-xs rounded-md font-medium transition-colors cursor-pointer ${
+                              selectedDays.length === 6 && selectedDays.includes('Sat') && !selectedDays.includes('Sun')
+                                ? 'bg-blue-600 text-white'
+                                : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                            }`}
+                          >
+                            Mon – Sat
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleApplyDaysPreset(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'])}
+                            className={`px-2.5 py-1 text-xs rounded-md font-medium transition-colors cursor-pointer ${
+                              selectedDays.length === 7
+                                ? 'bg-blue-600 text-white'
+                                : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                            }`}
+                          >
+                            Everyday
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleApplyDaysPreset(['Sat', 'Sun'])}
+                            className={`px-2.5 py-1 text-xs rounded-md font-medium transition-colors cursor-pointer ${
+                              selectedDays.length === 2 && selectedDays.includes('Sat') && selectedDays.includes('Sun')
+                                ? 'bg-blue-600 text-white'
+                                : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                            }`}
+                          >
+                            Weekends
+                          </button>
+                        </div>
 
-                      {/* Individual Day Toggle Pills */}
-                      <div>
-                        <span className="block text-[11px] text-slate-500 font-medium mb-1.5">
-                          Click individual days to toggle:
-                        </span>
                         <div className="grid grid-cols-7 gap-1">
                           {DAYS_OF_WEEK.map(({ key, label }) => {
                             const isSelected = selectedDays.includes(key)
@@ -1411,9 +1548,9 @@ export default function ServicesManagement() {
                                 key={key}
                                 type="button"
                                 onClick={() => handleToggleDay(key)}
-                                className={`py-1.5 text-xs font-bold rounded-lg transition-all text-center ${
+                                className={`py-1.5 text-xs font-medium rounded-md transition-colors text-center cursor-pointer ${
                                   isSelected
-                                    ? 'bg-blue-600 text-white shadow-sm ring-1 ring-blue-500'
+                                    ? 'bg-blue-600 text-white'
                                     : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
                                 }`}
                               >
@@ -1423,17 +1560,7 @@ export default function ServicesManagement() {
                           })}
                         </div>
                       </div>
-
-                      {/* Output Preview */}
-                      <div className="bg-white px-3 py-2 rounded-lg border border-slate-200 flex items-center justify-between text-xs">
-                        <span className="text-slate-500">Summary:</span>
-                        <span className="font-semibold text-slate-800">
-                          {formData.operatingDays || <span className="text-slate-400 italic">None selected</span>}
-                        </span>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="space-y-2">
+                    ) : (
                       <input
                         type="text"
                         maxLength={LIMITS.operatingDays.max}
@@ -1442,124 +1569,101 @@ export default function ServicesManagement() {
                         value={formData.operatingDays}
                         onChange={(e) => handleFieldChange('operatingDays', e.target.value)}
                       />
-                      <p className="text-[11px] text-slate-500">
-                        Type your specific operating days schedule. Click "Use Day Selector" above to go back to day buttons.
-                      </p>
-                    </div>
-                  )}
-                  <FieldError field="operatingDays" />
+                    )}
+                    <FieldError field="operatingDays" />
+                  </div>
+
+                  <div className="pt-2 border-t border-slate-200/70 flex items-center justify-between text-xs text-slate-500">
+                    <span>Selected:</span>
+                    <span className="font-medium text-slate-800">
+                      {formData.operatingDays || 'None'}
+                    </span>
+                  </div>
                 </div>
 
-                {/* Operating Hours Selector */}
-                <div className="flex flex-col bg-slate-50/70 p-4 rounded-xl border border-slate-200">
-                  <div className="flex items-center justify-between mb-2.5">
-                    <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-                      Operating Hours
-                    </label>
-                    <div className="flex items-center gap-2">
+                {/* Operating Hours */}
+                <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-3">
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <label className="text-sm font-medium text-slate-700">
+                        Operating Hours
+                      </label>
                       <button
                         type="button"
                         onClick={() => setCustomHoursMode((prev) => !prev)}
-                        className="text-[11px] font-semibold text-emerald-600 hover:text-emerald-800 hover:underline"
+                        className="text-xs font-medium text-blue-600 hover:underline cursor-pointer"
                       >
-                        {customHoursMode ? 'Use Time Pickers' : 'Type Custom'}
+                        {customHoursMode ? 'Use pickers' : 'Custom'}
                       </button>
-                      <CharCount value={formData.operatingHours} max={LIMITS.operatingHours.max} />
                     </div>
-                  </div>
 
-                  {!customHoursMode ? (
-                    <div className="space-y-3">
-                      {/* Quick preset chips */}
-                      <div className="flex flex-wrap gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => handleApplyHoursPreset('08:00', '17:00')}
-                          className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-all ${
-                            !is24Hours && startTime === '08:00' && endTime === '17:00'
-                              ? 'bg-emerald-600 text-white shadow-sm'
-                              : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
-                          }`}
-                        >
-                          8:00 AM – 5:00 PM
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleApplyHoursPreset('08:00', '12:00', '8:00 AM - 12:00 NN')}
-                          className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-all ${
-                            !is24Hours && startTime === '08:00' && endTime === '12:00'
-                              ? 'bg-emerald-600 text-white shadow-sm'
-                              : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
-                          }`}
-                        >
-                          8:00 AM – 12:00 NN
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleApplyHoursPreset('13:00', '17:00')}
-                          className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-all ${
-                            !is24Hours && startTime === '13:00' && endTime === '17:00'
-                              ? 'bg-emerald-600 text-white shadow-sm'
-                              : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
-                          }`}
-                        >
-                          1:00 PM – 5:00 PM
-                        </button>
-                        <button
-                          type="button"
-                          onClick={handleToggle24Hours}
-                          className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-all ${
-                            is24Hours
-                              ? 'bg-emerald-600 text-white shadow-sm'
-                              : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
-                          }`}
-                        >
-                          24/7 (Open 24 Hours)
-                        </button>
-                      </div>
+                    {!customHoursMode ? (
+                      <div className="space-y-2.5">
+                        <div className="flex flex-wrap gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => handleApplyHoursPreset('08:00', '17:00')}
+                            className={`px-2.5 py-1 text-xs rounded-md font-medium transition-colors cursor-pointer ${
+                              !is24Hours && startTime === '08:00' && endTime === '17:00'
+                                ? 'bg-blue-600 text-white'
+                                : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                            }`}
+                          >
+                            8 AM – 5 PM
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleApplyHoursPreset('08:00', '12:00', '8:00 AM - 12:00 NN')}
+                            className={`px-2.5 py-1 text-xs rounded-md font-medium transition-colors cursor-pointer ${
+                              !is24Hours && startTime === '08:00' && endTime === '12:00'
+                                ? 'bg-blue-600 text-white'
+                                : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                            }`}
+                          >
+                            8 AM – 12 NN
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleApplyHoursPreset('13:00', '17:00')}
+                            className={`px-2.5 py-1 text-xs rounded-md font-medium transition-colors cursor-pointer ${
+                              !is24Hours && startTime === '13:00' && endTime === '17:00'
+                                ? 'bg-blue-600 text-white'
+                                : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                            }`}
+                          >
+                            1 PM – 5 PM
+                          </button>
+                          <button
+                            type="button"
+                            onClick={handleToggle24Hours}
+                            className={`px-2.5 py-1 text-xs rounded-md font-medium transition-colors cursor-pointer ${
+                              is24Hours
+                                ? 'bg-blue-600 text-white'
+                                : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                            }`}
+                          >
+                            24/7
+                          </button>
+                        </div>
 
-                      {/* Time Picker Inputs */}
-                      {!is24Hours ? (
-                        <div className="grid grid-cols-2 gap-2">
-                          <div>
-                            <label className="block text-[11px] font-medium text-slate-500 mb-1">
-                              Opening Time
-                            </label>
+                        {!is24Hours && (
+                          <div className="grid grid-cols-2 gap-2">
                             <input
                               type="time"
                               value={startTime}
                               onChange={(e) => handleTimeChange(e.target.value, endTime)}
-                              className="w-full text-xs font-semibold px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                              className="w-full text-sm px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-slate-800 outline-none focus:border-slate-400"
                             />
-                          </div>
-                          <div>
-                            <label className="block text-[11px] font-medium text-slate-500 mb-1">
-                              Closing Time
-                            </label>
                             <input
                               type="time"
                               value={endTime}
                               onChange={(e) => handleTimeChange(startTime, e.target.value)}
-                              className="w-full text-xs font-semibold px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                              className="w-full text-sm px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-slate-800 outline-none focus:border-slate-400"
                             />
                           </div>
-                        </div>
-                      ) : (
-                        <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-800 font-medium text-center">
-                          Active: Open 24 Hours / 7 Days a week (Round-the-clock)
-                        </div>
-                      )}
-
-                      {/* Output Preview */}
-                      <div className="bg-white px-3 py-2 rounded-lg border border-slate-200 flex items-center justify-between text-xs">
-                        <span className="text-slate-500">Summary:</span>
-                        <span className="font-semibold text-slate-800">
-                          {formData.operatingHours || <span className="text-slate-400 italic">None selected</span>}
-                        </span>
+                        )}
                       </div>
-                    </div>
-                  ) : (
-                    <div className="space-y-2">
+                    ) : (
                       <input
                         type="text"
                         maxLength={LIMITS.operatingHours.max}
@@ -1568,62 +1672,43 @@ export default function ServicesManagement() {
                         value={formData.operatingHours}
                         onChange={(e) => handleFieldChange('operatingHours', e.target.value)}
                       />
-                      <p className="text-[11px] text-slate-500">
-                        Type your specific operating hours phrasing. Click "Use Time Pickers" above to switch back.
-                      </p>
-                    </div>
-                  )}
-                  <FieldError field="operatingHours" />
+                    )}
+                    <FieldError field="operatingHours" />
+                  </div>
+
+                  <div className="pt-2 border-t border-slate-200/70 flex items-center justify-between text-xs text-slate-500">
+                    <span>Selected:</span>
+                    <span className="font-medium text-slate-800">
+                      {formData.operatingHours || 'None'}
+                    </span>
+                  </div>
                 </div>
               </div>
             </FormSection>
           )}
 
-          <FormSection title="Requirements & Steps Checklist">
+          <FormSection title="Requirements & Steps">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Requirements */}
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider">
-                    Requirements (One per line)
-                  </label>
-                  <CharCount value={formData.requirements} max={LIMITS.requirements.max} />
-                </div>
-                <textarea
-                  rows={5}
-                  maxLength={LIMITS.requirements.max}
-                  placeholder={`1 Valid Government Issued ID\nCedula (Community Tax Certificate)\nProof of Residency`}
-                  className={`${inputClass('requirements')} resize-y font-mono text-xs`}
-                  value={formData.requirements}
-                  onChange={(e) => handleFieldChange('requirements', e.target.value)}
-                />
-                <FieldError field="requirements" />
-                <p className="mt-1 text-[11px] text-slate-400">
-                  Each line appears as a separate checklist item with a checkmark on the public details page.
-                </p>
-              </div>
+              <ListBuilderField
+                label="Requirements"
+                value={formData.requirements}
+                max={LIMITS.requirements.max}
+                placeholder="Type a requirement & press Add..."
+                suggestions={REQUIREMENT_SUGGESTIONS}
+                error={touched.requirements ? errors.requirements : undefined}
+                onChange={(val) => handleFieldChange('requirements', val)}
+              />
 
-              {/* Steps */}
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider">
-                    Application Steps (One per line)
-                  </label>
-                  <CharCount value={formData.steps} max={LIMITS.steps.max} />
-                </div>
-                <textarea
-                  rows={5}
-                  maxLength={LIMITS.steps.max}
-                  placeholder={`Fill out application form\nSubmit requirements for validation\nPay corresponding fee at treasury\nClaim document at release window`}
-                  className={`${inputClass('steps')} resize-y font-mono text-xs`}
-                  value={formData.steps}
-                  onChange={(e) => handleFieldChange('steps', e.target.value)}
-                />
-                <FieldError field="steps" />
-                <p className="mt-1 text-[11px] text-slate-400">
-                  Each line appears as a numbered step (1, 2, 3...) on the public details page.
-                </p>
-              </div>
+              <ListBuilderField
+                label="Application Steps"
+                value={formData.steps}
+                max={LIMITS.steps.max}
+                placeholder="Type a step & press Add..."
+                suggestions={STEP_SUGGESTIONS}
+                numbered
+                error={touched.steps ? errors.steps : undefined}
+                onChange={(val) => handleFieldChange('steps', val)}
+              />
             </div>
           </FormSection>
         </div>

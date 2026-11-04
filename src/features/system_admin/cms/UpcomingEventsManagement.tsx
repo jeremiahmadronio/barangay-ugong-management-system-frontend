@@ -1,8 +1,7 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 import { settingsService } from '@/config/api/cms/cms.service'
-import {
-  PageHeader,
+import { PageHeader } from "@/components/ui/PageHeader";
 import { ConfirmationDialog } from "@/components/ui/ConfirmationDialog";
 import { FeedbackDialog } from "@/components/ui/FeedbackDialog";
 import { FormModal } from "@/components/ui/FormModal";
@@ -106,9 +105,9 @@ function CharCount({ value, max, min }: { value: string; max: number; min?: numb
 
   return (
     <span
-      className={`text-[11px] tabular-nums font-medium transition-colors ${
+      className={`text-[11px] tabular-nums font-normal transition-colors ${
         isOver
-          ? "text-rose-500 font-bold"
+          ? "text-rose-500 font-medium"
           : isUnder
           ? "text-amber-500"
           : isNear
@@ -473,10 +472,10 @@ export const UpcomingEventsManagement = () => {
         header: "EVENT DETAILS",
         render: (row) => (
           <div className="max-w-xs">
-            <div className="font-semibold text-slate-900 text-sm">{row.title}</div>
-            <div className="text-xs text-slate-400 line-clamp-1 mt-0.5">
+            <p className="font-medium text-slate-800 text-sm leading-snug">{row.title}</p>
+            <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">
               {row.description}
-            </div>
+            </p>
           </div>
         ),
       },
@@ -484,7 +483,7 @@ export const UpcomingEventsManagement = () => {
         key: "date",
         header: "DATE",
         render: (row) => (
-          <span className="text-sm font-medium text-slate-800">
+          <span className="text-sm font-normal text-slate-700 whitespace-nowrap">
             {formatDateDisplay(row.date)}
           </span>
         ),
@@ -496,7 +495,7 @@ export const UpcomingEventsManagement = () => {
           const start = format12HourTime(row.startTime);
           const end = format12HourTime(row.endTime);
           return (
-            <span className="text-xs font-medium text-slate-600">
+            <span className="text-sm font-normal text-slate-600 whitespace-nowrap">
               {start && end ? `${start} – ${end}` : start || end || "TBD"}
             </span>
           );
@@ -506,7 +505,7 @@ export const UpcomingEventsManagement = () => {
         key: "location",
         header: "VENUE / LOCATION",
         render: (row) => (
-          <span className="text-xs font-medium text-slate-700">
+          <span className="text-sm font-normal text-slate-600">
             {row.location}
           </span>
         ),
@@ -550,15 +549,15 @@ export const UpcomingEventsManagement = () => {
   );
 
   const inputClass = (field: string) =>
-    `w-full px-3 py-2 text-sm border rounded-lg outline-none bg-white text-slate-800 placeholder:text-slate-400 transition-colors ${
+    `mt-1.5 w-full px-3.5 py-2.5 text-sm border rounded-lg outline-none bg-white text-slate-800 placeholder:text-slate-400 transition-colors ${
       touched[field] && errors[field]
-        ? "border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20"
-        : "border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+        ? "border-rose-400 bg-rose-50/20 focus:border-rose-500"
+        : "border-slate-300 focus:border-slate-400 focus:bg-slate-50/40"
     }`;
 
   const FieldError = ({ field }: { field: string }) => {
     if (!touched[field] || !errors[field]) return null;
-    return <p className="text-xs text-rose-500 mt-1 font-medium">{errors[field]}</p>;
+    return <p className="text-xs text-rose-600 mt-1.5 font-normal">{errors[field]}</p>;
   };
 
   return (
@@ -592,6 +591,7 @@ export const UpcomingEventsManagement = () => {
           columns={columns}
           rowKey={(row) => `${row.date}-${row.title}-${row.originalIndex}`}
           actions={tableActions}
+          onRowClick={(row) => handleStartEdit(row.originalIndex)}
           pageSize={7}
           emptyTitle="No scheduled events found"
           emptyDescription="No events match your current filter criteria. Click 'Add Event' above to create one."
@@ -618,7 +618,7 @@ export const UpcomingEventsManagement = () => {
           <FormSection title="Schedule & Timing">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+                <label className="block text-sm font-medium text-slate-700">
                   Date <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -630,7 +630,7 @@ export const UpcomingEventsManagement = () => {
                 <FieldError field="date" />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+                <label className="block text-sm font-medium text-slate-700">
                   Start Time <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -642,7 +642,7 @@ export const UpcomingEventsManagement = () => {
                 <FieldError field="startTime" />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+                <label className="block text-sm font-medium text-slate-700">
                   End Time <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -659,8 +659,8 @@ export const UpcomingEventsManagement = () => {
           <FormSection title="Event Details">
             <div className="space-y-4">
               <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider">
+                <div className="flex items-center justify-between">
+                  <label className="block text-sm font-medium text-slate-700">
                     Event Title <span className="text-rose-500">*</span>
                   </label>
                   <CharCount
@@ -679,8 +679,7 @@ export const UpcomingEventsManagement = () => {
                 />
 
                 {/* Quick Event Title Suggestions */}
-                <div className="mt-2 flex flex-wrap gap-1 items-center">
-                  <span className="text-[10px] text-slate-400 font-medium mr-1">Suggestions:</span>
+                <div className="mt-2 flex flex-wrap gap-1.5">
                   {EVENT_TITLE_SUGGESTIONS.map((title) => {
                     const isSelected = formData.title === title;
                     return (
@@ -688,10 +687,10 @@ export const UpcomingEventsManagement = () => {
                         key={title}
                         type="button"
                         onClick={() => handleFieldChange("title", title)}
-                        className={`text-[10px] px-2 py-0.5 rounded-md border transition-colors cursor-pointer ${
+                        className={`text-[11px] px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
                           isSelected
-                            ? "bg-blue-50 border-blue-400 text-blue-700 font-semibold"
-                            : "bg-white border-slate-200 text-slate-600 hover:border-blue-400 hover:text-blue-600"
+                            ? "bg-blue-600 border-blue-600 text-white"
+                            : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"
                         }`}
                       >
                         {title}
@@ -704,8 +703,8 @@ export const UpcomingEventsManagement = () => {
               </div>
 
               <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider">
+                <div className="flex items-center justify-between">
+                  <label className="block text-sm font-medium text-slate-700">
                     Venue / Location <span className="text-rose-500">*</span>
                   </label>
                   <CharCount
@@ -724,8 +723,7 @@ export const UpcomingEventsManagement = () => {
                 />
 
                 {/* Quick Venue Suggestions */}
-                <div className="mt-2 flex flex-wrap gap-1 items-center">
-                  <span className="text-[10px] text-slate-400 font-medium mr-1">Suggestions:</span>
+                <div className="mt-2 flex flex-wrap gap-1.5">
                   {VENUE_SUGGESTIONS.map((venue) => {
                     const isSelected = formData.location === venue;
                     return (
@@ -733,10 +731,10 @@ export const UpcomingEventsManagement = () => {
                         key={venue}
                         type="button"
                         onClick={() => handleFieldChange("location", venue)}
-                        className={`text-[10px] px-2 py-0.5 rounded-md border transition-colors cursor-pointer ${
+                        className={`text-[11px] px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
                           isSelected
-                            ? "bg-blue-50 border-blue-400 text-blue-700 font-semibold"
-                            : "bg-white border-slate-200 text-slate-600 hover:border-blue-400 hover:text-blue-600"
+                            ? "bg-blue-600 border-blue-600 text-white"
+                            : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"
                         }`}
                       >
                         {venue}
@@ -749,8 +747,8 @@ export const UpcomingEventsManagement = () => {
               </div>
 
               <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider">
+                <div className="flex items-center justify-between">
+                  <label className="block text-sm font-medium text-slate-700">
                     Description <span className="text-rose-500">*</span>
                   </label>
                   <CharCount

@@ -167,47 +167,6 @@ export const FtjsPage = () => {
     fetchSummaryTable()
   }, [fetchSummaryTable, location.pathname, location.key])
 
-  // Sub-routes checks
-  if (
-    location.pathname.endsWith('/dashboard') ||
-    location.pathname.includes('/dashboard')
-  ) {
-    return <FtjsDashboard />
-  }
-
-  if (location.pathname.includes('/archive')) {
-    return <FtjsArchive />
-  }
-
-  if (location.pathname.includes('/reports')) {
-    return <FtjsReports />
-  }
-
-  if (
-    location.pathname.includes('/issuance') ||
-    location.pathname.includes('/entry') ||
-    location.pathname.includes('/new')
-  ) {
-    if (isPermLoading) {
-      return (
-        <div className="min-h-[60vh] flex items-center justify-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600" />
-        </div>
-      )
-    }
-    if (!hasPermission('Issue FTJS')) {
-      return (
-        <div className="py-12 flex justify-center">
-          <PermissionDeniedPage
-            title="You don't have permission to issue FTJS certificates!"
-            message="The owner of the workspace has not given you permission to issue First-Time Jobseeker certificates. Please contact the administrator."
-          />
-        </div>
-      )
-    }
-    return <IssuanceForm />
-  }
-
   const handleApplyFilter = (applied: FilterValues) => {
     setFilterValues(applied)
   }
@@ -424,6 +383,47 @@ export const FtjsPage = () => {
 
     return list
   }, [hasPermission, isSystemAdmin, handleView, handleArchiveRecord, handleDeleteRecord])
+
+  // Sub-routes — rendered AFTER all hooks so React hook order is stable
+  if (
+    location.pathname.endsWith('/dashboard') ||
+    location.pathname.includes('/dashboard')
+  ) {
+    return <FtjsDashboard />
+  }
+
+  if (location.pathname.includes('/archive')) {
+    return <FtjsArchive />
+  }
+
+  if (location.pathname.includes('/reports')) {
+    return <FtjsReports />
+  }
+
+  if (
+    location.pathname.includes('/issuance') ||
+    location.pathname.includes('/entry') ||
+    location.pathname.includes('/new')
+  ) {
+    if (isPermLoading) {
+      return (
+        <div className="min-h-[60vh] flex items-center justify-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600" />
+        </div>
+      )
+    }
+    if (!hasPermission('Issue FTJS')) {
+      return (
+        <div className="py-12 flex justify-center">
+          <PermissionDeniedPage
+            title="You don't have permission to issue FTJS certificates!"
+            message="The owner of the workspace has not given you permission to issue First-Time Jobseeker certificates. Please contact the administrator."
+          />
+        </div>
+      )
+    }
+    return <IssuanceForm />
+  }
 
   return (
     <div className="space-y-6">

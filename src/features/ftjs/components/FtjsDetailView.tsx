@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Printer,
   User as UserIcon,
@@ -28,7 +28,7 @@ import type {
   LinkedBlotterResponseDTO,
 } from '@/config/api/ftjs/ftjs.types'
 import { formatDate, formatEnumLabel } from '@/utils/formatters'
-import { generateFtjsCertificate } from './generateFtjsCertificate'
+import { generateFtjsCertificate } from '../generateFtjsCertificate'
 import { useAuth } from '@/hooks/useAuth'
 import { useUserPermissions } from '@/hooks/useUserPermissions'
 import { PermissionDeniedPage } from '@/components/ui/PermissionDeniedPage'
@@ -578,6 +578,16 @@ export function FtjsDetailView({
   const [activeTab, setActiveTab] = useState('overview')
   const [reIssuanceCount, setReIssuanceCount] = useState(0)
   const [notesCount, setNotesCount] = useState(0)
+  const notesCountRef = useRef(0)
+  const reIssuanceCountRef = useRef(0)
+  const handleNotesCountChange = useCallback((count: number) => {
+    notesCountRef.current = count
+    setNotesCount(count)
+  }, [])
+  const handleReIssuanceCountChange = useCallback((count: number) => {
+    reIssuanceCountRef.current = count
+    setReIssuanceCount(count)
+  }, [])
   const [isReissuanceModalOpen, setIsReissuanceModalOpen] = useState(false)
 
   useEffect(() => {
@@ -611,6 +621,33 @@ export function FtjsDetailView({
       setIsReissuanceModalOpen(true)
     }
   }, [onReIssue, readOnly, canReissue])
+
+  // Stable callbacks for DetailCaseNotesPanel — must NOT be inside useMemo
+  // to avoid re-creating them every time notesCount changes (which causes infinite re-render loops)
+  const handleFetchNotes = useCallback(async (id: number | string) => {
+    const res = await ftjsService.getNotes(Number(id))
+    return res.map((n) => ({
+      id: n.id,
+      note: n.note,
+      createdBy: n.createdBy,
+      createdAt: n.createdAt,
+    }))
+  }, [])
+
+  const handleAddNote = useCallback(
+    isEffectiveReadOnly || !canManageNotes
+      ? undefined!
+      : async (id: number | string, noteText: string) => {
+          const res = await ftjsService.addNote(Number(id), noteText)
+          return {
+            id: res.id,
+            note: res.note,
+            createdBy: res.createdBy,
+            createdAt: res.createdAt,
+          }
+        },
+    [isEffectiveReadOnly, canManageNotes]
+  )
 
   const fetchDetail = useCallback(async () => {
     setIsLoading(true)
@@ -798,7 +835,7 @@ export function FtjsDetailView({
       },
       {
         id: 'notes',
-        label: `Notes ${notesCount > 0 ? `(${notesCount})` : ''}`,
+        label: `Notes ${notesCountRef.current > 0 ? `(${notesCountRef.current})` : ''}`,
         content: !canManageNotes ? (
           <div className="py-6 flex items-center justify-center">
             <PermissionDeniedPage
@@ -810,30 +847,10 @@ export function FtjsDetailView({
         ) : (
           <DetailCaseNotesPanel
             caseId={ftjsId}
-            onNotesCountChange={setNotesCount}
+            onNotesCountChange={handleNotesCountChange}
             isReadOnly={isEffectiveReadOnly || !canManageNotes}
-            onFetchNotes={async (id) => {
-              const res = await ftjsService.getNotes(Number(id))
-              return res.map((n) => ({
-                id: n.id,
-                note: n.note,
-                createdBy: n.createdBy,
-                createdAt: n.createdAt,
-              }))
-            }}
-            onAddNote={
-              isEffectiveReadOnly || !canManageNotes
-                ? undefined
-                : async (id, noteText) => {
-                    const res = await ftjsService.addNote(Number(id), noteText)
-                    return {
-                      id: res.id,
-                      note: res.note,
-                      createdBy: res.createdBy,
-                      createdAt: res.createdAt,
-                    }
-                  }
-            }
+            onFetchNotes={handleFetchNotes}
+            onAddNote={isEffectiveReadOnly || !canManageNotes ? undefined : handleAddNote}
             emptyTitle="Application Notes"
             emptyDescription="No notes or remarks have been recorded for this FTJS application yet."
           />
@@ -848,11 +865,11 @@ export function FtjsDetailView({
         ? [
             {
               id: 'reissuance',
-              label: `Re-Issuance ${reIssuanceCount > 0 ? `(${reIssuanceCount})` : ''}`,
+              label: `Re-Issuance ${reIssuanceCountRef.current > 0 ? `(${reIssuanceCountRef.current})` : ''}`,
               content: (
                 <FtjsReIssuancePanel
                   ftjsId={ftjsId}
-                  onCountChange={setReIssuanceCount}
+                  onCountChange={handleReIssuanceCountChange}
                   onRequestNew={isEffectiveReadOnly || !canReissue ? undefined : handleOpenReissueModal}
                   onPrint={isEffectiveReadOnly ? undefined : handlePrintClick}
                 />
@@ -861,7 +878,7 @@ export function FtjsDetailView({
           ]
         : []),
     ]
-  }, [detail, ftjsId, notesCount, reIssuanceCount, handlePrintClick, handleOpenReissueModal, isEffectiveReadOnly, canManageNotes, canReissue])
+  }, [detail, ftjsId, handlePrintClick, handleOpenReissueModal, isEffectiveReadOnly, canManageNotes, canReissue, handleFetchNotes, handleAddNote, handleNotesCountChange, handleReIssuanceCountChange])
 
   // ── Render ──────────────────────────────────────────────────────────────
 

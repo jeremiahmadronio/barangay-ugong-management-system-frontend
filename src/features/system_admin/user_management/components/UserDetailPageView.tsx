@@ -95,11 +95,10 @@ function UserActivityTabPanel({ activities }: { activities?: ActivityItem[] }) {
       {/* Header & Filter Controls Bar */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-2xs">
         <div className="flex items-center gap-2">
-          <Clock className="h-4 w-4 text-slate-500" />
-          <h3 className="text-sm font-semibold text-slate-800">
+          <h3 className="text-sm font-medium text-slate-800">
             Account Activity & Audit Logs
           </h3>
-          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600 font-normal">
             {filtered.length} {filtered.length === 1 ? 'event' : 'events'}
           </span>
         </div>

@@ -56,19 +56,25 @@ export function Pagination({
       </p>
 
       {safeTotalItems > 0 && (
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 w-full justify-between sm:w-auto sm:justify-end">
           <button
             type="button"
             aria-label="Previous page"
             disabled={safePage <= 1}
             onClick={() => handleSafePageChange(safePage - 1)}
-            className="flex h-9 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-600 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:bg-white disabled:hover:text-slate-600 cursor-pointer"
+            className="flex h-8 sm:h-9 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 sm:px-3 text-xs sm:text-sm font-medium text-slate-600 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:bg-white disabled:hover:text-slate-600 cursor-pointer"
           >
             <ChevronLeft size={16} />
             <span className="hidden sm:inline">Prev</span>
           </button>
 
-          <div className="flex items-center gap-1">
+          {/* Mobile Page Indicator */}
+          <span className="text-xs font-semibold text-slate-600 sm:hidden px-2">
+            Page {safePage} of {safePageCount}
+          </span>
+
+          {/* Desktop Number Buttons */}
+          <div className="hidden sm:flex items-center gap-1">
             {pages.map((p, i) =>
               p === 'gap' ? (
                 <span
@@ -101,7 +107,7 @@ export function Pagination({
             aria-label="Next page"
             disabled={safePage >= safePageCount}
             onClick={() => handleSafePageChange(safePage + 1)}
-            className="flex h-9 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-600 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:bg-white disabled:hover:text-slate-600 cursor-pointer"
+            className="flex h-8 sm:h-9 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 sm:px-3 text-xs sm:text-sm font-medium text-slate-600 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:bg-white disabled:hover:text-slate-600 cursor-pointer"
           >
             <span className="hidden sm:inline">Next</span>
             <ChevronRight size={16} />

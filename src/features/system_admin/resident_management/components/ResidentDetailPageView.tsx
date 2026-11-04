@@ -253,18 +253,20 @@ export function ResidentDetailPageView({
   const documentsContent = (
     <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs space-y-4">
       <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-        <div className="flex items-center gap-2">
-          <Paperclip className="h-5 w-5 text-blue-600" />
-          <h3 className="text-base font-bold text-slate-900">
-            Attached Files & Verification Documents ({residentDetail.attachedFiles?.length || 0})
-          </h3>
-        </div>
+        <h3 className="text-sm font-medium text-slate-800">
+          Attached Files & Verification Documents ({residentDetail.attachedFiles?.length || 0})
+        </h3>
       </div>
 
       {(!residentDetail.attachedFiles || residentDetail.attachedFiles.length === 0) ? (
-        <p className="text-sm text-slate-400 italic py-2">
-          No files or verification documents attached to this profile.
-        </p>
+        <div className="py-8 text-center space-y-1">
+          <p className="text-sm font-semibold text-slate-700">
+            No Documents Attached
+          </p>
+          <p className="text-xs text-slate-400">
+            No files or verification documents attached to this resident profile yet.
+          </p>
+        </div>
       ) : (
         <div className="space-y-2.5">
           {residentDetail.attachedFiles.map((doc) => {
@@ -376,12 +378,11 @@ export function ResidentDetailPageView({
   const caseHistoryContent = (
     <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs space-y-4">
       <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between border-b border-slate-100 pb-3">
-        <div className="flex items-center gap-2.5 shrink-0">
-          <Scale className="h-5 w-5 text-blue-600 shrink-0" />
-          <h3 className="text-base font-bold text-slate-900 whitespace-nowrap">
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="text-sm font-medium text-slate-800">
             Barangay Case History & Records
           </h3>
-          <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600 whitespace-nowrap">
+          <span className="hidden sm:inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600 font-normal whitespace-nowrap">
             {filteredCases.length} {filteredCases.length === 1 ? 'case' : 'cases'}
           </span>
         </div>
@@ -457,46 +458,99 @@ export function ResidentDetailPageView({
           </p>
         </div>
       ) : (
-        <div className="max-h-[460px] overflow-y-auto overflow-x-auto rounded-xl border border-slate-200/80">
-          <table className="w-full text-left text-xs">
-            <thead className="sticky top-0 bg-slate-50 z-10 shadow-2xs">
-              <tr className="border-b border-slate-200 bg-slate-50 text-slate-600 font-bold uppercase tracking-wider text-[11px]">
-                <th className="py-3 px-3.5 whitespace-nowrap">Case Number</th>
-                <th className="py-3 px-3 whitespace-nowrap">Department</th>
-                <th className="py-3 px-3 whitespace-nowrap">Involved Role</th>
-                <th className="py-3 px-3 text-center whitespace-nowrap">Status</th>
-                <th className="py-3 px-3.5 text-right whitespace-nowrap">Date Filed</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 text-slate-700 bg-white">
-              {filteredCases.map((c) => (
-                <tr key={c.caseId || c.caseNumber} className="hover:bg-slate-50/60 transition-colors">
-                  <td className="py-3 px-3.5 font-bold text-slate-900 whitespace-nowrap">
-                    {c.caseNumber}
-                  </td>
-                  <td className="py-3 px-3 whitespace-nowrap">
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+        <>
+          {/* Mobile Card / Box View (Visible on < md) */}
+          <div className="md:hidden space-y-3">
+            {filteredCases.map((c) => (
+              <div
+                key={c.caseId || c.caseNumber}
+                className="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-2xs space-y-2.5"
+              >
+                {/* Card Header: Case Number & Date */}
+                <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-2">
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
+                      Case Number
+                    </span>
+                    <span className="text-sm font-bold text-slate-900 break-words">
+                      {c.caseNumber}
+                    </span>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <span className="text-[10px] font-medium text-slate-400 block mb-0.5">
+                      Date Filed
+                    </span>
+                    <span className="text-xs font-semibold text-slate-600">
+                      {c.dateFiled ? formatDate(c.dateFiled) : '—'}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Card Details: Department, Role, Status */}
+                <div className="space-y-2 pt-0.5 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-slate-400 font-normal">Department:</span>
+                    <span className="text-slate-700 font-medium">
                       {c.department}
                     </span>
-                  </td>
-                  <td className="py-3 px-3 whitespace-nowrap">
-                    <Badge tone={getRoleBadgeTone(c.role)}>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 border-t border-slate-100/70 pt-1.5">
+                    <span className="text-slate-400 font-normal">Involved Role:</span>
+                    <span className="text-slate-700 font-medium">
                       {c.role}
-                    </Badge>
-                  </td>
-                  <td className="py-3 px-3 text-center whitespace-nowrap">
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 border-t border-slate-100/70 pt-1.5">
+                    <span className="text-slate-400 font-normal">Status:</span>
                     <Badge tone={getStatusBadgeTone(c.status)}>
                       {c.status.replace(/_/g, ' ')}
                     </Badge>
-                  </td>
-                  <td className="py-3 px-3.5 text-right text-slate-500 font-medium whitespace-nowrap">
-                    {c.dateFiled ? formatDate(c.dateFiled) : '—'}
-                  </td>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Table View (Visible on md+) */}
+          <div className="hidden md:block max-h-[460px] overflow-y-auto overflow-x-auto rounded-xl border border-slate-200/80">
+            <table className="w-full text-left text-xs">
+              <thead className="sticky top-0 bg-slate-50 z-10 shadow-2xs">
+                <tr className="border-b border-slate-200 bg-slate-50 text-slate-500 font-medium uppercase tracking-wider text-[11px]">
+                  <th className="py-3 px-3.5 whitespace-nowrap">Case Number</th>
+                  <th className="py-3 px-3 whitespace-nowrap">Department</th>
+                  <th className="py-3 px-3 whitespace-nowrap">Involved Role</th>
+                  <th className="py-3 px-3 text-center whitespace-nowrap">Status</th>
+                  <th className="py-3 px-3.5 text-right whitespace-nowrap">Date Filed</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700 bg-white">
+                {filteredCases.map((c) => (
+                  <tr key={c.caseId || c.caseNumber} className="hover:bg-slate-50/60 transition-colors">
+                    <td className="py-3 px-3.5 font-medium text-slate-800 whitespace-nowrap">
+                      {c.caseNumber}
+                    </td>
+                    <td className="py-3 px-3 whitespace-nowrap text-slate-600 font-normal">
+                      {c.department}
+                    </td>
+                    <td className="py-3 px-3 whitespace-nowrap text-slate-600 font-normal">
+                      {c.role}
+                    </td>
+                    <td className="py-3 px-3 text-center whitespace-nowrap">
+                      <Badge tone={getStatusBadgeTone(c.status)}>
+                        {c.status.replace(/_/g, ' ')}
+                      </Badge>
+                    </td>
+                    <td className="py-3 px-3.5 text-right text-slate-500 font-normal whitespace-nowrap">
+                      {c.dateFiled ? formatDate(c.dateFiled) : '—'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </div>
   )
@@ -541,12 +595,11 @@ export function ResidentDetailPageView({
   const clearancesContent = (
     <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs space-y-4">
       <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between border-b border-slate-100 pb-3">
-        <div className="flex items-center gap-2.5 shrink-0">
-          <FileCheck className="h-5 w-5 text-blue-600 shrink-0" />
-          <h3 className="text-base font-bold text-slate-900 whitespace-nowrap">
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="text-sm font-medium text-slate-800">
             Issued Clearances & Certifications
           </h3>
-          <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600 whitespace-nowrap">
+          <span className="hidden sm:inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600 font-normal whitespace-nowrap">
             {filteredClearances.length} {filteredClearances.length === 1 ? 'record' : 'records'}
           </span>
         </div>
@@ -622,42 +675,94 @@ export function ResidentDetailPageView({
           </p>
         </div>
       ) : (
-        <div className="max-h-[460px] overflow-y-auto overflow-x-auto rounded-xl border border-slate-200/80">
-          <table className="w-full text-left text-xs">
-            <thead className="sticky top-0 bg-slate-50 z-10 shadow-2xs">
-              <tr className="border-b border-slate-200 bg-slate-50 text-slate-600 font-bold uppercase tracking-wider text-[11px]">
-                <th className="py-3 px-3.5 whitespace-nowrap">Certificate No.</th>
-                <th className="py-3 px-3.5">Clearance Type</th>
-                <th className="py-3 px-3 text-center whitespace-nowrap">Status</th>
-                <th className="py-3 px-3 text-center whitespace-nowrap">Expiry Date</th>
-                <th className="py-3 px-3.5 text-right whitespace-nowrap">Date Issued</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 text-slate-700 bg-white">
-              {filteredClearances.map((c) => (
-                <tr key={c.clearanceId || c.certNumber} className="hover:bg-slate-50/60 transition-colors">
-                  <td className="py-3 px-3.5 font-bold text-slate-900 whitespace-nowrap">
-                    {c.certNumber}
-                  </td>
-                  <td className="py-3 px-3.5 font-semibold text-slate-800 whitespace-nowrap max-w-[240px] truncate" title={c.clearanceType}>
-                    {c.clearanceType || 'Barangay Clearance'}
-                  </td>
-                  <td className="py-3 px-3 text-center whitespace-nowrap">
+        <>
+          {/* Mobile Card / Box View (Visible on < md) */}
+          <div className="md:hidden space-y-3">
+            {filteredClearances.map((c) => (
+              <div
+                key={c.clearanceId || c.certNumber}
+                className="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-2xs space-y-2.5"
+              >
+                <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-2">
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
+                      Certificate No.
+                    </span>
+                    <span className="text-sm font-bold text-slate-900 break-words">
+                      {c.certNumber}
+                    </span>
+                  </div>
+                  <div className="text-right shrink-0">
                     <Badge tone={getClearanceStatusTone(c.status)}>
                       {c.status}
                     </Badge>
-                  </td>
-                  <td className="py-3 px-3 text-center text-slate-500 font-medium whitespace-nowrap">
-                    {c.expiryDate ? formatDate(c.expiryDate) : '—'}
-                  </td>
-                  <td className="py-3 px-3.5 text-right text-slate-500 font-medium whitespace-nowrap">
-                    {c.issuedAt ? formatDate(c.issuedAt) : '—'}
-                  </td>
+                  </div>
+                </div>
+
+                <div className="space-y-2 pt-0.5 text-xs">
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="text-slate-400 font-medium shrink-0">Clearance Type:</span>
+                    <span className="font-semibold text-slate-800 text-right">
+                      {c.clearanceType || 'Barangay Clearance'}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 border-t border-slate-100/70 pt-1.5">
+                    <span className="text-slate-400 font-medium">Date Issued:</span>
+                    <span className="text-slate-600 font-medium">
+                      {c.issuedAt ? formatDate(c.issuedAt) : '—'}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 border-t border-slate-100/70 pt-1.5">
+                    <span className="text-slate-400 font-medium">Expiry Date:</span>
+                    <span className="text-slate-600 font-medium">
+                      {c.expiryDate ? formatDate(c.expiryDate) : '—'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Table View (Visible on md+) */}
+          <div className="hidden md:block max-h-[460px] overflow-y-auto overflow-x-auto rounded-xl border border-slate-200/80">
+            <table className="w-full text-left text-xs">
+              <thead className="sticky top-0 bg-slate-50 z-10 shadow-2xs">
+                <tr className="border-b border-slate-200 bg-slate-50 text-slate-500 font-medium uppercase tracking-wider text-[11px]">
+                  <th className="py-3 px-3.5 whitespace-nowrap">Certificate No.</th>
+                  <th className="py-3 px-3.5">Clearance Type</th>
+                  <th className="py-3 px-3 text-center whitespace-nowrap">Status</th>
+                  <th className="py-3 px-3 text-center whitespace-nowrap">Expiry Date</th>
+                  <th className="py-3 px-3.5 text-right whitespace-nowrap">Date Issued</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700 bg-white">
+                {filteredClearances.map((c) => (
+                  <tr key={c.clearanceId || c.certNumber} className="hover:bg-slate-50/60 transition-colors">
+                    <td className="py-3 px-3.5 font-medium text-slate-800 whitespace-nowrap">
+                      {c.certNumber}
+                    </td>
+                    <td className="py-3 px-3.5 text-slate-600 font-normal whitespace-nowrap max-w-[240px] truncate" title={c.clearanceType}>
+                      {c.clearanceType || 'Barangay Clearance'}
+                    </td>
+                    <td className="py-3 px-3 text-center whitespace-nowrap">
+                      <Badge tone={getClearanceStatusTone(c.status)}>
+                        {c.status}
+                      </Badge>
+                    </td>
+                    <td className="py-3 px-3 text-center text-slate-500 font-normal whitespace-nowrap">
+                      {c.expiryDate ? formatDate(c.expiryDate) : '—'}
+                    </td>
+                    <td className="py-3 px-3.5 text-right text-slate-500 font-normal whitespace-nowrap">
+                      {c.issuedAt ? formatDate(c.issuedAt) : '—'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </div>
   )
@@ -694,12 +799,11 @@ export function ResidentDetailPageView({
   const ftjsContent = (
     <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs space-y-4">
       <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between border-b border-slate-100 pb-3">
-        <div className="flex items-center gap-2.5 shrink-0">
-          <GraduationCap className="h-5 w-5 text-blue-600 shrink-0" />
-          <h3 className="text-base font-bold text-slate-900 whitespace-nowrap">
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="text-sm font-medium text-slate-800">
             First-Time Jobseeker (FTJS) Certificates
           </h3>
-          <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600 whitespace-nowrap">
+          <span className="hidden sm:inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600 font-normal whitespace-nowrap">
             {filteredFtjs.length} {filteredFtjs.length === 1 ? 'certificate' : 'certificates'}
           </span>
         </div>
@@ -774,38 +878,83 @@ export function ResidentDetailPageView({
           </p>
         </div>
       ) : (
-        <div className="max-h-[460px] overflow-y-auto overflow-x-auto rounded-xl border border-slate-200/80">
-          <table className="w-full text-left text-xs">
-            <thead className="sticky top-0 bg-slate-50 z-10 shadow-2xs">
-              <tr className="border-b border-slate-200 bg-slate-50 text-slate-600 font-bold uppercase tracking-wider text-[11px]">
-                <th className="py-3 px-3.5 whitespace-nowrap">Application / Cert No.</th>
-                <th className="py-3 px-3.5">Purpose</th>
-                <th className="py-3 px-3 text-center whitespace-nowrap">Status</th>
-                <th className="py-3 px-3.5 text-right whitespace-nowrap">Issued</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 text-slate-700 bg-white">
-              {filteredFtjs.map((f) => (
-                <tr key={f.ftjsId || f.ftjsNumber} className="hover:bg-slate-50/60 transition-colors">
-                  <td className="py-3 px-3.5 font-bold text-slate-900 whitespace-nowrap">
-                    {f.ftjsNumber}
-                  </td>
-                  <td className="py-3 px-3.5 font-semibold text-slate-800 max-w-[320px] truncate" title={f.purpose}>
-                    {f.purpose || 'First Time Jobseeker Requirement'}
-                  </td>
-                  <td className="py-3 px-3 text-center whitespace-nowrap">
+        <>
+          {/* Mobile Card / Box View (Visible on < md) */}
+          <div className="md:hidden space-y-3">
+            {filteredFtjs.map((f) => (
+              <div
+                key={f.ftjsId || f.ftjsNumber}
+                className="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-2xs space-y-2.5"
+              >
+                <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-2">
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
+                      Application / Cert No.
+                    </span>
+                    <span className="text-sm font-bold text-slate-900 break-words">
+                      {f.ftjsNumber}
+                    </span>
+                  </div>
+                  <div className="text-right shrink-0">
                     <Badge tone={f.status === 'RE_ISSUANCE' ? 'violet' : 'emerald'}>
                       {f.status.replace(/_/g, ' ')}
                     </Badge>
-                  </td>
-                  <td className="py-3 px-3.5 text-right text-slate-500 font-medium whitespace-nowrap">
-                    {f.issuedAt ? formatDate(f.issuedAt) : (f.dateSubmitted ? formatDate(f.dateSubmitted) : '—')}
-                  </td>
+                  </div>
+                </div>
+
+                <div className="space-y-2 pt-0.5 text-xs">
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="text-slate-400 font-medium shrink-0">Purpose:</span>
+                    <span className="font-semibold text-slate-800 text-right">
+                      {f.purpose || 'First Time Jobseeker Requirement'}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 border-t border-slate-100/70 pt-1.5">
+                    <span className="text-slate-400 font-medium">Issued Date:</span>
+                    <span className="text-slate-600 font-medium">
+                      {f.issuedAt ? formatDate(f.issuedAt) : (f.dateSubmitted ? formatDate(f.dateSubmitted) : '—')}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Table View (Visible on md+) */}
+          <div className="hidden md:block max-h-[460px] overflow-y-auto overflow-x-auto rounded-xl border border-slate-200/80">
+            <table className="w-full text-left text-xs">
+              <thead className="sticky top-0 bg-slate-50 z-10 shadow-2xs">
+                <tr className="border-b border-slate-200 bg-slate-50 text-slate-500 font-medium uppercase tracking-wider text-[11px]">
+                  <th className="py-3 px-3.5 whitespace-nowrap">Application / Cert No.</th>
+                  <th className="py-3 px-3.5">Purpose</th>
+                  <th className="py-3 px-3 text-center whitespace-nowrap">Status</th>
+                  <th className="py-3 px-3.5 text-right whitespace-nowrap">Issued</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700 bg-white">
+                {filteredFtjs.map((f) => (
+                  <tr key={f.ftjsId || f.ftjsNumber} className="hover:bg-slate-50/60 transition-colors">
+                    <td className="py-3 px-3.5 font-medium text-slate-800 whitespace-nowrap">
+                      {f.ftjsNumber}
+                    </td>
+                    <td className="py-3 px-3.5 text-slate-600 font-normal max-w-[320px] truncate" title={f.purpose}>
+                      {f.purpose || 'First Time Jobseeker Requirement'}
+                    </td>
+                    <td className="py-3 px-3 text-center whitespace-nowrap">
+                      <Badge tone={f.status === 'RE_ISSUANCE' ? 'violet' : 'emerald'}>
+                        {f.status.replace(/_/g, ' ')}
+                      </Badge>
+                    </td>
+                    <td className="py-3 px-3.5 text-right text-slate-500 font-normal whitespace-nowrap">
+                      {f.issuedAt ? formatDate(f.issuedAt) : (f.dateSubmitted ? formatDate(f.dateSubmitted) : '—')}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </div>
   )

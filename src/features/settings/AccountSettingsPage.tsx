@@ -418,7 +418,7 @@ export const AccountSettingsPage = ({ forcedTab }: AccountSettingsPageProps) => 
       setIsUploadingPhoto(true);
 
       try {
-        const response = await userService.uploadProfilePhoto(file, user?.id);
+        const response = await userService.uploadProfilePhoto(file);
         const newPhotoUrl = response.photo;
 
         setUserData((prev) => {
@@ -437,27 +437,15 @@ export const AccountSettingsPage = ({ forcedTab }: AccountSettingsPageProps) => 
           description: "Your profile photo has been successfully updated and saved.",
         });
       } catch (err: any) {
-        console.warn("Backend photo upload fallback:", err);
-        // Fallback reading local data URL for offline dev mode
-        const reader = new FileReader();
-        reader.onload = () => {
-          const result = reader.result as string;
-          setUserData((prev) => {
-            const next = { ...prev, photo: result };
-            saveProfileToStorage(next);
-            return next;
-          });
-
-          if (updateUser) {
-            updateUser({ photoUrl: result, avatarUrl: result });
-          }
-          showFeedback({
-            variant: "success",
-            title: "Profile Photo Updated",
-            description: "Your profile photo has been successfully updated.",
-          });
-        };
-        reader.readAsDataURL(file);
+        const errorMessage =
+          err?.response?.data?.message ||
+          err?.message ||
+          "Failed to upload profile photo. Please try again.";
+        showFeedback({
+          variant: "error",
+          title: "Upload Failed",
+          description: errorMessage,
+        });
       } finally {
         setIsUploadingPhoto(false);
       }

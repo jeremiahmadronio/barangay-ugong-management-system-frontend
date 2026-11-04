@@ -185,14 +185,32 @@ function applyThemeToCss(theme: { primary: string; accent: string }) {
   root.style.setProperty('--theme-accent-dark', darken(theme.accent));
 }
 
+function safeJsonParse<T>(raw: unknown, fallback: T): T {
+  if (!raw) return fallback;
+  if (typeof raw === 'object') return raw as T;
+  if (typeof raw !== 'string') return fallback;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
 export const WebsiteSettingsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [settings, setSettings] = useState<WebsiteSettings>(getCachedSettings);
   const [originalSettings, setOriginalSettings] = useState<WebsiteSettings | null>(null);
   const [loading, setLoading] = useState(true);
-  const [editMode, setEditMode] = useState(false);
+  const [editMode, setEditMode] = useState<boolean>(() => {
+    const params = new URLSearchParams(window.location.search);
+    return (
+      params.get('editMode') === 'true' ||
+      params.get('liveEditor') === 'true' ||
+      sessionStorage.getItem('is_live_editing') === 'true'
+    );
+  });
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
-  // Check URL and Session for edit mode
+  // Check URL and Session for edit mode & transfer auth token to new tab
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const isEditMode =
@@ -206,7 +224,7 @@ export const WebsiteSettingsProvider: React.FC<{ children: React.ReactNode }> = 
         sessionStorage.setItem("token", tempToken);
         localStorage.removeItem("temp_edit_token");
       }
-      
+
       const token = sessionStorage.getItem("token") || localStorage.getItem("token");
       if (token) {
         sessionStorage.setItem("token", token);
@@ -236,22 +254,22 @@ export const WebsiteSettingsProvider: React.FC<{ children: React.ReactNode }> = 
         newSettings.loginBackgroundUrl = data["content.loginBackgroundUrl"];
       }
 
-      // Parse JSON Objects
-      if (data['content.sectionHeaders']) newSettings.sectionHeaders = JSON.parse(data['content.sectionHeaders']);
-      if (data['content.hero']) newSettings.heroContent = JSON.parse(data['content.hero']);
-      else if (data['content.heroContent']) newSettings.heroContent = JSON.parse(data['content.heroContent']);
-      if (data['content.contactCards']) newSettings.contactCards = JSON.parse(data['content.contactCards']);
-      if (data['content.socialBanner']) newSettings.socialBanner = JSON.parse(data['content.socialBanner']);
-      if (data['content.footerBranding']) newSettings.footerBranding = JSON.parse(data['content.footerBranding']);
-      if (data['content.footerContactInfo']) newSettings.footerContactInfo = JSON.parse(data['content.footerContactInfo']);
-      if (data['content.faqData']) newSettings.faqData = JSON.parse(data['content.faqData']);
-      if (data['content.emergencyHotlines']) newSettings.emergencyHotlines = JSON.parse(data['content.emergencyHotlines']);
-      if (data['content.aboutTabs']) newSettings.aboutTabs = JSON.parse(data['content.aboutTabs']);
-      if (data['content.aboutTabContents']) newSettings.aboutTabContents = JSON.parse(data['content.aboutTabContents']);
-      if (data['content.statsData']) newSettings.statsData = JSON.parse(data['content.statsData']);
-      if (data['content.aboutSectionData']) newSettings.aboutSectionData = JSON.parse(data['content.aboutSectionData']);
-      if (data['content.eventsData']) newSettings.eventsData = JSON.parse(data['content.eventsData']);
-      if (data['content.colorTheme']) newSettings.colorTheme = JSON.parse(data['content.colorTheme']);
+      // Parse JSON Objects safely so one malformed field never breaks settings/originalSettings
+      if (data['content.sectionHeaders']) newSettings.sectionHeaders = safeJsonParse(data['content.sectionHeaders'], defaultSettings.sectionHeaders);
+      if (data['content.hero']) newSettings.heroContent = safeJsonParse(data['content.hero'], defaultSettings.heroContent);
+      else if (data['content.heroContent']) newSettings.heroContent = safeJsonParse(data['content.heroContent'], defaultSettings.heroContent);
+      if (data['content.contactCards']) newSettings.contactCards = safeJsonParse(data['content.contactCards'], defaultSettings.contactCards);
+      if (data['content.socialBanner']) newSettings.socialBanner = safeJsonParse(data['content.socialBanner'], defaultSettings.socialBanner);
+      if (data['content.footerBranding']) newSettings.footerBranding = safeJsonParse(data['content.footerBranding'], defaultSettings.footerBranding);
+      if (data['content.footerContactInfo']) newSettings.footerContactInfo = safeJsonParse(data['content.footerContactInfo'], defaultSettings.footerContactInfo);
+      if (data['content.faqData']) newSettings.faqData = safeJsonParse(data['content.faqData'], defaultSettings.faqData);
+      if (data['content.emergencyHotlines']) newSettings.emergencyHotlines = safeJsonParse(data['content.emergencyHotlines'], defaultSettings.emergencyHotlines);
+      if (data['content.aboutTabs']) newSettings.aboutTabs = safeJsonParse(data['content.aboutTabs'], defaultSettings.aboutTabs);
+      if (data['content.aboutTabContents']) newSettings.aboutTabContents = safeJsonParse(data['content.aboutTabContents'], defaultSettings.aboutTabContents);
+      if (data['content.statsData']) newSettings.statsData = safeJsonParse(data['content.statsData'], defaultSettings.statsData);
+      if (data['content.aboutSectionData']) newSettings.aboutSectionData = safeJsonParse(data['content.aboutSectionData'], defaultSettings.aboutSectionData);
+      if (data['content.eventsData']) newSettings.eventsData = safeJsonParse(data['content.eventsData'], defaultSettings.eventsData);
+      if (data['content.colorTheme']) newSettings.colorTheme = safeJsonParse(data['content.colorTheme'], defaultSettings.colorTheme);
 
       // Apply theme CSS variables immediately
       applyThemeToCss(newSettings.colorTheme);
@@ -297,61 +315,62 @@ export const WebsiteSettingsProvider: React.FC<{ children: React.ReactNode }> = 
   }, []);
 
   const saveAllSettings = async () => {
-    if (!hasUnsavedChanges || !originalSettings) return;
-    
+    if (!hasUnsavedChanges) return;
+    const baseSettings = originalSettings || defaultSettings;
+
     setLoading(true);
     try {
       const updates: Record<string, string> = {};
-      
+
       // Compare and build updates payload (ONLY sending what changed)
-      if (JSON.stringify(settings.sectionHeaders) !== JSON.stringify(originalSettings.sectionHeaders)) {
+      if (JSON.stringify(settings.sectionHeaders) !== JSON.stringify(baseSettings.sectionHeaders)) {
         updates["content.sectionHeaders"] = JSON.stringify(settings.sectionHeaders);
       }
-      if (JSON.stringify(settings.heroContent) !== JSON.stringify(originalSettings.heroContent)) {
+      if (JSON.stringify(settings.heroContent) !== JSON.stringify(baseSettings.heroContent)) {
         updates["content.hero"] = JSON.stringify(settings.heroContent);
         updates["content.heroContent"] = JSON.stringify(settings.heroContent);
       }
-      if (JSON.stringify(settings.contactCards) !== JSON.stringify(originalSettings.contactCards)) {
+      if (JSON.stringify(settings.contactCards) !== JSON.stringify(baseSettings.contactCards)) {
         updates["content.contactCards"] = JSON.stringify(settings.contactCards);
       }
-      if (JSON.stringify(settings.socialBanner) !== JSON.stringify(originalSettings.socialBanner)) {
+      if (JSON.stringify(settings.socialBanner) !== JSON.stringify(baseSettings.socialBanner)) {
         updates["content.socialBanner"] = JSON.stringify(settings.socialBanner);
       }
-      if (JSON.stringify(settings.footerBranding) !== JSON.stringify(originalSettings.footerBranding)) {
+      if (JSON.stringify(settings.footerBranding) !== JSON.stringify(baseSettings.footerBranding)) {
         updates["content.footerBranding"] = JSON.stringify(settings.footerBranding);
       }
-      if (JSON.stringify(settings.footerContactInfo) !== JSON.stringify(originalSettings.footerContactInfo)) {
+      if (JSON.stringify(settings.footerContactInfo) !== JSON.stringify(baseSettings.footerContactInfo)) {
         updates["content.footerContactInfo"] = JSON.stringify(settings.footerContactInfo);
       }
-      if (JSON.stringify(settings.faqData) !== JSON.stringify(originalSettings.faqData)) {
+      if (JSON.stringify(settings.faqData) !== JSON.stringify(baseSettings.faqData)) {
         updates["content.faqData"] = JSON.stringify(settings.faqData);
       }
-      if (JSON.stringify(settings.emergencyHotlines) !== JSON.stringify(originalSettings.emergencyHotlines)) {
+      if (JSON.stringify(settings.emergencyHotlines) !== JSON.stringify(baseSettings.emergencyHotlines)) {
         updates["content.emergencyHotlines"] = JSON.stringify(settings.emergencyHotlines);
       }
-      if (JSON.stringify(settings.aboutTabs) !== JSON.stringify(originalSettings.aboutTabs)) {
+      if (JSON.stringify(settings.aboutTabs) !== JSON.stringify(baseSettings.aboutTabs)) {
         updates["content.aboutTabs"] = JSON.stringify(settings.aboutTabs);
       }
-      if (JSON.stringify(settings.aboutTabContents) !== JSON.stringify(originalSettings.aboutTabContents)) {
+      if (JSON.stringify(settings.aboutTabContents) !== JSON.stringify(baseSettings.aboutTabContents)) {
         updates["content.aboutTabContents"] = JSON.stringify(settings.aboutTabContents);
       }
-      if (JSON.stringify(settings.statsData) !== JSON.stringify(originalSettings.statsData)) {
+      if (JSON.stringify(settings.statsData) !== JSON.stringify(baseSettings.statsData)) {
         updates["content.statsData"] = JSON.stringify(settings.statsData);
       }
-      if (JSON.stringify(settings.aboutSectionData) !== JSON.stringify(originalSettings.aboutSectionData)) {
+      if (JSON.stringify(settings.aboutSectionData) !== JSON.stringify(baseSettings.aboutSectionData)) {
         updates["content.aboutSectionData"] = JSON.stringify(settings.aboutSectionData);
       }
-      if (JSON.stringify(settings.eventsData) !== JSON.stringify(originalSettings.eventsData)) {
+      if (JSON.stringify(settings.eventsData) !== JSON.stringify(baseSettings.eventsData)) {
         updates["content.eventsData"] = JSON.stringify(settings.eventsData);
       }
-      if (JSON.stringify(settings.colorTheme) !== JSON.stringify(originalSettings.colorTheme)) {
+      if (JSON.stringify(settings.colorTheme) !== JSON.stringify(baseSettings.colorTheme)) {
         updates["content.colorTheme"] = JSON.stringify(settings.colorTheme);
       }
-      if (settings.logoUrl !== originalSettings.logoUrl) {
+      if (settings.logoUrl !== baseSettings.logoUrl) {
         updates["brand.logo"] = settings.logoUrl;
         updates["content.logoUrl"] = settings.logoUrl;
       }
-      if (settings.loginBackgroundUrl !== originalSettings.loginBackgroundUrl) {
+      if (settings.loginBackgroundUrl !== baseSettings.loginBackgroundUrl) {
         updates["brand.loginBackground"] = settings.loginBackgroundUrl || '';
         updates["content.loginBackgroundUrl"] = settings.loginBackgroundUrl || '';
       }

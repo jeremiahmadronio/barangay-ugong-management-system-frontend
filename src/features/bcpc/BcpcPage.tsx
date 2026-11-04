@@ -475,8 +475,8 @@ export const BcpcPage = () => {
       <DataTable
         data={records}
         columns={columns}
-        rowKey={(r) => r.id}
-        actions={actions.length > 0 ? actions : undefined}
+        rowKey={(r, index) => (r.id != null ? `${r.id}-${index}` : String(index))}
+        actions={actions}
         pageSize={pageSize}
         serverPagination={{
           page,

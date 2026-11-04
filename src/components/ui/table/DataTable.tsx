@@ -130,7 +130,107 @@ export function DataTable<T>({
         <div className="border-b border-slate-100 px-5 py-3.5">{header}</div>
       )}
 
-      <div className="overflow-x-auto min-h-[200px]">
+      {/* Mobile Card / Box View (Visible on < md) */}
+      <div className="md:hidden p-3 space-y-3 bg-slate-50/50">
+        {pageRows.length === 0 ? (
+          <EmptyState
+            title={emptyTitle}
+            description={emptyDescription}
+            image={emptyImage}
+            action={emptyAction}
+          />
+        ) : (
+          pageRows.map((row, i) => {
+            // Find a profile / name column to prioritize in the header if available
+            const profileColIdx = columns.findIndex(
+              (c) =>
+                /name|profile|resident|user|complainant|respondent|title/i.test(c.key) ||
+                /name|profile|resident|user|complainant|respondent|title/i.test(String(c.header))
+            )
+
+            // Header column: use profile column if found and not too far down, else columns[0]
+            const headerCol = profileColIdx >= 0 && profileColIdx <= 2 ? columns[profileColIdx] : columns[0]
+            // ID column: if headerCol is not columns[0], columns[0] might be an ID/reference number
+            const subHeaderCol = headerCol !== columns[0] ? columns[0] : null
+            // Remaining columns: all columns except headerCol and subHeaderCol
+            const remainingCols = columns.filter((c) => c !== headerCol && c !== subHeaderCol)
+
+            return (
+              <motion.div
+                key={`mobile-${resolveRowKey(row, i)}-${i}`}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2, delay: Math.min(i * 0.025, 0.15) }}
+                className="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-2xs space-y-2.5"
+              >
+                {/* Card Header: Primary Identity + Sub-badge + Actions */}
+                <div className="flex items-start justify-between gap-2.5 pb-2 border-b border-slate-100">
+                  <div className="min-w-0 flex-1">
+                    {subHeaderCol && (
+                      <div className="mb-1.5 flex items-center gap-1.5">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200/80 font-mono">
+                          {subHeaderCol.render
+                            ? subHeaderCol.render(row)
+                            : String((row as Record<string, unknown>)[subHeaderCol.key] ?? '—')}
+                        </span>
+                      </div>
+                    )}
+                    {headerCol && (
+                      <div>
+                        {headerCol.render ? (
+                          headerCol.render(row)
+                        ) : (
+                          <div>
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
+                              {typeof headerCol.header === 'string' ? headerCol.header : ''}
+                            </span>
+                            <span className="text-sm font-semibold text-slate-900 break-words">
+                              {String((row as Record<string, unknown>)[headerCol.key] ?? '—')}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                  {actions && (
+                    <div className="shrink-0 pt-0.5">
+                      <TableActions
+                        row={row}
+                        actions={actions}
+                        variant={actionsVariant}
+                      />
+                    </div>
+                  )}
+                </div>
+
+                {/* Card Fields: Remaining Columns as Key-Value Rows */}
+                {remainingCols.length > 0 && (
+                  <div className="space-y-1.5 pt-0.5">
+                    {remainingCols.map((col) => (
+                      <div
+                        key={col.key}
+                        className="flex items-start justify-between gap-3 text-xs py-1 border-t border-slate-100/70 first:border-0"
+                      >
+                        <span className="text-slate-400 font-medium shrink-0 text-[11px] pt-0.5">
+                          {col.header}
+                        </span>
+                        <div className="text-slate-800 text-right font-medium flex justify-end flex-wrap min-w-0">
+                          {col.render
+                            ? col.render(row)
+                            : String((row as Record<string, unknown>)[col.key] ?? '—')}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </motion.div>
+            )
+          })
+        )}
+      </div>
+
+      {/* Desktop Table View (Visible on md+) */}
+      <div className="hidden md:block overflow-x-auto min-h-[200px]">
         <table className="w-full border-collapse">
           <thead>
             <tr className="border-b border-slate-100 bg-slate-50/60">

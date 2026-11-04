@@ -547,14 +547,14 @@ export function EditCaseModal({
 
       await blotterService.updateCase(loadedDetail?.id || caseRecord.id, updatePayload)
 
+      onClose()
+      onSuccess()
+
       showFeedback({
         variant: 'success',
         title: 'Case Updated Successfully',
         description: `Case ${caseRecord.blotterNumber || caseRecord.caseNo || ''} has been updated.`,
       })
-
-      onSuccess()
-      onClose()
     } catch (err: any) {
       console.error('Failed to update case:', err)
       showFeedback({

@@ -340,10 +340,7 @@ export function OfficerManagementPage() {
         render: (row: OfficerTableResponse) => (
           <div className="flex items-center gap-3">
             <Avatar name={row.name} photoBase64={row.photoBase64} />
-            <div>
-              <p className="font-bold text-slate-900 leading-snug">{row.name}</p>
-              <p className="text-xs text-slate-500">{row.email}</p>
-            </div>
+            <p className="font-medium text-slate-800 leading-snug">{row.name}</p>
           </div>
         ),
       },

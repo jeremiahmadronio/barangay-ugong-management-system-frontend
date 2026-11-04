@@ -35,12 +35,14 @@ export const EditableText: React.FC<EditableTextProps> = ({
     currentValue = currentSection as string;
   }
 
-  // Keep DOM in sync when settings change, but never while typing
+  // Keep DOM in sync when settings change or editMode toggles, but never while typing
   useEffect(() => {
-    if (elementRef.current && !isFocusedRef.current) {
-      elementRef.current.innerText = currentValue;
+    if (editMode && elementRef.current && !isFocusedRef.current) {
+      if (elementRef.current.innerText !== currentValue) {
+        elementRef.current.innerText = currentValue;
+      }
     }
-  }, [currentValue]);
+  }, [currentValue, editMode]);
 
   // Handle Enter key for non-multiline elements
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -56,14 +58,16 @@ export const EditableText: React.FC<EditableTextProps> = ({
 
   const handleInput = () => {
     if (!elementRef.current) return;
-    const newValue = elementRef.current.innerText ?? '';
+    const raw = elementRef.current.innerText ?? '';
+    const newValue = raw === '\n' ? '' : raw;
     updateSettingLocal(section, settingKey, newValue);
   };
 
   const handleBlur = () => {
     isFocusedRef.current = false;
     if (!elementRef.current) return;
-    const newValue = elementRef.current.innerText ?? '';
+    const raw = elementRef.current.innerText ?? '';
+    const newValue = raw === '\n' ? '' : raw;
     updateSettingLocal(section, settingKey, newValue);
   };
 
@@ -72,7 +76,10 @@ export const EditableText: React.FC<EditableTextProps> = ({
   }
 
   return (
-    <div className={`relative group inline-block ${Component === 'p' ? 'w-full' : ''}`}>
+    <div
+      onClick={(e) => e.stopPropagation()}
+      className={`relative group inline-block ${Component === 'p' ? 'w-full' : ''}`}
+    >
       <Component
         ref={elementRef}
         contentEditable
@@ -81,11 +88,10 @@ export const EditableText: React.FC<EditableTextProps> = ({
         onInput={handleInput}
         onBlur={handleBlur}
         onKeyDown={handleKeyDown}
+        onClick={(e: React.MouseEvent) => e.stopPropagation()}
         className={`${className} outline-none border border-dashed border-blue-400/60 hover:border-blue-500 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/30 rounded px-1.5 -mx-1 transition-all cursor-text min-h-[1.5em] bg-blue-50/20 hover:bg-blue-50/40`}
         style={style}
-      >
-        {currentValue}
-      </Component>
+      />
       
       {/* Edit Indicator Icon */}
       <div className="absolute -top-2.5 -right-2.5 bg-blue-600 text-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md z-20">

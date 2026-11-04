@@ -439,7 +439,7 @@ export const VawcPage: React.FC = () => {
         data={records}
         columns={columns}
         rowKey={(r) => r.id}
-        actions={actions.length > 0 ? actions : undefined}
+        actions={actions}
         actionsVariant="menu"
         pageSize={pageSize}
         serverPagination={{

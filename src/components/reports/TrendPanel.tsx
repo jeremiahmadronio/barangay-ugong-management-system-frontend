@@ -16,6 +16,7 @@ interface Props {
   title?: string
   description?: string
   valueNoun?: string
+  showHeaderIcon?: boolean
 }
 
 /**
@@ -31,6 +32,7 @@ export function TrendPanel({
   title,
   description,
   valueNoun = 'cases',
+  showHeaderIcon = true,
 }: Props) {
   const [showInsights, setShowInsights] = useState(showInsightsDefault)
 
@@ -83,7 +85,7 @@ export function TrendPanel({
           description ??
           `Cases filed per ${delta.unit} within the applied date range — each point is that ${delta.unit} alone, not a running total`
         }
-        icon={TrendIcon}
+        icon={showHeaderIcon ? TrendIcon : undefined}
         badge={<CardPill>{trend.rangeLabel}</CardPill>}
         bleed
         footer={

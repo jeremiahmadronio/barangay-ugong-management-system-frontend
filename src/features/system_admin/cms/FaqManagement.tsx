@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { Plus, HelpCircle, Pencil, Trash2 } from "lucide-react";
+import { Plus, Pencil, Trash2 } from "lucide-react";
 import { settingsService } from '@/config/api/cms/cms.service'
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ConfirmationDialog } from "@/components/ui/ConfirmationDialog";
@@ -9,7 +9,6 @@ import { FormSection } from "@/components/ui/FormSection";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { DataTable } from "@/components/ui/table/DataTable";
 import { TableFilters } from "@/components/ui/table/TableFilters";
-import { Badge } from "@/components/ui/table/Badge";
 import type { Column, RowAction, FilterConfig, FilterValues } from "@/components/ui/table/types";
 import { useDialogs } from "@/hooks/useDialogs";
 
@@ -65,9 +64,9 @@ function CharCount({ value, max, min }: { value: string; max: number; min?: numb
 
   return (
     <span
-      className={`text-[11px] tabular-nums font-medium transition-colors ${
+      className={`text-[11px] tabular-nums font-normal transition-colors ${
         isOver
-          ? "text-rose-500 font-bold"
+          ? "text-rose-500 font-medium"
           : isUnder
           ? "text-amber-500"
           : isNear
@@ -82,7 +81,7 @@ function CharCount({ value, max, min }: { value: string; max: number; min?: numb
 
 function FieldError({ error }: { error?: string }) {
   if (!error) return null;
-  return <p className="text-xs text-rose-500 mt-1 font-medium">{error}</p>;
+  return <p className="text-xs text-rose-600 mt-1.5 font-normal">{error}</p>;
 }
 
 export const FaqManagement = () => {
@@ -375,20 +374,21 @@ export const FaqManagement = () => {
       {
         key: "category",
         header: "CATEGORY",
-        width: "140px",
+        width: "160px",
         render: (row) => (
-          <Badge tone="indigo">
+          <span className="text-sm font-normal text-slate-600">
             {row.category || "General"}
-          </Badge>
+          </span>
         ),
       },
       {
         key: "question",
         header: "QUESTION",
         render: (row) => (
-          <div className="flex items-center gap-2 max-w-[260px] lg:max-w-xs" title={row.question}>
-            <HelpCircle className="w-4 h-4 text-blue-600 shrink-0" />
-            <span className="font-bold text-slate-900 text-sm truncate">{row.question}</span>
+          <div className="max-w-[260px] lg:max-w-xs" title={row.question}>
+            <span className="font-medium text-slate-800 text-sm block truncate">
+              {row.question}
+            </span>
           </div>
         ),
       },
@@ -396,7 +396,7 @@ export const FaqManagement = () => {
         key: "answer",
         header: "ANSWER PREVIEW",
         render: (row) => (
-          <div className="max-w-[260px] lg:max-w-md text-xs text-slate-600 truncate" title={row.answer}>
+          <div className="max-w-[260px] lg:max-w-md text-xs text-slate-500 truncate" title={row.answer}>
             {row.answer}
           </div>
         ),
@@ -476,6 +476,7 @@ export const FaqManagement = () => {
         columns={columns}
         rowKey={(row) => `${row.originalIndex}-${row.question}`}
         actions={tableActions}
+        onRowClick={(row) => handleStartEdit(row.originalIndex)}
         pageSize={8}
         emptyTitle="No FAQ items found"
         emptyDescription={
@@ -488,7 +489,7 @@ export const FaqManagement = () => {
             <button
               type="button"
               onClick={handleOpenNew}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Add First FAQ
@@ -515,8 +516,8 @@ export const FaqManagement = () => {
             description="Categorize this question so residents can find it quickly."
           >
             <div>
-              <div className="flex justify-between items-center mb-1">
-                <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+              <div className="flex justify-between items-center">
+                <label className="text-sm font-medium text-slate-700">
                   Category <span className="text-rose-500">*</span>
                 </label>
                 <CharCount
@@ -531,15 +532,16 @@ export const FaqManagement = () => {
                 maxLength={LIMITS.category.max}
                 onChange={(e) => handleFieldChange("category", e.target.value)}
                 placeholder="e.g. Documents & Requirements, General, Health"
-                className={`w-full px-3.5 py-2.5 text-sm border rounded-xl outline-none bg-white text-slate-800 placeholder:text-slate-400 transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 ${
-                  touched.category && errors.category ? "border-rose-400 bg-rose-50/20" : "border-slate-300"
+                className={`mt-1.5 w-full px-3.5 py-2.5 text-sm border rounded-lg outline-none bg-white text-slate-800 placeholder:text-slate-400 transition-colors ${
+                  touched.category && errors.category
+                    ? "border-rose-400 bg-rose-50/20 focus:border-rose-500"
+                    : "border-slate-300 focus:border-slate-400 focus:bg-slate-50/40"
                 }`}
               />
               <FieldError error={touched.category ? errors.category : undefined} />
 
               {/* Quick suggestion pills */}
-              <div className="mt-2.5 flex flex-wrap gap-1.5 items-center">
-                <span className="text-[11px] text-slate-400 font-medium">Quick suggestions:</span>
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
                 {CATEGORY_PRESETS.map((preset) => {
                   const isSelected = formData.category.trim() === preset;
                   return (
@@ -547,10 +549,10 @@ export const FaqManagement = () => {
                       key={preset}
                       type="button"
                       onClick={() => handleFieldChange("category", preset)}
-                      className={`text-[11px] px-2.5 py-1 rounded-md border font-medium transition-colors cursor-pointer ${
+                      className={`text-[11px] px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
                         isSelected
-                          ? "bg-blue-50 border-blue-300 text-blue-700 font-semibold"
-                          : "bg-white border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50"
+                          ? "bg-blue-600 border-blue-600 text-white"
+                          : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"
                       }`}
                     >
                       {preset}
@@ -567,8 +569,8 @@ export const FaqManagement = () => {
           >
             <div className="space-y-4">
               <div>
-                <div className="flex justify-between items-center mb-1">
-                  <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                <div className="flex justify-between items-center">
+                  <label className="text-sm font-medium text-slate-700">
                     Question <span className="text-rose-500">*</span>
                   </label>
                   <CharCount
@@ -583,16 +585,18 @@ export const FaqManagement = () => {
                   maxLength={LIMITS.question.max}
                   onChange={(e) => handleFieldChange("question", e.target.value)}
                   placeholder="e.g. How can I apply for a Barangay ID or Certificate of Indigency?"
-                  className={`w-full px-3.5 py-2.5 text-sm border rounded-xl outline-none bg-white text-slate-800 placeholder:text-slate-400 transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 ${
-                    touched.question && errors.question ? "border-rose-400 bg-rose-50/20" : "border-slate-300"
+                  className={`mt-1.5 w-full px-3.5 py-2.5 text-sm border rounded-lg outline-none bg-white text-slate-800 placeholder:text-slate-400 transition-colors ${
+                    touched.question && errors.question
+                      ? "border-rose-400 bg-rose-50/20 focus:border-rose-500"
+                      : "border-slate-300 focus:border-slate-400 focus:bg-slate-50/40"
                   }`}
                 />
                 <FieldError error={touched.question ? errors.question : undefined} />
               </div>
 
               <div>
-                <div className="flex justify-between items-center mb-1">
-                  <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                <div className="flex justify-between items-center">
+                  <label className="text-sm font-medium text-slate-700">
                     Answer & Instructions <span className="text-rose-500">*</span>
                   </label>
                   <CharCount
@@ -607,8 +611,10 @@ export const FaqManagement = () => {
                   maxLength={LIMITS.answer.max}
                   onChange={(e) => handleFieldChange("answer", e.target.value)}
                   placeholder="Provide comprehensive details: prerequisites, required IDs, processing times, or office contact details..."
-                  className={`w-full px-3.5 py-2.5 text-sm border rounded-xl outline-none bg-white text-slate-800 placeholder:text-slate-400 transition-colors resize-y focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 ${
-                    touched.answer && errors.answer ? "border-rose-400 bg-rose-50/20" : "border-slate-300"
+                  className={`mt-1.5 w-full px-3.5 py-2.5 text-sm border rounded-lg outline-none bg-white text-slate-800 placeholder:text-slate-400 transition-colors resize-y ${
+                    touched.answer && errors.answer
+                      ? "border-rose-400 bg-rose-50/20 focus:border-rose-500"
+                      : "border-slate-300 focus:border-slate-400 focus:bg-slate-50/40"
                   }`}
                 />
                 <FieldError error={touched.answer ? errors.answer : undefined} />

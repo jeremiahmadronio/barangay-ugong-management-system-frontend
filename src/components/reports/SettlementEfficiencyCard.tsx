@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Lightbulb, Handshake, type LucideIcon } from 'lucide-react'
+import { Lightbulb, type LucideIcon } from 'lucide-react'
 import { ChartInsightBox } from './ChartInsightBox'
 import type { SettlementEfficiencyResponse } from '@/config/api/blotter/blotter.types'
 
@@ -27,7 +27,7 @@ export interface SettlementEfficiencyCardProps {
 export function SettlementEfficiencyCard({
   title = 'Desk Settlement Efficiency',
   description = 'Resolution rate of formal complaints settled directly at the blotter desk',
-  icon: Icon = Handshake,
+  icon: Icon,
   data,
   loading = false,
   showInsightsDefault = false,

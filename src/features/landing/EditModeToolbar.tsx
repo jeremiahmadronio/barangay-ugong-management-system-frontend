@@ -9,7 +9,7 @@ export const EditModeToolbar: React.FC = () => {
   
   const [showConfirm, setShowConfirm] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
-  const [showError, setShowError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   if (!editMode) return null;
 
@@ -47,7 +47,8 @@ export const EditModeToolbar: React.FC = () => {
       await saveAllSettings();
       setShowSuccess(true);
     } catch (err) {
-      setShowError(true);
+      const msg = err instanceof Error ? err.message : 'Failed to save changes. Please try again.';
+      setErrorMessage(msg);
     }
   };
 
@@ -149,19 +150,19 @@ export const EditModeToolbar: React.FC = () => {
     )}
 
     {/* Error Modal */}
-    {showError && (
+    {errorMessage && (
       <div className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-900/50 backdrop-blur-sm">
         <div className="bg-white rounded-2xl p-8 max-w-sm w-full shadow-2xl mx-4 animate-in fade-in zoom-in duration-200">
           <div className="flex flex-col items-center text-center">
             <div className="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center mb-4">
               <X className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">Error</h3>
+            <h3 className="text-lg font-bold text-slate-900 mb-2">Save Failed</h3>
             <p className="text-slate-500 mb-6 text-sm">
-              Failed to save changes. Please try again.
+              {errorMessage}
             </p>
             <button
-              onClick={() => setShowError(false)}
+              onClick={() => setErrorMessage(null)}
               className="w-full px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded-xl transition-colors"
             >
               Okay

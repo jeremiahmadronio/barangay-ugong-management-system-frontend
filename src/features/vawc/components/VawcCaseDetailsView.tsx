@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useMemo } from 'react'
+import { useCallback, useEffect, useState, useMemo, useRef } from 'react'
 import {
   FileText,
   Share2,
@@ -251,6 +251,32 @@ export function VawcCaseDetailsView({
   ]
 
   const [notesCount, setNotesCount] = useState<number | undefined>(undefined)
+  const notesCountRef = useRef<number | undefined>(undefined)
+
+  const handleNotesCountChange = useCallback((count: number) => {
+    notesCountRef.current = count
+    setNotesCount(count)
+  }, [])
+
+  const handleFetchNotes = useCallback(async (id: number | string) => {
+    const res = await vawcService.getNotes(id)
+    return res.map((n) => ({
+      id: n.id,
+      note: n.note,
+      createdBy: n.createdBy,
+      createdAt: n.createdAt,
+    }))
+  }, [])
+
+  const handleAddNote = useCallback(async (id: number | string, noteText: string) => {
+    const res = await vawcService.addNote(id, noteText)
+    return {
+      id: res.id,
+      note: res.note,
+      createdBy: res.createdBy,
+      createdAt: res.createdAt,
+    }
+  }, [])
 
   const tabs: DetailTab[] = [
     {
@@ -505,7 +531,7 @@ export function VawcCaseDetailsView({
     },
     {
       id: 'notes',
-      label: notesCount !== undefined ? `Case Notes ${notesCount}` : 'Case Notes',
+      label: notesCountRef.current !== undefined ? `Case Notes ${notesCountRef.current}` : 'Case Notes',
       content: !hasPermission('Manage Case Notes') ? (
         <div className="py-6 flex items-center justify-center">
           <PermissionDeniedPage
@@ -517,26 +543,10 @@ export function VawcCaseDetailsView({
       ) : (
         <DetailCaseNotesPanel
           caseId={detail?.id || caseId}
-          onNotesCountChange={setNotesCount}
+          onNotesCountChange={handleNotesCountChange}
           isReadOnly={isSystemAdmin || isCaseClosed}
-          onFetchNotes={async (id) => {
-            const res = await vawcService.getNotes(id)
-            return res.map((n) => ({
-              id: n.id,
-              note: n.note,
-              createdBy: n.createdBy,
-              createdAt: n.createdAt,
-            }))
-          }}
-          onAddNote={async (id, noteText) => {
-            const res = await vawcService.addNote(id, noteText)
-            return {
-              id: res.id,
-              note: res.note,
-              createdBy: res.createdBy,
-              createdAt: res.createdAt,
-            }
-          }}
+          onFetchNotes={handleFetchNotes}
+          onAddNote={handleAddNote}
           emptyTitle="Case Notes"
           emptyDescription="No case notes or confidential officer remarks have been recorded for this VAWC case yet."
         />

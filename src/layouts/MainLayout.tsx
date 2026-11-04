@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Outlet, useNavigate } from 'react-router-dom'
 import { Sidebar } from '@/layouts/Sidebar'
+import { MobileNav } from '@/layouts/MobileNav'
 import {
   Calendar,
   Clock,
@@ -66,9 +67,19 @@ export const MainLayout = () => {
       {/* Main Content Area */}
       <main className="flex-1 flex flex-col h-full relative overflow-hidden">
         {/* Sticky Top Header */}
-        <header className="sticky top-0 z-30 flex items-center justify-between px-6 py-3 bg-white border-b border-slate-200 shadow-2xs">
-          {/* Left: spacer so center/right stay aligned */}
-          <div />
+        <header className="sticky top-0 z-30 flex items-center justify-between px-4 sm:px-6 py-3 bg-white border-b border-slate-200 shadow-2xs">
+          {/* Left: Mobile Brand or Desktop Spacer */}
+          <div className="flex items-center gap-2.5 md:hidden">
+            <img
+              src="/assets/ugong-logo.png"
+              alt="Ugong Logo"
+              className="w-7 h-7 rounded-full object-cover ring-1 ring-slate-200"
+            />
+            <span className="text-xs font-bold text-slate-900 tracking-tight">
+              Brgy. Ugong
+            </span>
+          </div>
+          <div className="hidden md:block" />
 
           {/* Center: Live Date & Time Widget */}
           <div className="hidden lg:flex items-center gap-4 px-4 py-2 bg-gradient-to-r from-slate-50 to-blue-50/60 rounded-xl border border-slate-200/80 shadow-2xs">
@@ -206,11 +217,14 @@ export const MainLayout = () => {
         </header>
 
         {/* Scrollable Page Body */}
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 overflow-y-auto p-4 pb-24 md:p-6 md:pb-6">
           <div className="max-w-7xl mx-auto">
             <Outlet />
           </div>
         </div>
+
+        {/* Mobile Navigation */}
+        <MobileNav />
       </main>
     </div>
   )

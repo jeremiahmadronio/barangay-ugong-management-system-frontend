@@ -795,7 +795,56 @@ export function IssuanceForm() {
                     </p>
                   </div>
 
-                  <div className="overflow-x-auto rounded-xl border border-slate-100">
+                  {/* Mobile Card View */}
+                  <div className="md:hidden divide-y divide-slate-100 rounded-xl border border-slate-100 overflow-hidden">
+                    {selectedResident.caseHistoryList && selectedResident.caseHistoryList.length > 0 ? (
+                      selectedResident.caseHistoryList.map((ch, idx) => {
+                        const caseNum = ch.caseNumber || (ch as any).caseNo || '—'
+                        const nature = ch.natureOfComplaint || (ch as any).incidentType || 'General Incident'
+                        const cleanRole = ch.role
+                          ? ch.role.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())
+                          : '—'
+                        const rawStatus = (ch.status || '').toUpperCase()
+                        const statusTone =
+                          rawStatus === 'SETTLED' || rawStatus === 'RESOLVED'
+                            ? 'emerald'
+                            : rawStatus === 'CERTIFIED_TO_FILE_ACTION' || rawStatus === 'CFA_ISSUED'
+                            ? 'rose'
+                            : rawStatus === 'PENDING' || rawStatus === 'ACTIVE' || rawStatus === 'RECORDED' || rawStatus === 'UNDER_CONCILIATION'
+                            ? 'amber'
+                            : 'slate'
+
+                        const cleanStatusLabel = ch.status
+                          ? ch.status.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())
+                          : '—'
+
+                        return (
+                          <div key={`${caseNum}_${idx}`} className="p-4 bg-white hover:bg-slate-50/50 transition-colors space-y-2.5">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-bold text-xs text-slate-900 tracking-tight">{caseNum}</span>
+                              <Badge tone={statusTone}>{cleanStatusLabel}</Badge>
+                            </div>
+                            <div className="flex items-start justify-between gap-2 pt-0.5">
+                              <div className="space-y-1">
+                                <p className="text-xs font-semibold text-slate-800">{nature}</p>
+                                <p className="text-[11px] text-slate-400">{formatDate(ch.dateFiled)}</p>
+                              </div>
+                              <span className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700 shrink-0">
+                                {cleanRole}
+                              </span>
+                            </div>
+                          </div>
+                        )
+                      })
+                    ) : (
+                      <div className="px-4 py-8 text-center text-xs text-slate-400 font-medium">
+                        No case history records.
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Desktop Table View */}
+                  <div className="hidden md:block overflow-x-auto rounded-xl border border-slate-100">
                     <table className="w-full text-left text-xs text-slate-700">
                       <thead className="bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100">
                         <tr>
@@ -865,7 +914,34 @@ export function IssuanceForm() {
                     </p>
                   </div>
 
-                  <div className="overflow-x-auto rounded-xl border border-slate-100">
+                  {/* Mobile Card View */}
+                  <div className="md:hidden divide-y divide-slate-100 rounded-xl border border-slate-100 overflow-hidden">
+                    {activeIssuanceHistories && activeIssuanceHistories.length > 0 ? (
+                      activeIssuanceHistories.map((hist, idx) => {
+                        const cleanStatus = hist.status
+                          ? hist.status.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())
+                          : 'Already Issued'
+                        return (
+                          <div key={`${hist.ftjsNumber}_${idx}`} className="p-4 bg-white hover:bg-slate-50/50 transition-colors space-y-2">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-bold text-xs text-slate-900 tracking-tight">{hist.ftjsNumber}</span>
+                              <Badge tone="emerald">{cleanStatus}</Badge>
+                            </div>
+                            <div className="text-[11px] text-slate-500">
+                              Issued on {formatDate(hist.issuedAt)}
+                            </div>
+                          </div>
+                        )
+                      })
+                    ) : (
+                      <div className="px-4 py-8 text-center text-xs text-slate-400 font-medium">
+                        No previous FTJS issuance records.
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Desktop Table View */}
+                  <div className="hidden md:block overflow-x-auto rounded-xl border border-slate-100">
                     <table className="w-full text-left text-xs text-slate-700">
                       <thead className="bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100">
                         <tr>

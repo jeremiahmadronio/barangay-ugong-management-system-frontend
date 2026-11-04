@@ -1,5 +1,5 @@
-import { Shield, Users } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { ArrowRight } from 'lucide-react'
 
 interface AccountTypeSelectionModalProps {
   open: boolean
@@ -9,7 +9,8 @@ interface AccountTypeSelectionModalProps {
 }
 
 /**
- * Clean, simple Account Type Selection Modal matching the neutral project theme.
+ * Ultra-clean, typography-first Account Type Selection Modal.
+ * Pure minimalist design without decorative icon clutter.
  */
 export function AccountTypeSelectionModal({
   open,
@@ -43,36 +44,37 @@ export function AccountTypeSelectionModal({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.98, y: 8 }}
           transition={{ duration: 0.15, ease: 'easeOut' }}
-          className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 shadow-xl"
+          className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 shadow-xl"
         >
           {/* Header */}
-          <div className="mb-6">
-            <h2 className="text-xl font-bold text-slate-900">Create Account</h2>
-            <p className="mt-1 text-sm text-slate-500">
-              What type of account would you like to create?
+          <div className="mb-5">
+            <h2 className="text-lg font-bold text-slate-900 tracking-tight">Create Account</h2>
+            <p className="mt-1 text-xs text-slate-500">
+              Select the type of account you want to configure
             </p>
           </div>
 
-          {/* Cards */}
-          <div className="grid gap-4 sm:grid-cols-2">
+          {/* Clean Text-Driven Cards */}
+          <div className="grid gap-3 sm:grid-cols-2">
             {/* Admin Account Option */}
             <button
               type="button"
               onClick={onSelectAdmin}
-              className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 text-left transition-all hover:border-slate-400 hover:bg-slate-50/50 cursor-pointer"
+              className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-slate-400 hover:bg-slate-50/70 cursor-pointer"
             >
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-                  <Shield size={22} />
-                </div>
-                <div>
-                  <h3 className="text-base font-semibold text-slate-900 group-hover:text-blue-600">
+              <div>
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
                     Admin Account
                   </h3>
-                  <p className="mt-1 text-xs text-slate-500 leading-relaxed">
-                    Elevated privileges with access across multiple departments. All actions are audited.
-                  </p>
+                  <ArrowRight
+                    size={14}
+                    className="text-slate-300 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all"
+                  />
                 </div>
+                <p className="mt-2 text-xs text-slate-500 leading-relaxed">
+                  Elevated privileges with access across multiple departments. All actions are audited.
+                </p>
               </div>
             </button>
 
@@ -80,30 +82,31 @@ export function AccountTypeSelectionModal({
             <button
               type="button"
               onClick={onSelectUser}
-              className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 text-left transition-all hover:border-slate-400 hover:bg-slate-50/50 cursor-pointer"
+              className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-slate-400 hover:bg-slate-50/70 cursor-pointer"
             >
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
-                  <Users size={22} />
-                </div>
-                <div>
-                  <h3 className="text-base font-semibold text-slate-900 group-hover:text-slate-900">
+              <div>
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
                     User Account
                   </h3>
-                  <p className="mt-1 text-xs text-slate-500 leading-relaxed">
-                    Staff / focal person with department-level access and specific permissions.
-                  </p>
+                  <ArrowRight
+                    size={14}
+                    className="text-slate-300 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all"
+                  />
                 </div>
+                <p className="mt-2 text-xs text-slate-500 leading-relaxed">
+                  Staff or focal person with department-level access and assigned permissions.
+                </p>
               </div>
             </button>
           </div>
 
           {/* Footer */}
-          <div className="mt-6 flex justify-end">
+          <div className="mt-6 flex justify-end border-t border-slate-100 pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-200 cursor-pointer"
+              className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 cursor-pointer"
             >
               Cancel
             </button>

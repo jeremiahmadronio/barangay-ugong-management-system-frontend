@@ -3302,7 +3302,46 @@ export function ClearanceForm({ onIssuanceComplete }: ClearanceFormProps = {}) {
                         )}
                       </div>
 
-                      <div className="overflow-x-auto">
+                      {/* Mobile Card View */}
+                      <div className="md:hidden divide-y divide-slate-100">
+                        {paginatedIssuance && paginatedIssuance.length > 0 ? (
+                          paginatedIssuance.map((item, idx) => (
+                            <div key={idx} className="p-4 bg-white hover:bg-slate-50/50 transition-colors space-y-2.5">
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-bold text-xs text-slate-900 tracking-tight">{item.certNumber}</span>
+                                <span
+                                  className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                    item.status === 'ACTIVE'
+                                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                      : item.status === 'EXPIRED'
+                                      ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                                      : 'bg-slate-100 text-slate-600'
+                                  }`}
+                                >
+                                  {item.status}
+                                </span>
+                              </div>
+                              <div className="flex items-center justify-between text-xs pt-0.5">
+                                <span className="text-slate-700 font-medium">{item.certTitle}</span>
+                                <span className="text-slate-400 text-[11px]">
+                                  {new Date(item.issuedAt).toLocaleDateString('en-US', {
+                                    month: 'short',
+                                    day: 'numeric',
+                                    year: 'numeric',
+                                  })}
+                                </span>
+                              </div>
+                            </div>
+                          ))
+                        ) : (
+                          <div className="px-6 py-8 text-center text-xs text-slate-400 font-medium">
+                            No clearance records found.
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Desktop Table View */}
+                      <div className="hidden md:block overflow-x-auto">
                         <table className="w-full text-left text-xs">
                           <thead className="bg-slate-50/70 text-[11px] font-bold uppercase tracking-wider text-slate-600 border-b border-slate-100">
                             <tr>
@@ -3413,7 +3452,52 @@ export function ClearanceForm({ onIssuanceComplete }: ClearanceFormProps = {}) {
                         )}
                       </div>
 
-                      <div className="overflow-x-auto">
+                      {/* Mobile Card View */}
+                      <div className="md:hidden divide-y divide-slate-100">
+                        {paginatedCaseHistory && paginatedCaseHistory.length > 0 ? (
+                          paginatedCaseHistory.map((item, idx) => (
+                            <div key={idx} className="p-4 bg-white hover:bg-slate-50/50 transition-colors space-y-2.5">
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-bold text-xs text-slate-900 tracking-tight">{item.caseNumber}</span>
+                                <span
+                                  className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                    item.status === 'SETTLED'
+                                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                      : item.status === 'PENDING'
+                                      ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                                      : 'bg-slate-100 text-slate-700 border border-slate-200'
+                                  }`}
+                                >
+                                  {item.status.replace(/_/g, ' ')}
+                                </span>
+                              </div>
+                              <div className="flex items-center justify-between gap-2 pt-0.5">
+                                <span className="text-xs font-semibold text-slate-800">
+                                  {item.incidentNature || 'General Complaint'}
+                                </span>
+                                <span
+                                  className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider shrink-0 ${
+                                    item.role === 'COMPLAINANT'
+                                      ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                      : item.role === 'RESPONDENT'
+                                      ? 'bg-rose-50 text-rose-700 border border-rose-200'
+                                      : 'bg-slate-100 text-slate-700 border border-slate-200'
+                                  }`}
+                                >
+                                  {item.role}
+                                </span>
+                              </div>
+                            </div>
+                          ))
+                        ) : (
+                          <div className="px-5 py-8 text-center text-xs text-slate-400 font-medium">
+                            No case history records.
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Desktop Table View */}
+                      <div className="hidden md:block overflow-x-auto">
                         <table className="w-full text-left text-xs">
                           <thead className="bg-slate-50/70 text-[11px] font-bold uppercase tracking-wider text-slate-600 border-b border-slate-100">
                             <tr>

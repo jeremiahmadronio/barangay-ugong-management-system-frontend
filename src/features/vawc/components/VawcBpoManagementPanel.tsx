@@ -4,17 +4,12 @@ import {
   useRef,
   useState } from 'react'
 import {
-  Printer,
-  ShieldCheck,
-  CheckCircle2,
   UploadCloud,
   FileText,
   Trash2,
   Download,
   Eye,
   AlertCircle,
-  Clock,
-  UserCheck,
 } from 'lucide-react'
 import { Badge } from '@/components/ui/table/Badge'
 import { officerService } from '@/config/api/officers/officer.service'
@@ -501,9 +496,8 @@ export function VawcBpoManagementPanel({
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200/90 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-2xs transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl border border-slate-200/90 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-2xs transition-colors cursor-pointer"
             >
-              <Printer className="h-3.5 w-3.5 text-slate-600" />
               Print BPO Request Letter
             </button>
 
@@ -512,9 +506,8 @@ export function VawcBpoManagementPanel({
                 type="button"
                 onClick={handleActivateBpo}
                 disabled={isActivating}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
               >
-                <ShieldCheck className="h-3.5 w-3.5" />
                 {isActivating ? 'Activating...' : 'Activate BPO (Post-Signature)'}
               </button>
             )}
@@ -622,8 +615,7 @@ export function VawcBpoManagementPanel({
           {isBpoServed && !isEditingService ? (
             <div className="space-y-5">
               <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/50 p-4.5 space-y-3">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
+                <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-emerald-900">
                     BPO Service Successfully Completed
                   </span>
@@ -660,17 +652,15 @@ export function VawcBpoManagementPanel({
                       <button
                         type="button"
                         onClick={handlePreviewProof}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-semibold cursor-pointer shadow-2xs transition-colors"
+                        className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-semibold cursor-pointer shadow-2xs transition-colors"
                       >
-                        <Eye className="h-3.5 w-3.5" />
                         View Proof
                       </button>
                       <button
                         type="button"
                         onClick={handleDownloadProof}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-emerald-300 bg-white hover:bg-emerald-50 text-emerald-800 text-xs font-semibold cursor-pointer shadow-2xs transition-colors"
+                        className="px-3 py-1.5 rounded-lg border border-emerald-300 bg-white hover:bg-emerald-50 text-emerald-800 text-xs font-semibold cursor-pointer shadow-2xs transition-colors"
                       >
-                        <Download className="h-3.5 w-3.5" />
                         Download
                       </button>
                     </div>
@@ -734,8 +724,7 @@ export function VawcBpoManagementPanel({
                       )}
                     </select>
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-1 flex items-center gap-1">
-                    <UserCheck className="h-3 w-3 text-slate-400" />
+                  <p className="text-xs text-slate-500 mt-1.5">
                     Auto-selected to case handler ({assignedOfficer || 'VAWC Officer'}).
                   </p>
                 </div>
@@ -754,8 +743,7 @@ export function VawcBpoManagementPanel({
                       className="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors"
                     />
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-1 flex items-center gap-1">
-                    <Clock className="h-3 w-3 text-slate-400" />
+                  <p className="text-xs text-slate-500 mt-1.5">
                     Exact timestamp when respondent received notice.
                   </p>
                 </div>
@@ -896,9 +884,8 @@ export function VawcBpoManagementPanel({
                 <button
                   type="submit"
                   disabled={isSubmittingService}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
                 >
-                  <CheckCircle2 className="h-4 w-4" />
                   {isSubmittingService ? 'Saving Service...' : 'Mark as Served'}
                 </button>
               </div>

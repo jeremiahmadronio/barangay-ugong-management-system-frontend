@@ -11,7 +11,6 @@ import { FormSection } from '@/components/ui/FormSection'
 import { LoadingState } from '@/components/ui/LoadingState'
 import { DataTable } from '@/components/ui/table/DataTable'
 import { TableFilters } from '@/components/ui/table/TableFilters'
-import { Badge } from '@/components/ui/table/Badge'
 import { Avatar } from '@/components/ui/table/Avatar'
 import type { Column, RowAction, FilterConfig, FilterValues } from '@/components/ui/table/types'
 import { useDialogs } from '@/hooks/useDialogs'
@@ -416,32 +415,20 @@ export const OfficialsManagement = () => {
         key: 'name',
         header: 'OFFICIAL NAME',
         render: (row) => (
-          <div>
-            <div className="font-semibold text-slate-900 text-sm">{row.name}</div>
-          </div>
+          <span className="font-medium text-slate-800 text-sm">{row.name}</span>
         ),
       },
       {
         key: 'position',
         header: 'POSITION / TITLE',
         render: (row) => (
-          <span className="text-sm font-medium text-slate-700">{row.position}</span>
+          <span className="text-sm font-normal text-slate-600">{row.position}</span>
         ),
       },
       {
         key: 'type',
         header: 'CLASSIFICATION',
         render: (row) => {
-          const tone =
-            row.type === 'CAPTAIN'
-              ? 'emerald'
-              : row.type === 'KAGAWAD'
-              ? 'sky'
-              : row.type === 'SK'
-              ? 'violet'
-              : row.type === 'STAFF'
-              ? 'indigo'
-              : 'slate'
           const label =
             row.type === 'CAPTAIN'
               ? 'Punong Barangay (Kapitana)'
@@ -452,7 +439,7 @@ export const OfficialsManagement = () => {
               : row.type === 'STAFF'
               ? 'Barangay Staff'
               : row.type
-          return <Badge tone={tone}>{label}</Badge>
+          return <span className="text-sm font-normal text-slate-600">{label}</span>
         },
       },
     ],
@@ -485,8 +472,8 @@ export const OfficialsManagement = () => {
     const isUnder = min !== undefined && len > 0 && len < min
     return (
       <span
-        className={`text-[11px] font-medium font-mono ${
-          isOver ? 'text-rose-500 font-bold' : isUnder ? 'text-amber-500' : 'text-slate-400'
+        className={`text-[11px] font-normal ${
+          isOver ? 'text-rose-500 font-medium' : isUnder ? 'text-amber-500' : 'text-slate-400'
         }`}
       >
         {len}/{max}
@@ -497,7 +484,7 @@ export const OfficialsManagement = () => {
   const FieldError = ({ field }: { field: string }) => {
     if (!touched[field] || !errors[field]) return null
     return (
-      <p className="mt-1 text-xs text-rose-500 font-medium">
+      <p className="mt-1.5 text-xs text-rose-600 font-normal">
         {errors[field]}
       </p>
     )
@@ -505,10 +492,10 @@ export const OfficialsManagement = () => {
 
   const inputClass = (field?: string) => {
     const hasError = field ? touched[field] && Boolean(errors[field]) : false
-    return `w-full px-3.5 py-2.5 rounded-lg border bg-white text-sm text-slate-800 placeholder:text-slate-400 outline-none transition-colors ${
+    return `mt-1.5 w-full px-3.5 py-2.5 rounded-lg border bg-white text-sm text-slate-800 placeholder:text-slate-400 outline-none transition-colors ${
       hasError
-        ? 'border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20'
-        : 'border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20'
+        ? 'border-rose-400 bg-rose-50/20 focus:border-rose-500'
+        : 'border-slate-300 focus:border-slate-400 focus:bg-slate-50/40'
     }`
   }
 
@@ -543,6 +530,7 @@ export const OfficialsManagement = () => {
           columns={columns}
           rowKey={(row) => row.id}
           actions={tableActions}
+          onRowClick={(row) => handleOpenEdit(row)}
           pageSize={7}
           emptyTitle="No officials found"
           emptyDescription="No barangay officials match your current filter. Try searching for a different name or add an official."
@@ -564,8 +552,8 @@ export const OfficialsManagement = () => {
             <div className="space-y-4">
               {/* Full Name */}
               <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider">
+                <div className="flex items-center justify-between">
+                  <label className="block text-sm font-medium text-slate-700">
                     Full Name <span className="text-rose-500">*</span>
                   </label>
                   <CharCount value={formData.name} max={LIMITS.name.max} min={LIMITS.name.min} />
@@ -583,7 +571,7 @@ export const OfficialsManagement = () => {
 
               {/* Classification */}
               <div>
-                <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+                <label className="block text-sm font-medium text-slate-700">
                   Classification <span className="text-rose-500">*</span>
                 </label>
                 <select
@@ -592,7 +580,7 @@ export const OfficialsManagement = () => {
                   onChange={(e) => handleFieldChange('type', e.target.value)}
                 >
                   <option value="" disabled>
-                    -- Select Classification --
+                    Select classification
                   </option>
                   <option value="CAPTAIN" disabled={hasCaptain}>
                     Punong Barangay (Kapitana / Captain) {hasCaptain ? '(Already Registered)' : ''}
@@ -606,8 +594,8 @@ export const OfficialsManagement = () => {
 
               {/* Official Position */}
               <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider">
+                <div className="flex items-center justify-between">
+                  <label className="block text-sm font-medium text-slate-700">
                     Official Position <span className="text-rose-500">*</span>
                   </label>
                   <CharCount value={formData.position} max={LIMITS.position.max} min={LIMITS.position.min} />
@@ -622,8 +610,7 @@ export const OfficialsManagement = () => {
                 />
 
                 {/* Quick Position Suggestions */}
-                <div className="mt-2 flex flex-wrap gap-1 items-center">
-                  <span className="text-[10px] text-slate-400 font-medium mr-1">Suggestions:</span>
+                <div className="mt-2 flex flex-wrap gap-1.5">
                   {(POSITION_SUGGESTIONS_BY_TYPE[formData.type] || DEFAULT_POSITION_SUGGESTIONS).map((pos) => {
                     const isSelected = formData.position === pos
                     return (
@@ -631,10 +618,10 @@ export const OfficialsManagement = () => {
                         key={pos}
                         type="button"
                         onClick={() => handleSelectPosition(pos)}
-                        className={`text-[10px] px-2 py-0.5 rounded-md border transition-colors cursor-pointer ${
+                        className={`text-[11px] px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
                           isSelected
-                            ? 'bg-blue-50 border-blue-400 text-blue-700 font-semibold'
-                            : 'bg-white border-slate-200 text-slate-600 hover:border-blue-400 hover:text-blue-600'
+                            ? 'bg-blue-600 text-white border-blue-600'
+                            : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
                         }`}
                       >
                         {pos}
@@ -650,11 +637,11 @@ export const OfficialsManagement = () => {
 
           <FormSection title="Profile Photo">
             <div className="flex items-center gap-5">
-              <div className="w-20 h-20 rounded-full bg-slate-100 border-2 border-slate-200 overflow-hidden flex items-center justify-center shrink-0 shadow-2xs">
+              <div className="w-20 h-20 rounded-full bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center shrink-0">
                 {previewUrl ? (
                   <img src={previewUrl} alt="Preview" className="w-full h-full object-cover" />
                 ) : (
-                  <ImageIcon className="w-8 h-8 text-slate-300" />
+                  <ImageIcon className="w-7 h-7 text-slate-300" />
                 )}
               </div>
 
@@ -663,7 +650,7 @@ export const OfficialsManagement = () => {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="flex items-center gap-1.5 px-3.5 py-2 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg shadow-2xs transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-medium rounded-lg transition-colors cursor-pointer"
                   >
                     <Upload className="w-3.5 h-3.5" /> Select Photo
                   </button>
@@ -671,17 +658,17 @@ export const OfficialsManagement = () => {
                     <button
                       type="button"
                       onClick={handleRemoveImage}
-                      className="flex items-center gap-1 px-3 py-2 bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-2 bg-white border border-slate-200 hover:border-rose-200 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-medium rounded-lg transition-colors cursor-pointer"
                     >
-                      <Trash2 className="w-3.5 h-3.5" /> Remove
+                      Remove
                     </button>
                   )}
                 </div>
                 <p className="text-xs text-slate-400">
-                  PNG, JPG, JPEG or WEBP up to {LIMITS.imageMaxMb}MB. Recommended square format.
+                  PNG, JPG, JPEG or WEBP up to {LIMITS.imageMaxMb}MB.
                 </p>
                 {photoError && (
-                  <p className="text-xs text-rose-500 font-medium">
+                  <p className="text-xs text-rose-600 font-normal">
                     {photoError}
                   </p>
                 )}

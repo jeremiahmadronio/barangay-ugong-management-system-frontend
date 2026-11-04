@@ -1,17 +1,8 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useMemo } from 'react'
 import {
-  Plus,
-  Printer,
-  Building2,
-  Calendar,
-  UserCheck,
   FileText,
-  FileCheck2,
   Loader2,
-  CheckCircle2,
-  XCircle,
-  Eye,
-  MessageSquarePlus,
+  Paperclip,
 } from 'lucide-react'
 import { Badge, type BadgeTone } from '@/components/ui/table/Badge'
 import { FeedbackDialog } from '@/components/ui/FeedbackDialog'
@@ -23,7 +14,6 @@ import { formatDate } from '@/utils/formatters'
 import { generateReferralLetter } from '../generateReferralDocument'
 import { VawcIssueReferralModal } from './VawcIssueReferralModal'
 import { VawcReferralFeedbackModal } from './VawcReferralFeedbackModal'
-import { VawcReferralDetailsModal } from './VawcReferralDetailsModal'
 
 export interface VawcReferralsPanelProps {
   caseId: string | number
@@ -43,19 +33,24 @@ export interface VawcReferralsPanelProps {
   onReferralUpdated?: () => void
 }
 
+type ReferralFilter = 'all' | 'pending' | 'accepted' | 'declined' | 'cancelled'
+
 function getReferralStatusTone(status?: string): BadgeTone {
   const norm = String(status || '').toUpperCase()
-  if (norm.includes('PENDING')) return 'amber'
-  if (norm === 'COMPLETED' || norm === 'RESOLVED' || norm === 'SETTLED') return 'emerald'
+  if (norm.includes('PENDING') || norm === 'ACTIVE') return 'amber'
+  if (norm === 'ACCEPTED' || norm === 'COMPLETED' || norm === 'RESOLVED' || norm === 'SETTLED') return 'emerald'
   if (norm === 'DECLINED') return 'rose'
+  if (norm === 'CANCELLED') return 'slate'
   return 'sky'
 }
 
 function formatReferralStatusLabel(status?: string): string {
   const norm = String(status || '').toUpperCase()
-  if (norm.includes('PENDING')) return 'Referral Pending'
+  if (norm.includes('PENDING') || norm === 'ACTIVE') return 'Referral Pending'
+  if (norm === 'ACCEPTED') return 'Referral Accepted'
   if (norm === 'RESOLVED') return 'Resolved'
   if (norm === 'DECLINED') return 'Declined'
+  if (norm === 'CANCELLED') return 'Cancelled'
   if (norm === 'COMPLETED' || norm === 'REFERRED') return 'Referred'
   return status || 'Referral Pending'
 }
@@ -82,9 +77,9 @@ export function VawcReferralsPanel({
 
   const [referrals, setReferrals] = useState<VawcReferralResponse[]>([])
   const [isLoading, setIsLoading] = useState(true)
+  const [statusFilter, setStatusFilter] = useState<ReferralFilter>('all')
   const [isIssueModalOpen, setIsIssueModalOpen] = useState(false)
   const [feedbackReferral, setFeedbackReferral] = useState<VawcReferralResponse | null>(null)
-  const [detailsReferral, setDetailsReferral] = useState<VawcReferralResponse | null>(null)
   const [printingId, setPrintingId] = useState<number | null>(null)
   const { showFeedback, feedbackDialogProps } = useDialogs()
 
@@ -99,11 +94,11 @@ export function VawcReferralsPanel({
       list.sort((a, b) => {
         const timeA = new Date(a.referralDate || a.createdAt || 0).getTime()
         const timeB = new Date(b.referralDate || b.createdAt || 0).getTime()
-        if (timeB !== timeA) return timeB - timeA
-        return (b.id || 0) - (a.id || 0)
+        return timeB - timeA
       })
       setReferrals(list)
-    } catch {
+    } catch (err) {
+      console.error('Failed to fetch VAWC referrals:', err)
       setReferrals([])
     } finally {
       setIsLoading(false)
@@ -114,58 +109,100 @@ export function VawcReferralsPanel({
     fetchReferrals()
   }, [fetchReferrals])
 
-  const handlePrintReferral = async (refItem: VawcReferralResponse) => {
-    setPrintingId(refItem.id || 0)
+  // Counts for filter pills matching BCPC
+  const counts = useMemo(() => {
+    let pending = 0
+    let accepted = 0
+    let declined = 0
+    let cancelled = 0
+
+    referrals.forEach((r) => {
+      const s = String(r.status || '').toUpperCase()
+      const fb = r.feedback
+      if (fb?.declinedByAgency || s === 'DECLINED') declined++
+      else if (fb?.resolvesCase || s === 'ACCEPTED' || s === 'RESOLVED') accepted++
+      else if (s === 'CANCELLED') cancelled++
+      else pending++
+    })
+
+    return {
+      all: referrals.length,
+      pending,
+      accepted,
+      declined,
+      cancelled,
+    }
+  }, [referrals])
+
+  const filterTabs = useMemo<{ id: ReferralFilter; label: string; count: number }[]>(
+    () => [
+      { id: 'all', label: 'All', count: counts.all },
+      { id: 'pending', label: 'Pending', count: counts.pending },
+      { id: 'accepted', label: 'Accepted', count: counts.accepted },
+      { id: 'declined', label: 'Declined', count: counts.declined },
+      { id: 'cancelled', label: 'Cancelled', count: counts.cancelled },
+    ],
+    [counts]
+  )
+
+  const filteredReferrals = useMemo(() => {
+    if (statusFilter === 'all') return referrals
+    return referrals.filter((r) => {
+      const s = String(r.status || '').toUpperCase()
+      const fb = r.feedback
+      if (statusFilter === 'declined') return fb?.declinedByAgency || s === 'DECLINED'
+      if (statusFilter === 'accepted') return fb?.resolvesCase || s === 'ACCEPTED' || s === 'RESOLVED'
+      if (statusFilter === 'cancelled') return s === 'CANCELLED'
+      if (statusFilter === 'pending') {
+        return !fb?.declinedByAgency && !fb?.resolvesCase && s !== 'DECLINED' && s !== 'ACCEPTED' && s !== 'CANCELLED'
+      }
+      return true
+    })
+  }, [referrals, statusFilter])
+
+  const handlePrintReferral = async (referralItem: VawcReferralResponse) => {
     try {
+      setPrintingId(referralItem.id || 0)
       await generateReferralLetter({
-        caseNumber: caseNumber || refItem.caseNumber || '2026-VAWC',
-        controlNumber: refItem.referralControlNumber,
-        victimName: victimName || 'Complainant',
-        victimAddress: victimAddress,
-        victimContact,
+        caseNumber: caseNumber || '2026-VAWC',
+        referralControlNumber: referralItem.referralControlNumber || 'REF-2026-VAWC',
+        complainantName: victimName || 'Complainant',
+        complainantAddress: victimAddress,
+        complainantContact: victimContact,
         respondentName: respondentName || 'Respondent',
         respondentAddress: respondentAddress,
-        respondentContact,
-        violenceType: violenceType || 'VAWC Violation',
-        referredToAgency: refItem.referredTo || 'Concerned Agency / Office',
-        grounds: refItem.grounds || 'Case referred for official assistance and jurisdiction.',
-        incidentDate,
-        incidentPlace,
-        dateFiled,
-        issueDate: refItem.referralDate || refItem.createdAt || new Date(),
-        assignedOfficerName: refItem.referredBy || assignedOfficer || 'VAWC Desk Officer',
+        respondentContact: respondentContact,
+        violenceType: violenceType || 'VAWC Incident',
+        incidentDate: incidentDate ? formatDate(incidentDate) : undefined,
+        incidentPlace: incidentPlace,
+        dateFiled: dateFiled ? formatDate(dateFiled) : undefined,
+        referredTo: referralItem.referredTo || 'Partner Agency',
+        referralDate: referralItem.referralDate ? formatDate(referralItem.referralDate) : formatDate(new Date()),
+        grounds: referralItem.grounds || 'Referred for protective measures and partner intervention.',
+        assignedOfficerName: referralItem.referredBy || assignedOfficer || 'VAWC Desk Officer',
       })
     } catch (err) {
-      console.error('Failed to print referral letter:', err)
+      console.error('Failed to print referral document:', err)
       showFeedback({
         variant: 'error',
         title: 'Print Failed',
-        description: 'Failed to generate printable referral endorsement. Please try again.',
+        description: 'Failed to generate referral letter for printing. Please try again.',
       })
     } finally {
       setPrintingId(null)
     }
   }
 
-  const handleViewFeedbackFile = (fileData?: string, fileName?: string) => {
-    if (!fileData || fileData.trim() === '' || fileData === 'null' || fileData === 'undefined') {
-      showFeedback({
-        variant: 'error',
-        title: 'File Not Available',
-        description: 'No attached document data found for this record. Please click "Update Feedback" to upload the file.',
-      })
-      return
-    }
+  const handleViewFeedbackFile = (base64Data?: string, fileName?: string) => {
+    if (!base64Data) return
     try {
-      let cleanData = fileData.trim()
+      let cleanData = base64Data
       let mimeType = 'application/pdf'
-
       if (cleanData.startsWith('data:')) {
-        const mimeMatch = cleanData.match(/^data:([^;]+);base64,/)
-        if (mimeMatch) {
-          mimeType = mimeMatch[1]
-        }
-        cleanData = cleanData.split(',')[1] || cleanData
+        const parts = cleanData.split(',')
+        const mimeMatch = parts[0].match(/:(.*?);/)
+        if (mimeMatch) mimeType = mimeMatch[1]
+        cleanData = parts[1]
       } else {
         const lowerName = (fileName || '').toLowerCase()
         if (lowerName.endsWith('.png')) mimeType = 'image/png'
@@ -191,35 +228,18 @@ export function VawcReferralsPanel({
       }
     } catch (err) {
       console.error('Failed to preview file:', err)
-        showFeedback({
-          variant: 'error',
-          title: 'File Preview Failed',
-          description: 'Failed to open the attached document. Please try re-uploading the file via "Update Feedback".',
-        })
-      }
+      showFeedback({
+        variant: 'error',
+        title: 'File Preview Failed',
+        description: 'Failed to open the attached document.',
+      })
     }
+  }
 
-    const handleSuccess = () => {
-      fetchReferrals()
-      onReferralUpdated?.()
-    }
-
-  const sortedReferrals = [...referrals].sort((a, b) => {
-    const getSuffixNum = (item: VawcReferralResponse) => {
-      const match = String(item.referralControlNumber || '').match(/-(\d+)$/)
-      if (match) return parseInt(match[1], 10)
-      return Number(item.id) || 0
-    }
-    const numA = getSuffixNum(a)
-    const numB = getSuffixNum(b)
-    if (numB !== numA) return numB - numA
-
-    const timeA = new Date(a.createdAt || a.referralDate || 0).getTime()
-    const timeB = new Date(b.createdAt || b.referralDate || 0).getTime()
-    if (timeB !== timeA) return timeB - timeA
-
-    return (Number(b.id) || 0) - (Number(a.id) || 0)
-  })
+  const handleSuccess = () => {
+    fetchReferrals()
+    onReferralUpdated?.()
+  }
 
   return (
     <>
@@ -230,248 +250,311 @@ export function VawcReferralsPanel({
             <Loader2 size={28} className="animate-spin text-blue-600" />
             <p className="text-xs font-medium">Checking case referral records...</p>
           </div>
-        ) : sortedReferrals.length === 0 ? (
-          /* Clean Empty State */
-          <div className="rounded-2xl border border-dashed border-slate-200 bg-white/70 p-12 text-center shadow-2xs">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-50 text-slate-400 border border-slate-100 mb-3.5">
-              <FileText size={26} strokeWidth={1.5} />
+        ) : referrals.length === 0 ? (
+          /* Clean Empty State matching BCPC */
+          <div className="bg-white rounded-xl border border-slate-200 p-12 text-center shadow-2xs">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-50 text-slate-400 border border-slate-100 mb-3">
+              <FileText size={22} strokeWidth={1.5} />
             </div>
-            <h4 className="text-sm font-bold text-slate-800">
-              No referrals issued yet
-            </h4>
-            <p className="text-xs text-slate-500 max-w-md mx-auto mt-1 leading-relaxed">
-              This VAWC case has not been referred to any partner agency. You can issue a formal endorsement to PNP Women's Desk, DSWD, PAO, or Court when higher-tier assistance is required.
+            <h3 className="text-sm font-semibold text-slate-800 mb-1">
+              Inter-Agency Referrals
+            </h3>
+            <p className="text-xs text-slate-500 max-w-md mx-auto mb-6 leading-relaxed">
+              No external referrals issued to PNP Women's Desk, CSWD/DSWD, or legal offices for this case yet.
             </p>
             {!isSystemAdmin && !isCaseClosed && (
-              <div className="mt-5">
-                <button
-                  type="button"
-                  onClick={() => setIsIssueModalOpen(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 active:bg-blue-200 rounded-xl transition-colors cursor-pointer"
-                >
-                  <Plus size={14} />
-                  <span>Issue Referral Now</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => setIsIssueModalOpen(true)}
+                className="px-5 py-2.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-lg shadow-xs transition-colors cursor-pointer"
+              >
+                Issue Referral
+              </button>
             )}
           </div>
         ) : (
-          /* List of Issued Referral Cards */
+          /* Populated List matching BCPC Referrals View */
           <div className="space-y-4">
-            {!isSystemAdmin && (
-              <div className="flex items-center justify-between pb-1">
-                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                  Referral Records ({sortedReferrals.length})
-                </span>
+            {/* Filter Tabs & Issue Action (exact BCPC top row) */}
+            <div className="flex items-center justify-between gap-3 flex-wrap">
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                {filterTabs.map((tab) => {
+                  const isSelected = statusFilter === tab.id
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setStatusFilter(tab.id)}
+                      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
+                        isSelected
+                          ? 'bg-blue-600 text-white font-semibold shadow-xs'
+                          : 'bg-white border border-slate-200/80 text-slate-600 hover:bg-slate-50 hover:text-slate-900 hover:border-slate-300'
+                      }`}
+                    >
+                      <span>{tab.label}</span>
+                      <span
+                        className={`px-1.5 py-0.5 rounded-full text-[10px] font-semibold leading-none ${
+                          isSelected
+                            ? 'bg-blue-500/80 text-white'
+                            : 'bg-slate-100 text-slate-600'
+                        }`}
+                      >
+                        {tab.count}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+
+              {!isSystemAdmin && (
                 <button
                   type="button"
                   onClick={() => setIsIssueModalOpen(true)}
                   disabled={isCaseClosed}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-xs transition-colors cursor-pointer shrink-0 disabled:opacity-50"
                 >
-                  <Plus size={14} />
-                  <span>Issue Referral</span>
+                  Issue Referral
                 </button>
+              )}
+            </div>
+
+            {/* Referrals Cards */}
+            {filteredReferrals.length === 0 ? (
+              <div className="rounded-xl border border-dashed border-slate-200 p-8 text-center bg-slate-50/50">
+                <p className="text-xs text-slate-500 font-medium">
+                  No {statusFilter === 'all' ? '' : statusFilter} referrals found for this case.
+                </p>
               </div>
-            )}
-            {sortedReferrals.map((referralItem) => (
-              <div
-                key={referralItem.id || referralItem.referralControlNumber}
-                className="rounded-2xl border border-slate-200/80 bg-white overflow-hidden shadow-2xs space-y-0"
-              >
-                {/* Card Header */}
-                <div className="px-6 py-4 bg-slate-50/70 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-sky-100/80 text-sky-800">
-                      <FileCheck2 size={18} />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2.5">
-                        <span className="text-xs font-bold text-slate-900">
-                          {referralItem.referralControlNumber || 'REFERRAL ISSUED'}
-                        </span>
-                        <Badge tone={getReferralStatusTone(referralItem.status)}>
-                          {formatReferralStatusLabel(referralItem.status)}
-                        </Badge>
-                      </div>
-                      <p className="text-[11px] text-slate-500 mt-0.5">
-                        Case {caseNumber} officially endorsed to partner agency
-                      </p>
-                    </div>
-                  </div>
+            ) : (
+              <div className="space-y-6">
+                {filteredReferrals.map((r) => {
+                  const isAccepted = r.feedback?.resolvesCase || String(r.status || '').toUpperCase() === 'ACCEPTED'
+                  const isDeclined = r.feedback?.declinedByAgency || String(r.status || '').toUpperCase() === 'DECLINED'
+                  const isCancelled = String(r.status || '').toUpperCase() === 'CANCELLED'
+                  const isPending = !isAccepted && !isDeclined && !isCancelled
 
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setDetailsReferral(referralItem)}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-slate-700 bg-white hover:bg-slate-50 active:bg-slate-100 border border-slate-200 rounded-xl shadow-2xs transition-colors cursor-pointer"
+                  return (
+                    <section
+                      key={r.id || r.referralControlNumber}
+                      className="rounded-xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs space-y-6 transition-colors hover:border-slate-300"
                     >
-                      <Eye size={14} className="text-slate-500" />
-                      <span>View Details</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => handlePrintReferral(referralItem)}
-                      disabled={printingId === (referralItem.id || 0)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-slate-700 bg-white hover:bg-slate-50 active:bg-slate-100 border border-slate-200 rounded-xl shadow-2xs transition-colors cursor-pointer disabled:opacity-50"
-                    >
-                      {printingId === (referralItem.id || 0) ? (
-                        <Loader2 size={14} className="animate-spin text-blue-600" />
-                      ) : (
-                        <Printer size={14} className="text-slate-600" />
-                      )}
-                      <span>Print Official Referral Letter</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Card Body */}
-                <div className="p-6 space-y-5">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    {/* Agency Box */}
-                    <div className="p-4 rounded-xl border border-slate-100 bg-slate-50/40 space-y-1.5">
-                      <div className="flex items-center gap-2 text-slate-400">
-                        <Building2 size={15} className="text-blue-600" />
-                        <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                          REFERRED TO AGENCY / OFFICE
-                        </span>
-                      </div>
-                      <p className="text-sm font-bold text-slate-900 leading-snug">
-                        {referralItem.referredTo || 'External Agency / Office'}
-                      </p>
-                    </div>
-
-                    {/* Officer & Date Box */}
-                    <div className="p-4 rounded-xl border border-slate-100 bg-slate-50/40 space-y-1.5">
-                      <div className="flex items-center gap-2 text-slate-400">
-                        <UserCheck size={15} className="text-emerald-600" />
-                        <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                          ISSUED BY & DATE
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <p className="text-sm font-bold text-slate-900">
-                          {referralItem.referredBy || assignedOfficer || 'VAWC Desk Officer'}
-                        </p>
-                        <span className="text-xs text-slate-500 font-medium flex items-center gap-1.5">
-                          <Calendar size={13} className="text-slate-400" />
-                          {referralItem.referralDate ? formatDate(referralItem.referralDate) : 'Recently Issued'}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Grounds / Reason Box */}
-                  <div className="space-y-2">
-                    <span className="text-xs font-bold text-slate-700 tracking-wide uppercase">
-                      Grounds / Reason for Referral
-                    </span>
-                    <div className="p-4 rounded-xl border border-slate-200/80 bg-white text-xs text-slate-800 leading-relaxed">
-                      <p className="whitespace-pre-wrap font-medium">
-                        {referralItem.grounds || 'No specific grounds recorded.'}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Feedback Section */}
-                  {referralItem.feedback ? (
-                    <div className={`p-4 rounded-xl border space-y-3 ${
-                      referralItem.feedback.declinedByAgency
-                        ? 'border-rose-200/80 bg-rose-50/30'
-                        : referralItem.feedback.resolvesCase
-                        ? 'border-emerald-200/80 bg-emerald-50/40'
-                        : 'border-slate-200 bg-slate-50/50'
-                    }`}>
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          {referralItem.feedback.declinedByAgency ? (
-                            <XCircle size={16} className="text-rose-600" />
-                          ) : (
-                            <CheckCircle2 size={16} className="text-emerald-600" />
-                          )}
-                          <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
-                            AGENCY FEEDBACK & OUTCOME
-                          </span>
-                          <Badge tone={referralItem.feedback.declinedByAgency ? 'rose' : referralItem.feedback.resolvesCase ? 'emerald' : 'sky'}>
-                            {referralItem.feedback.declinedByAgency ? 'DECLINED' : referralItem.feedback.resolvesCase ? 'RESOLVED' : 'UPDATE LOGGED'}
-                          </Badge>
+                      {/* Card Header matching BCPC layout */}
+                      <div className="flex items-start justify-between border-b border-slate-100 pb-4 flex-wrap gap-3">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2.5 flex-wrap">
+                            <h2
+                              className={`text-sm font-semibold truncate ${
+                                isCancelled ? 'line-through text-slate-400' : 'text-slate-900'
+                              }`}
+                            >
+                              {r.referredTo || 'External Agency / Office'}
+                            </h2>
+                            <Badge
+                              tone={
+                                isAccepted
+                                  ? 'emerald'
+                                  : isDeclined
+                                  ? 'rose'
+                                  : isCancelled
+                                  ? 'slate'
+                                  : 'amber'
+                              }
+                            >
+                              {isAccepted
+                                ? 'Referral Accepted'
+                                : isDeclined
+                                ? 'Referral Declined'
+                                : isCancelled
+                                ? 'Cancelled'
+                                : 'Referral Pending'}
+                            </Badge>
+                          </div>
+                          <p className="text-xs text-slate-900 font-semibold tracking-wide mt-0.5">
+                            {r.referralControlNumber || 'REF-2026-VAWC'}
+                          </p>
                         </div>
 
-                        {!isSystemAdmin && !isCaseClosed && (
+                        <div className="flex items-center gap-2 flex-wrap">
                           <button
                             type="button"
-                            onClick={() => setFeedbackReferral(referralItem)}
-                            className="text-xs font-bold text-blue-600 hover:text-blue-700 underline cursor-pointer"
+                            onClick={() => handlePrintReferral(r)}
+                            disabled={printingId === (r.id || 0)}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition shadow-2xs cursor-pointer disabled:opacity-50"
+                            title="Print Formal Referral Letter"
                           >
-                            Update Feedback
+                            {printingId === (r.id || 0) && (
+                              <Loader2 size={13} className="animate-spin text-blue-600" />
+                            )}
+                            <span>Print Letter</span>
                           </button>
-                        )}
+
+                          {!isSystemAdmin && !isCaseClosed && isPending && (
+                            <button
+                              type="button"
+                              onClick={() => setFeedbackReferral(r)}
+                              className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-medium text-white transition shadow-xs cursor-pointer"
+                            >
+                              Log Feedback
+                            </button>
+                          )}
+                        </div>
                       </div>
 
-                      <p className="text-xs font-medium text-slate-800 leading-relaxed whitespace-pre-wrap">
-                        {referralItem.feedback.details}
-                      </p>
-
-                      {/* If declined, show reason */}
-                      {referralItem.feedback.declinedByAgency && referralItem.feedback.reasonForDecline && (
-                        <div className="p-3 bg-white rounded-lg border border-rose-100 text-xs text-rose-900 space-y-0.5">
-                          <span className="text-[11px] font-bold text-rose-700 uppercase tracking-wider block">
-                            Reason for Decline
-                          </span>
-                          <p className="font-medium">{referralItem.feedback.reasonForDecline}</p>
-                        </div>
-                      )}
-
-                      {/* If file uploaded */}
-                      {(referralItem.feedback.proofFileName || referralItem.feedback.proofFileData) && (
-                        <div className="flex items-center justify-between p-3 bg-white border border-slate-200/80 rounded-xl">
-                          <div className="flex items-center gap-2.5 overflow-hidden">
-                            <FileText size={18} className="text-blue-600 shrink-0" />
-                            <div className="truncate">
-                              <p className="text-xs font-bold text-slate-800 truncate">
-                                {referralItem.feedback.proofFileName || 'Agency_Response_Notice.pdf'}
-                              </p>
-                              <p className="text-[10px] text-slate-400">Attached Agency File</p>
-                            </div>
+                      {/* Section 1: Referral Endorsement Details matching BCPC dl structure */}
+                      <div>
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3.5">
+                          1. Referral Endorsement Details
+                        </h3>
+                        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
+                          <div className="min-w-0">
+                            <dt className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                              CURRENT STATUS
+                            </dt>
+                            <dd className="mt-1.5 break-words text-sm font-medium text-slate-900">
+                              <Badge tone={getReferralStatusTone(r.status)}>
+                                {formatReferralStatusLabel(r.status)}
+                              </Badge>
+                            </dd>
                           </div>
 
-                          <button
-                            type="button"
-                            onClick={() => handleViewFeedbackFile(referralItem.feedback?.proofFileData, referralItem.feedback?.proofFileName)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors cursor-pointer"
-                          >
-                            <Eye size={13} />
-                            <span>View Attached File</span>
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  ) : (
-                    /* Awaiting feedback box + Log Feedback button */
-                    <div className="p-4 rounded-xl border border-dashed border-amber-200 bg-amber-50/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div>
-                        <p className="text-xs font-bold text-amber-900">Awaiting Agency Feedback</p>
-                        <p className="text-[11px] text-amber-700 mt-0.5">
-                          Referral is pending response from {referralItem.referredTo}.
-                        </p>
+                          <div className="min-w-0">
+                            <dt className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                              REFERRED AGENCY / OFFICE
+                            </dt>
+                            <dd className="mt-1.5 break-words text-sm font-medium text-slate-800">
+                              {r.referredTo || '—'}
+                            </dd>
+                          </div>
+
+                          <div className="min-w-0">
+                            <dt className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                              REFERRAL PURPOSE
+                            </dt>
+                            <dd className="mt-1.5 break-words text-sm font-medium text-slate-800">
+                              Safety / Protection Assessment
+                            </dd>
+                          </div>
+
+                          <div className="min-w-0">
+                            <dt className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                              DATE ISSUED
+                            </dt>
+                            <dd className="mt-1.5 break-words text-sm text-slate-700">
+                              {r.referralDate ? formatDate(r.referralDate) : 'Recently Issued'}
+                            </dd>
+                          </div>
+
+                          <div className="min-w-0">
+                            <dt className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                              REFERRED BY
+                            </dt>
+                            <dd className="mt-1.5 break-words text-sm text-slate-700">
+                              {r.referredBy || assignedOfficer || 'VAWC Desk Officer'}
+                            </dd>
+                          </div>
+
+                          <div className="min-w-0 sm:col-span-2 lg:col-span-3">
+                            <dt className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                              GROUNDS / REASON FOR REFERRAL
+                            </dt>
+                            <dd className="mt-1.5 break-words text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
+                              {r.grounds || '—'}
+                            </dd>
+                          </div>
+                        </dl>
                       </div>
 
-                      {!isSystemAdmin && !isCaseClosed && (
-                        <button
-                          type="button"
-                          onClick={() => setFeedbackReferral(referralItem)}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 active:bg-amber-300 rounded-xl transition-colors cursor-pointer self-start sm:self-auto"
-                        >
-                          <MessageSquarePlus size={14} />
-                          <span>Record Agency Feedback</span>
-                        </button>
+                      {/* Section 2: Agency Feedback & Assessment Records (matching BCPC) */}
+                      {r.feedback && (
+                        <div className="pt-2 border-t border-slate-100">
+                          <div className="flex items-center justify-between mb-3.5">
+                            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                              2. Agency Feedback & Assessment Records
+                            </h3>
+                            {!isSystemAdmin && !isCaseClosed && (
+                              <button
+                                type="button"
+                                onClick={() => setFeedbackReferral(r)}
+                                className="text-xs font-semibold text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+                              >
+                                Edit Feedback
+                              </button>
+                            )}
+                          </div>
+
+                          <div className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-4 sm:p-5 space-y-4 text-xs">
+                            {/* Feedback Header: Status pill + Date */}
+                            <div className="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-slate-200/60">
+                              <div className="flex items-center gap-2">
+                                <span
+                                  className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                                    r.feedback.resolvesCase
+                                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                      : r.feedback.declinedByAgency
+                                      ? 'bg-rose-50 text-rose-700 border border-rose-200'
+                                      : 'bg-blue-50 text-blue-700 border border-blue-200'
+                                  }`}
+                                >
+                                  {r.feedback.resolvesCase
+                                    ? 'Referral Accepted'
+                                    : r.feedback.declinedByAgency
+                                    ? 'Referral Declined'
+                                    : 'Status Update'}
+                                </span>
+                              </div>
+                              <span className="text-xs text-slate-500">
+                                Received on {formatDate(r.feedback.createdAt || new Date())}
+                              </span>
+                            </div>
+
+                            {/* Details matching BCPC */}
+                            <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4">
+                              {r.feedback.declinedByAgency && r.feedback.reasonForDecline && (
+                                <div className="min-w-0 sm:col-span-2 lg:col-span-3">
+                                  <dt className="text-xs font-medium uppercase tracking-wide text-rose-500">
+                                    REASON FOR DECLINE
+                                  </dt>
+                                  <dd className="mt-1.5 break-words text-sm font-semibold text-rose-900">
+                                    {r.feedback.reasonForDecline}
+                                  </dd>
+                                </div>
+                              )}
+
+                              <div className="min-w-0 sm:col-span-2 lg:col-span-3">
+                                <dt className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                                  ASSESSMENT NOTES & REMARKS
+                                </dt>
+                                <dd className="mt-1.5 break-words text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
+                                  {r.feedback.details || '—'}
+                                </dd>
+                              </div>
+
+                              {r.feedback.proofFileData && (
+                                <div className="min-w-0 sm:col-span-2 lg:col-span-3">
+                                  <dt className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                                    ATTACHED FILE
+                                  </dt>
+                                  <dd className="mt-1.5">
+                                    <button
+                                      type="button"
+                                      onClick={() => handleViewFeedbackFile(r.feedback?.proofFileData, r.feedback?.proofFileName)}
+                                      className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+                                    >
+                                      <Paperclip className="h-3.5 w-3.5 text-blue-600" />
+                                      {r.feedback.proofFileName || 'View Document'}
+                                    </button>
+                                  </dd>
+                                </div>
+                              )}
+                            </dl>
+                          </div>
+                        </div>
                       )}
-                    </div>
-                  )}
-                </div>
+                    </section>
+                  )
+                })}
               </div>
-            ))}
+            )}
           </div>
         )}
       </div>
@@ -498,16 +581,9 @@ export function VawcReferralsPanel({
         showFeedback={showFeedback}
       />
 
-      {/* View Referral Details Modal */}
-      <VawcReferralDetailsModal
-        isOpen={!!detailsReferral}
-        referral={detailsReferral}
-        onClose={() => setDetailsReferral(null)}
-        onPrint={handlePrintReferral}
-        onViewFile={handleViewFeedbackFile}
-      />
-
+      {/* Feedback Dialog */}
       <FeedbackDialog {...feedbackDialogProps} />
     </>
   )
 }
+export default VawcReferralsPanel

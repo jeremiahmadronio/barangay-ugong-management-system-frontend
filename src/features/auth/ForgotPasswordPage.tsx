@@ -83,27 +83,22 @@ export function ForgotPasswordPage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div>
-            <label htmlFor="email" className="block text-xs font-semibold text-slate-700 mb-1">
-              Email Address
-            </label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <Mail className="h-4 w-4 text-slate-400" />
-              </div>
-              <input
-                id="email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="block w-full pl-9 pr-3 py-2.5 text-xs border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all text-slate-900 placeholder:text-slate-400 bg-slate-50 focus:bg-white"
-                placeholder="admin@barangay.gov.ph"
-                disabled={isLoading}
-              />
-            </div>
-          </div>
+       <form onSubmit={handleSubmit} className="space-y-6">
+  <div>
+    <label htmlFor="email" className="block text-xs font-semibold text-slate-700 mb-1">
+      Email Address
+    </label>
+    <input
+      id="email"
+      type="email"
+      required
+      value={email}
+      onChange={(e) => setEmail(e.target.value)}
+      className="block w-full px-3 py-2.5 text-xs border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all text-slate-900 placeholder:text-slate-400 bg-slate-50 focus:bg-white"
+      placeholder="sample@gmail.com"
+      disabled={isLoading}
+    />
+  </div>
 
           <button
             type="submit"

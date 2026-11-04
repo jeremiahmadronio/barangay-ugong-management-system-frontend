@@ -1,4 +1,5 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
+import { ChevronDown, Check } from 'lucide-react'
 import { FormModal } from './FormModal'
 import { FormSection } from './FormSection'
 import { SearchSelect, type SearchSelectOption } from './SearchSelect'
@@ -124,6 +125,25 @@ export function RegisterOfficerModal({
 
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
+
+  // Custom bounded dropdown state for mobile
+  const [isDeptDropdownOpen, setIsDeptDropdownOpen] = useState(false)
+  const [isPositionDropdownOpen, setIsPositionDropdownOpen] = useState(false)
+  const deptDropdownRef = useRef<HTMLDivElement>(null)
+  const positionDropdownRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (deptDropdownRef.current && !deptDropdownRef.current.contains(event.target as Node)) {
+        setIsDeptDropdownOpen(false)
+      }
+      if (positionDropdownRef.current && !positionDropdownRef.current.contains(event.target as Node)) {
+        setIsPositionDropdownOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
 
   // Options for reusable SearchSelect component
   const residentOptions: SearchSelectOption[] = useMemo(() => {
@@ -348,61 +368,147 @@ export function RegisterOfficerModal({
 
             {/* 3. Department & Position Grid */}
             <div className="grid gap-5 md:grid-cols-2">
-              <label className="block text-sm font-medium text-slate-700">
-                Department {!isGlobal && <span className="text-rose-500">*</span>}
-                <select
-                  required={!isGlobal}
-                  value={isGlobal ? '' : departmentId}
-                  onChange={(e) => setDepartmentId(e.target.value)}
+              {/* Custom Bounded Department Dropdown */}
+              <div className="relative" ref={deptDropdownRef}>
+                <label className="block text-sm font-medium text-slate-700">
+                  Department {!isGlobal && <span className="text-rose-500">*</span>}
+                </label>
+                <button
+                  type="button"
                   disabled={isGlobal}
-                  className={`${inputClassName} ${
+                  onClick={() => setIsDeptDropdownOpen((prev) => !prev)}
+                  className={`${inputClassName} flex items-center justify-between text-left cursor-pointer ${
                     isGlobal ? 'cursor-not-allowed bg-slate-100 text-slate-400' : ''
                   }`}
                 >
-                  {isGlobal ? (
-                    <option value="">Global mode enabled</option>
-                  ) : (
-                    <>
-                      <option value="">Select department</option>
-                      {departments
-                        .filter((d) => {
-                          const upper = (d.name || '').toUpperCase().trim();
-                          return ['BLOTTER', 'LUPON', 'BCPC', 'VAWC'].some(
-                            (allowed) => upper === allowed || upper.includes(allowed)
-                          );
-                        })
-                        .map((d) => {
-                          let label = d.name
-                          if (d.name === 'LUPON') label = 'Lupong Tagapamayapa'
-                          if (d.name === 'BCPC') label = 'BCPC (Council for the Protection of Children)'
-                          if (d.name === 'BLOTTER') label = 'Blotter Management'
-                          if (d.name === 'VAWC') label = 'VAWC (Violence Against Women and Children)'
-                          return (
-                            <option key={d.id} value={d.id}>
-                              {label}
-                            </option>
-                          )
-                        })}
-                    </>
-                  )}
-                </select>
-              </label>
+                  <span
+                    className={`truncate text-xs sm:text-sm ${
+                      departmentId ? 'text-slate-900 font-medium' : isGlobal ? 'text-slate-400' : 'text-slate-500'
+                    }`}
+                  >
+                    {isGlobal
+                      ? 'Global mode enabled'
+                      : (() => {
+                          const dept = departments.find((d) => String(d.id) === String(departmentId))
+                          if (!dept) return 'Select department'
+                          if (dept.name === 'LUPON') return 'Lupong Tagapamayapa'
+                          if (dept.name === 'BCPC') return 'BCPC Desk'
+                          if (dept.name === 'BLOTTER') return 'Blotter Management'
+                          if (dept.name === 'VAWC') return 'VAWC Desk'
+                          return dept.name
+                        })()}
+                  </span>
+                  <ChevronDown
+                    size={16}
+                    className={`text-slate-400 shrink-0 ml-2 transition-transform duration-150 ${
+                      isDeptDropdownOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
 
-              <label className="block text-sm font-medium text-slate-700">
-                Position <span className="text-rose-500">*</span>
-                <select
-                  required
-                  value={position}
-                  onChange={(e) => setPosition(e.target.value)}
-                  className={inputClassName}
+                {/* Dropdown Menu strictly bounded inside modal container */}
+                {!isGlobal && isDeptDropdownOpen && (
+                  <div className="absolute left-0 right-0 z-30 mt-1 max-h-52 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1 shadow-xl">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDepartmentId('')
+                        setIsDeptDropdownOpen(false)
+                      }}
+                      className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs sm:text-sm text-slate-500 hover:bg-slate-50 cursor-pointer"
+                    >
+                      <span>Select department</span>
+                    </button>
+                    {departments
+                      .filter((d) => {
+                        const upper = (d.name || '').toUpperCase().trim()
+                        return ['BLOTTER', 'LUPON', 'BCPC', 'VAWC'].some(
+                          (allowed) => upper === allowed || upper.includes(allowed)
+                        )
+                      })
+                      .map((d) => {
+                        let label = d.name
+                        if (d.name === 'LUPON') label = 'Lupong Tagapamayapa'
+                        if (d.name === 'BCPC') label = 'BCPC Desk'
+                        if (d.name === 'BLOTTER') label = 'Blotter Management'
+                        if (d.name === 'VAWC') label = 'VAWC Desk'
+                        const isSelected = String(d.id) === String(departmentId)
+
+                        return (
+                          <button
+                            key={d.id}
+                            type="button"
+                            onClick={() => {
+                              setDepartmentId(String(d.id))
+                              setIsDeptDropdownOpen(false)
+                            }}
+                            className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs sm:text-sm transition-colors cursor-pointer ${
+                              isSelected
+                                ? 'bg-blue-50 text-blue-700 font-semibold'
+                                : 'text-slate-700 hover:bg-slate-100'
+                            }`}
+                          >
+                            <span className="truncate">{label}</span>
+                            {isSelected && <Check size={14} className="text-blue-600 shrink-0 ml-2" />}
+                          </button>
+                        )
+                      })}
+                  </div>
+                )}
+              </div>
+
+              {/* Custom Bounded Position Dropdown */}
+              <div className="relative" ref={positionDropdownRef}>
+                <label className="block text-sm font-medium text-slate-700">
+                  Position <span className="text-rose-500">*</span>
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setIsPositionDropdownOpen((prev) => !prev)}
+                  className={`${inputClassName} flex items-center justify-between text-left cursor-pointer`}
                 >
-                  {availablePositions.map((pos) => (
-                    <option key={pos} value={pos}>
-                      {pos}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                  <span
+                    className={`truncate text-xs sm:text-sm ${
+                      position ? 'text-slate-900 font-medium' : 'text-slate-400'
+                    }`}
+                  >
+                    {position || 'Select position'}
+                  </span>
+                  <ChevronDown
+                    size={16}
+                    className={`text-slate-400 shrink-0 ml-2 transition-transform duration-150 ${
+                      isPositionDropdownOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+
+                {/* Dropdown Menu strictly bounded inside modal container */}
+                {isPositionDropdownOpen && (
+                  <div className="absolute left-0 right-0 z-30 mt-1 max-h-52 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1 shadow-xl">
+                    {availablePositions.map((pos) => {
+                      const isSelected = pos === position
+                      return (
+                        <button
+                          key={pos}
+                          type="button"
+                          onClick={() => {
+                            setPosition(pos)
+                            setIsPositionDropdownOpen(false)
+                          }}
+                          className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs sm:text-sm transition-colors cursor-pointer ${
+                            isSelected
+                              ? 'bg-blue-50 text-blue-700 font-semibold'
+                              : 'text-slate-700 hover:bg-slate-100'
+                          }`}
+                        >
+                          <span className="truncate">{pos}</span>
+                          {isSelected && <Check size={14} className="text-blue-600 shrink-0 ml-2" />}
+                        </button>
+                      )
+                    })}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </FormSection>

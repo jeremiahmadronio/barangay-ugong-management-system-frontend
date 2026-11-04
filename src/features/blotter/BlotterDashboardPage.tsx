@@ -10,7 +10,6 @@ import {
   Archive,
   BarChart3,
   ArrowRight,
-  ScrollText,
   MapPin,
   User,
 } from 'lucide-react'
@@ -318,6 +317,7 @@ export function BlotterDashboardPage() {
             title="Daily Case Filing Trend"
             description="Cases filed per day within the applied date range — each point is that day alone, not a running total"
             valueNoun="cases"
+            showHeaderIcon={false}
           />
         </div>
 
@@ -333,14 +333,9 @@ export function BlotterDashboardPage() {
         <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 flex flex-col justify-between h-full">
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-blue-50 text-blue-600 rounded-xl">
-                  <ScrollText size={20} />
-                </div>
-                <div>
-                  <h2 className="text-base font-bold text-slate-900">Recent Blotter Cases</h2>
-                  <p className="text-xs text-slate-500">Latest complaints filed today</p>
-                </div>
+              <div>
+                <h2 className="text-base font-bold text-slate-900">Recent Blotter Cases</h2>
+                <p className="text-xs text-slate-500">Latest complaints filed today</p>
               </div>
               <button
                 type="button"
@@ -407,14 +402,9 @@ export function BlotterDashboardPage() {
         <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 flex flex-col justify-between h-full">
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-blue-50 text-blue-600 rounded-xl">
-                  <Calendar size={20} />
-                </div>
-                <div>
-                  <h2 className="text-base font-bold text-slate-900">Upcoming Mediations</h2>
-                  <p className="text-xs text-slate-500">Scheduled mediation hearings for today</p>
-                </div>
+              <div>
+                <h2 className="text-base font-bold text-slate-900">Upcoming Mediations</h2>
+                <p className="text-xs text-slate-500">Scheduled mediation hearings for today</p>
               </div>
             </div>
 

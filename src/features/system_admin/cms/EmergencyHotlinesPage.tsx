@@ -174,9 +174,9 @@ function CharCount({ value, max, min }: { value: string; max: number; min?: numb
 
   return (
     <span
-      className={`text-[11px] tabular-nums font-medium transition-colors ${
+      className={`text-[11px] tabular-nums font-normal transition-colors ${
         isOver
-          ? 'text-rose-500 font-bold'
+          ? 'text-rose-500 font-medium'
           : isUnder
           ? 'text-amber-500'
           : isNear
@@ -191,7 +191,7 @@ function CharCount({ value, max, min }: { value: string; max: number; min?: numb
 
 function FieldError({ error }: { error?: string }) {
   if (!error) return null;
-  return <p className="text-xs text-rose-500 mt-1 font-medium">{error}</p>;
+  return <p className="text-xs text-rose-600 mt-1.5 font-normal">{error}</p>;
 }
 
 export const EmergencyHotlinesPage: React.FC = () => {
@@ -535,8 +535,8 @@ export const EmergencyHotlinesPage: React.FC = () => {
         header: 'DEPARTMENT / AGENCY',
         render: (row) => (
           <div>
-            <div className="font-bold text-slate-900 text-sm tracking-tight">{row.name}</div>
-            <div className="text-xs text-slate-500 mt-0.5">24/7 Community Emergency Assistance</div>
+            <p className="font-medium text-slate-800 text-sm leading-snug">{row.name}</p>
+            <p className="text-xs text-slate-500 mt-0.5">24/7 Community Emergency Assistance</p>
           </div>
         ),
       },
@@ -547,7 +547,7 @@ export const EmergencyHotlinesPage: React.FC = () => {
         render: (row) => {
           const cat = getCategoryInfo(row.icon);
           return (
-            <span className="text-sm text-slate-700 font-medium">
+            <span className="text-sm text-slate-600 font-normal">
               {cat.label}
             </span>
           );
@@ -565,7 +565,7 @@ export const EmergencyHotlinesPage: React.FC = () => {
 
           const types = Array.from(new Set(nums.map((n) => detectCategory(n))));
           if (types.length === 0) {
-            return <span className="text-sm text-slate-400 italic">—</span>;
+            return <span className="text-sm text-slate-400">—</span>;
           }
 
           const labels = types.map((t) =>
@@ -573,7 +573,7 @@ export const EmergencyHotlinesPage: React.FC = () => {
           );
 
           return (
-            <span className="text-sm text-slate-700 font-medium">
+            <span className="text-sm text-slate-600 font-normal">
               {labels.join(', ')}
             </span>
           );
@@ -588,18 +588,12 @@ export const EmergencyHotlinesPage: React.FC = () => {
             .map((n) => n.trim())
             .filter(Boolean);
 
-          return (
-            <div className="flex flex-wrap gap-1.5 items-center">
-              {nums.map((n, i) => (
-                <span
-                  key={i}
-                  className="inline-flex items-center px-2.5 py-1 bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold rounded-lg tabular-nums"
-                >
-                  {n}
-                </span>
-              ))}
-              {nums.length === 0 && <span className="text-xs text-slate-400 italic">None provided</span>}
-            </div>
+          return nums.length > 0 ? (
+            <span className="text-sm font-normal text-slate-700 tabular-nums">
+              {nums.join(' · ')}
+            </span>
+          ) : (
+            <span className="text-xs text-slate-400">None provided</span>
           );
         },
       },
@@ -680,6 +674,7 @@ export const EmergencyHotlinesPage: React.FC = () => {
         columns={columns}
         rowKey={(row) => `${row.originalIndex}-${row.name}`}
         actions={tableActions}
+        onRowClick={(row) => handleStartEdit(row.originalIndex)}
         pageSize={8}
         emptyTitle="No emergency hotlines found"
         emptyDescription={
@@ -692,7 +687,7 @@ export const EmergencyHotlinesPage: React.FC = () => {
             <button
               type="button"
               onClick={handleOpenNew}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Add First Hotline
@@ -719,8 +714,8 @@ export const EmergencyHotlinesPage: React.FC = () => {
             description="Identify the responding agency or medical facility."
           >
             <div>
-              <div className="flex justify-between items-center mb-1">
-                <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+              <div className="flex justify-between items-center">
+                <label className="text-sm font-medium text-slate-700">
                   Department / Agency Name <span className="text-rose-500">*</span>
                 </label>
                 <CharCount
@@ -738,15 +733,16 @@ export const EmergencyHotlinesPage: React.FC = () => {
                   if (nameError) setNameError(null);
                 }}
                 placeholder="e.g. Barangay Health Center, PNP Substation"
-                className={`w-full px-3.5 py-2.5 text-sm border rounded-xl outline-none bg-white text-slate-800 placeholder:text-slate-400 transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 ${
-                  nameError ? 'border-rose-400 bg-rose-50/20' : 'border-slate-300'
+                className={`mt-1.5 w-full px-3.5 py-2.5 text-sm border rounded-lg outline-none bg-white text-slate-800 placeholder:text-slate-400 transition-colors ${
+                  nameError
+                    ? 'border-rose-400 bg-rose-50/20 focus:border-rose-500'
+                    : 'border-slate-300 focus:border-slate-400 focus:bg-slate-50/40'
                 }`}
               />
               <FieldError error={nameError || undefined} />
 
               {/* Quick suggestions */}
-              <div className="mt-2.5 flex flex-wrap gap-1.5 items-center">
-                <span className="text-[11px] text-slate-400 font-medium">Quick suggestions:</span>
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
                 {QUICK_DEPARTMENT_PRESETS.map((preset) => (
                   <button
                     key={preset}
@@ -755,10 +751,10 @@ export const EmergencyHotlinesPage: React.FC = () => {
                       setFormData((prev) => ({ ...prev, name: preset }));
                       if (nameError) setNameError(null);
                     }}
-                    className={`text-[11px] px-2.5 py-1 rounded-md border font-medium transition-colors cursor-pointer ${
+                    className={`text-[11px] px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
                       formData.name.trim() === preset
-                        ? 'bg-blue-50 border-blue-300 text-blue-700 font-semibold'
-                        : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50'
+                        ? 'bg-blue-600 border-blue-600 text-white'
+                        : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
                     }`}
                   >
                     {preset}
@@ -781,10 +777,10 @@ export const EmergencyHotlinesPage: React.FC = () => {
                     key={cat.id}
                     type="button"
                     onClick={() => setFormData((prev) => ({ ...prev, icon: cat.id }))}
-                    className={`py-2.5 px-3 rounded-xl border text-center transition-all cursor-pointer font-medium text-xs ${
+                    className={`py-2.5 px-3 rounded-lg border text-center transition-colors cursor-pointer font-medium text-xs ${
                       isSelected
-                        ? cat.selectedBg + ' ring-2 ring-blue-500/20 font-bold shadow-xs'
-                        : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300'
+                        ? 'bg-blue-600 border-blue-600 text-white'
+                        : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
                     }`}
                   >
                     {cat.label}
@@ -804,9 +800,9 @@ export const EmergencyHotlinesPage: React.FC = () => {
                 const err = numberErrors[idx];
 
                 return (
-                  <div key={idx} className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                    <div className="flex justify-between items-center text-xs">
-                      <span className="font-bold text-slate-700 uppercase tracking-wider">
+                  <div key={idx} className="p-3.5 bg-slate-50/50 rounded-xl border border-slate-200 space-y-2.5">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm font-medium text-slate-700">
                         {isPrimary ? 'Primary Hotline' : `Alternate Number #${idx}`}
                         {isPrimary && <span className="text-rose-500 ml-1">*</span>}
                       </span>
@@ -814,9 +810,9 @@ export const EmergencyHotlinesPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleRemoveNumberEntry(idx)}
-                          className="text-rose-500 hover:text-rose-700 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                          className="text-slate-500 hover:text-rose-600 text-xs font-medium cursor-pointer transition-colors"
                         >
-                          <Trash2 className="w-3.5 h-3.5" /> Remove
+                          Remove
                         </button>
                       )}
                     </div>
@@ -825,7 +821,7 @@ export const EmergencyHotlinesPage: React.FC = () => {
                       <select
                         value={entry.type}
                         onChange={(e) => handleNumberTypeChange(idx, e.target.value as NumberCategory)}
-                        className="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white text-slate-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 font-medium shrink-0 cursor-pointer"
+                        className="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white text-slate-800 outline-none focus:border-slate-400 shrink-0 cursor-pointer"
                       >
                         <option value="mobile">09 Mobile</option>
                         <option value="landline">(02) Landline</option>
@@ -844,8 +840,10 @@ export const EmergencyHotlinesPage: React.FC = () => {
                               ? 'e.g. 82914567 (8 digits)'
                               : 'e.g. 911 (3-4 digits)'
                           }
-                          className={`w-full px-3 py-2 text-sm border rounded-lg bg-white text-slate-800 placeholder:text-slate-400 outline-none transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 font-mono ${
-                            err ? 'border-rose-400 bg-rose-50/20' : 'border-slate-300'
+                          className={`w-full px-3.5 py-2 text-sm border rounded-lg bg-white text-slate-800 placeholder:text-slate-400 outline-none transition-colors ${
+                            err
+                              ? 'border-rose-400 bg-rose-50/20 focus:border-rose-500'
+                              : 'border-slate-300 focus:border-slate-400'
                           }`}
                         />
                       </div>
@@ -853,11 +851,11 @@ export const EmergencyHotlinesPage: React.FC = () => {
 
                     {/* Formatted live preview helper */}
                     {entry.suffix && (
-                      <div className="text-[11px] text-slate-500 font-mono flex items-center gap-1.5 pl-1">
-                        <span>Display preview:</span>
-                        <strong className="text-slate-800 font-semibold">
+                      <div className="text-xs text-slate-500 flex items-center gap-1.5 pl-0.5">
+                        <span>Preview:</span>
+                        <span className="text-slate-800 font-medium tabular-nums">
                           {buildFullNumber(entry.suffix, entry.type)}
-                        </strong>
+                        </span>
                       </div>
                     )}
 
@@ -870,9 +868,9 @@ export const EmergencyHotlinesPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleAddNumberEntry}
-                  className="w-full py-2.5 border-2 border-dashed border-slate-300 hover:border-blue-400 hover:bg-blue-50/40 text-blue-600 rounded-xl text-xs font-bold transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full py-2.5 border border-dashed border-slate-300 hover:border-slate-400 hover:bg-slate-50 text-slate-600 rounded-xl text-xs font-medium transition-colors cursor-pointer"
                 >
-                  <Plus className="w-3.5 h-3.5" /> Add Alternate Number ({formData.entries.length}/3)
+                  Add Alternate Number ({formData.entries.length}/3)
                 </button>
               )}
             </div>
