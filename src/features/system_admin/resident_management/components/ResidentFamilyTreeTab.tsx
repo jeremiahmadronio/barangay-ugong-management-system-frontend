@@ -329,7 +329,7 @@ export function ResidentFamilyTreeTab({
                       <span className="rounded-md border border-blue-100 bg-blue-50/80 px-2 py-0.5 text-[10px] font-bold text-blue-700 uppercase tracking-wider">
                         {rel.relationshipType || 'Relative'}
                       </span>
-                      <span className="text-[11px] font-mono text-slate-400">
+                      <span className="text-[11px] text-slate-400">
                         {rel.barangayIdNumber || '—'}
                       </span>
                     </div>
@@ -364,9 +364,8 @@ export function ResidentFamilyTreeTab({
                           onViewRelative(rel)
                         }
                       }}
-                      className="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-700 cursor-pointer text-xs transition-colors"
+                      className="font-semibold text-blue-600 hover:text-blue-700 cursor-pointer text-xs transition-colors"
                     >
-                      <ExternalLink size={11} />
                       View Details
                     </button>
                   </div>

@@ -597,7 +597,7 @@ export function LuponArchive() {
           data={archivedData?.content ?? []}
           columns={archivedColumns}
           rowKey={(row) => row.id}
-          actions={archivedActions.length > 0 ? archivedActions : undefined}
+          actions={archivedActions}
           actionsVariant="menu"
           loading={isLoadingTable}
           pageSize={pageSize}
@@ -616,7 +616,7 @@ export function LuponArchive() {
           data={deletedData?.content ?? []}
           columns={deletedColumns}
           rowKey={(row) => row.id}
-          actions={deletedActions.length > 0 ? deletedActions : undefined}
+          actions={deletedActions}
           actionsVariant="menu"
           loading={isLoadingTable}
           pageSize={pageSize}

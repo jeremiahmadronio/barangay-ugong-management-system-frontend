@@ -490,7 +490,7 @@ export const LuponPage = () => {
               data={filteredRecords}
               columns={columns}
               rowKey={(r) => r.id}
-              actions={actions.length > 0 ? actions : undefined}
+              actions={actions}
               pageSize={5}
               emptyTitle="No Lupon cases found"
               emptyDescription="There are no Lupon conciliation cases matching your search criteria or filters."

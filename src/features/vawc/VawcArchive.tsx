@@ -546,7 +546,7 @@ export function VawcArchive() {
           data={archivedData?.content ?? []}
           columns={archivedColumns}
           rowKey={(row) => row.id}
-          actions={archivedActions.length > 0 ? archivedActions : undefined}
+          actions={archivedActions}
           actionsVariant="menu"
           pageSize={pageSize}
           emptyTitle={isLoadingTable ? 'Loading Archived Cases...' : 'No Archived Cases Found'}
@@ -568,7 +568,7 @@ export function VawcArchive() {
           data={deletedData?.content ?? []}
           columns={deletedColumns}
           rowKey={(row) => row.id}
-          actions={deletedActions.length > 0 ? deletedActions : undefined}
+          actions={deletedActions}
           actionsVariant="menu"
           pageSize={pageSize}
           emptyTitle={isLoadingTable ? 'Loading Recycle Bin...' : 'No Soft-Deleted Cases Found'}
