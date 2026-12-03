@@ -386,7 +386,7 @@ export function LuponDashboardPage() {
             <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
               <div>
                   <h2 className="text-base font-bold text-slate-900">Upcoming Conciliations</h2>
-                  <p className="text-xs text-slate-500">Scheduled conciliation hearings for today</p>
+                  <p className="text-xs text-slate-500">Scheduled conciliation hearings for the next 7 days</p>
                 </div>
             </div>
 
