@@ -116,11 +116,11 @@ export function BarangayAdminDashboardPage() {
     }
     return [
       { department: 'Blotter', count: overview.blotter, color: '#3b82f6' },
-      { department: 'Lupon', count: overview.lupon, color: '#6366f1' },
-      { department: 'BCPC', count: overview.bcpc, color: '#8b5cf6' },
-      { department: 'VAWC', count: overview.vawc, color: '#ec4899' },
-      { department: 'Clearance', count: overview.clearance, color: '#10b981' },
-      { department: 'FTJS', count: overview.ftjs, color: '#f59e0b' },
+      { department: 'Lupon', count: overview.lupon, color: '#3b82f6' },
+      { department: 'BCPC', count: overview.bcpc, color: '#3b82f6' },
+      { department: 'VAWC', count: overview.vawc, color: '#3b82f6' },
+      { department: 'Clearance', count: overview.clearance, color: '#3b82f6' },
+      { department: 'FTJS', count: overview.ftjs, color: '#3b82f6' },
     ]
   }, [kpi.departmentOverview])
 

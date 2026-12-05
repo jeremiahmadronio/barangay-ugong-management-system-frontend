@@ -476,7 +476,7 @@ export const BcpcPage = () => {
         data={records}
         columns={columns}
         rowKey={(r, index) => (r.id != null ? `${r.id}-${index}` : String(index))}
-        actions={actions}
+        actions={actions && actions.length > 0 ? actions : undefined}
         pageSize={pageSize}
         serverPagination={{
           page,

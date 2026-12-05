@@ -103,7 +103,6 @@ export const Navbar = () => {
     { label: "Announcements", href: "/announcements" },
     { label: "Officials", href: "/officials" },
     { label: "Contact", href: "/contact" },
-    { label: "Map", href: "/map" },
   ];
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
