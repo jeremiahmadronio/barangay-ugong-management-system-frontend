@@ -1,3 +1,4 @@
+/** Circular user/resident avatar with photo base64 or initials fallback. */
 import { useEffect, useState } from 'react'
 
 interface AvatarProps {

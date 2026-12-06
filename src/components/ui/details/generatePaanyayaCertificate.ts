@@ -1,3 +1,4 @@
+/** Printable HTML/PDF generator for Katarungang Pambarangay Paanyaya summons. */
 import { PDFDocument, rgb, StandardFonts, degrees } from 'pdf-lib'
 import { documentAssets, loadDocumentAsset } from '@/utils/documentAssets'
 

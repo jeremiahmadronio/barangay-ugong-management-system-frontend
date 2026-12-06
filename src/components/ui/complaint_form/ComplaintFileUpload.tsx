@@ -1,3 +1,4 @@
+/** Drag-and-drop file upload input for complaint attachments. */
 import React, { useRef, useState } from 'react'
 import { UploadCloud, FileText, X, CheckCircle2 } from 'lucide-react'
 

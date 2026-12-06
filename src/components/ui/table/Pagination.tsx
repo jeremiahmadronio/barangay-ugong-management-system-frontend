@@ -1,3 +1,4 @@
+/** Pagination controls supporting both client-side and server-side paging. */
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 interface PaginationProps {

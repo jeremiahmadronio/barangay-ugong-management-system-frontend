@@ -1,3 +1,4 @@
+/** Confirmation dialog for destructive or high-impact user actions. */
 import { useEffect, useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 

@@ -1,3 +1,4 @@
+/** Shared TypeScript types for DataTable columns, row actions, and filters. */
 import type { ReactNode } from 'react'
 
 /**

@@ -1,3 +1,4 @@
+/** Pure analytics helpers for computing trend totals, peaks, and lows. */
 export type Granularity = 'day' | 'week' | 'month' | 'daily' | 'weekly' | 'monthly'
 
 export interface TrendPoint {

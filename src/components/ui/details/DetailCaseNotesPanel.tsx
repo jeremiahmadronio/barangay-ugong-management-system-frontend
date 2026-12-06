@@ -1,3 +1,4 @@
+/** Case notes panel with list view and inline note creation form. */
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { FileText, Plus, User, Send, Loader2, AlertCircle } from 'lucide-react'
 import { blotterService } from '@/config/api/blotter/blotter.service'

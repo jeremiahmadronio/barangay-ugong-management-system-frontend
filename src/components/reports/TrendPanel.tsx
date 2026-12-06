@@ -1,3 +1,4 @@
+/** Full trend panel combining TrendChart, summary stats, and chart insights. */
 import { EmptyState } from '@/components/ui/table/EmptyState'
 import { getTrendChartInsight } from './utils/reportInsightsHelper'
 import React, { useState, useEffect } from 'react'

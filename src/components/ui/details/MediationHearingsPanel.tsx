@@ -1,3 +1,4 @@
+/** Panel for listing, scheduling, and recording mediation/conciliation hearings. */
 import { useEffect, useState, useCallback } from 'react'
 import { CalendarClock, Plus, XCircle, Calendar, Clock, MapPin, Printer, ChevronRight, FileText } from 'lucide-react'
 import { blotterService } from '@/config/api/blotter/blotter.service'

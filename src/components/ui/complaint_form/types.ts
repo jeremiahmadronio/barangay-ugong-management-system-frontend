@@ -1,3 +1,4 @@
+/** Shared TypeScript interfaces and payload types for complaint forms. */
 export type ComplaintFormMode = 'FOR_THE_RECORD' | 'FORMAL_COMPLAINT'
 
 export interface CaseInformationData {

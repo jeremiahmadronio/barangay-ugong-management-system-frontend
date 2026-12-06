@@ -1,3 +1,4 @@
+/** Card wrapper for tabular report summaries with title and subtitle. */
 import React, { useState, useMemo, useEffect } from 'react'
 import {
   Table as TableIcon,

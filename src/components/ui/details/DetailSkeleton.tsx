@@ -1,3 +1,4 @@
+/** Skeleton placeholder shown while case/profile details are loading. */
 import { ArrowLeftIcon } from 'lucide-react'
 
 interface DetailSkeletonProps {

@@ -1,3 +1,4 @@
+/** Generic action modal with header, body, and confirm/cancel footer. */
 import React from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, CheckCircle, AlertCircle, Info } from 'lucide-react'

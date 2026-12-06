@@ -1,3 +1,4 @@
+/** Helper utilities for generating human-readable insights from report data. */
 import React from 'react'
 
 export interface TrendInsightParams {

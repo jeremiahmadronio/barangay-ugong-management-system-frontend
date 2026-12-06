@@ -1,3 +1,4 @@
+/** Section for selecting complaint nature and filing classification. */
 import type { ComplaintFormMode } from './types'
 
 interface NatureOfEntrySectionProps {

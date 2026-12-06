@@ -1,3 +1,4 @@
+/** Modal form for registering a new barangay officer. */
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { ChevronDown, Check } from 'lucide-react'
 import { FormModal } from './FormModal'

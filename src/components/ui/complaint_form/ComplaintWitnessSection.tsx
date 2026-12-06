@@ -1,3 +1,4 @@
+/** Dynamic form section for adding and managing complaint witnesses. */
 import { useRef, useState, useEffect } from "react";
 import { X, Plus, UploadCloud, CheckCircle2 } from "lucide-react";
 import {

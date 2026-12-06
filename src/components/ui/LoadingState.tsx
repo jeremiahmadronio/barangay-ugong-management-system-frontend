@@ -1,3 +1,4 @@
+/** Standardized loading spinner/card state for async views. */
 import React from 'react'
 
 export interface LoadingStateProps {

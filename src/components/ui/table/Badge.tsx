@@ -1,3 +1,4 @@
+/** Color-coded status pill badge component. */
 import React from 'react'
 
 export type BadgeTone =

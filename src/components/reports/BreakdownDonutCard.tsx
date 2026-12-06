@@ -1,3 +1,4 @@
+/** Donut chart card displaying categorical breakdown with legend and totals. */
 import React, { useState, useEffect } from 'react'
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from 'recharts'
 import { Lightbulb, type LucideIcon } from 'lucide-react'

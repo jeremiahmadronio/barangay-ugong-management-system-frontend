@@ -1,3 +1,4 @@
+/** Chronological timeline panel for case activity and audit events. */
 import { useState, useEffect, useCallback } from 'react'
 import {
   History,

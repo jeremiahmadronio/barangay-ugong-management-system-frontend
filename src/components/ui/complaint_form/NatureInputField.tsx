@@ -1,3 +1,4 @@
+/** Nature-of-complaint selector with custom 'Other' input support. */
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 export interface NatureOption {

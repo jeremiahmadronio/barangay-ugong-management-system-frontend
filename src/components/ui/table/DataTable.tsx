@@ -1,3 +1,4 @@
+/** Reusable responsive data table with desktop table, mobile cards, and pagination. */
 import React, { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import type { Column, RowAction } from './types'

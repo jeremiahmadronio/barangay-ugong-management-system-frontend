@@ -1,3 +1,4 @@
+/** Modal for capturing remarks/reasons when settling, dismissing, or reopening cases. */
 import React, { useState, useEffect } from 'react'
 import { X, Loader2 } from 'lucide-react'
 

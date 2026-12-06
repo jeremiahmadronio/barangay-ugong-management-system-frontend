@@ -1,3 +1,4 @@
+/** Responsive KPI summary cards grid used across dashboards and list pages. */
 import { type ComponentType } from 'react'
 import { BarChart3, TrendingUp, TrendingDown } from 'lucide-react'
 

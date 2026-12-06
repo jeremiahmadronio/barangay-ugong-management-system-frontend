@@ -1,3 +1,4 @@
+/** Relationship-to-complainant selector with custom input fallback. */
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 interface RelationshipOption {

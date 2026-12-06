@@ -1,3 +1,4 @@
+/** Standard page header with title, description, and optional action slot. */
 import type { LucideIcon } from 'lucide-react'
 
 export interface PageHeaderAction {

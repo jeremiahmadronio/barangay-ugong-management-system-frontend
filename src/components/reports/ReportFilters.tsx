@@ -1,3 +1,4 @@
+/** Generic date-range and preset filter controls for department reports. */
 import React from 'react'
 import { FileText, FileSpreadsheet, RotateCcw, Lightbulb } from 'lucide-react'
 import { FilterBar, FilterButton, DateField, SelectField } from './FilterBar'

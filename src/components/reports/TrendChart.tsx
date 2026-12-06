@@ -1,3 +1,4 @@
+/** Reusable area/line trend chart component powered by Recharts. */
 import React from 'react'
 import {
   ResponsiveContainer,

@@ -1,3 +1,4 @@
+/** Header bar for case detail pages with back navigation, badges, and actions. */
 import { type ReactNode } from 'react'
 import { FolderKanban } from 'lucide-react'
 

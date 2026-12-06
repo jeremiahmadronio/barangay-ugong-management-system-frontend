@@ -1,3 +1,4 @@
+/** Shared shell layout for case detail views (header, banner, tabs). */
 import { type ReactNode, useState } from 'react'
 import { DetailPageLayout } from './DetailPageLayout'
 import { DetailTabs, type DetailTab } from './DetailTabs'

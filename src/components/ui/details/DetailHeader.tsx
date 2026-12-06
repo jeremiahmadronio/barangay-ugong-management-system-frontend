@@ -1,3 +1,4 @@
+/** Generic detail page header for resident, officer, and user profiles. */
 import { type ReactNode } from 'react'
 import { Avatar } from '@/components/ui/table/Avatar'
 

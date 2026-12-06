@@ -1,3 +1,4 @@
+/** Grid panel of quick-action shortcut buttons for dashboards. */
 import React, { type ComponentType } from 'react'
 import { ArrowRight } from 'lucide-react'
 

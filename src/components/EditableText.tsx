@@ -1,3 +1,4 @@
+/** Inline editable text component for CMS live-edit mode on public pages. */
 import React, { useRef, useEffect } from 'react';
 import { useWebsiteSettings, type WebsiteSettings } from '../context/WebsiteSettingsContext';
 import { Pencil } from 'lucide-react';

@@ -1,3 +1,4 @@
+/** Key-value information card used inside detail views. */
 import { type ReactNode } from 'react'
 
 export interface DetailField {

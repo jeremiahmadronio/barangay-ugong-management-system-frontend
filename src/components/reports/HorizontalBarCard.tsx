@@ -1,3 +1,4 @@
+/** Horizontal bar chart card for ranked report distributions. */
 import { EmptyState } from '@/components/ui/table/EmptyState'
 import React, { useState, useEffect } from 'react'
 import { BarChart2 as BarIcon, Lightbulb, type LucideIcon } from 'lucide-react'

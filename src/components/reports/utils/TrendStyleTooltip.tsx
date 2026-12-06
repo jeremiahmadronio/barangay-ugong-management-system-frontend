@@ -1,3 +1,4 @@
+/** Custom styled Recharts tooltip component for trend charts. */
 import React from 'react'
 
 interface TrendStyleTooltipProps {

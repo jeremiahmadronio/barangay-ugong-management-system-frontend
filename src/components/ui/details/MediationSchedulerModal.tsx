@@ -1,3 +1,4 @@
+/** Modal form for scheduling a new mediation or conciliation hearing. */
 import { useState, useMemo } from 'react'
 import { X, MapPin, ChevronLeft, ChevronRight, CheckCircle, AlertTriangle, Calendar } from 'lucide-react'
 import { blotterService } from '@/config/api/blotter/blotter.service'

@@ -1,3 +1,4 @@
+/** Styled action button used in case and record detail headers. */
 import { type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 

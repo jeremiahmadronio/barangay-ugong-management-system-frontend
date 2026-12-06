@@ -1,3 +1,4 @@
+/** Filter bar for Clearance analytics reports (date range and document type). */
 import React from 'react'
 import { FileText, RotateCcw, Lightbulb, FileSpreadsheet } from 'lucide-react'
 import { FilterBar, FilterButton, DateField, SelectField } from './FilterBar'

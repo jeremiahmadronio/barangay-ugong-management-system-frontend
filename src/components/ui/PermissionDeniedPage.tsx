@@ -1,3 +1,4 @@
+/** Access-denied fallback view shown when a user lacks required permissions. */
 import { useContext } from 'react'
 import { AuthContext } from '@/context/AuthContext'
 

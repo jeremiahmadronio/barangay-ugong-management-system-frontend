@@ -1,3 +1,4 @@
+/** Reusable card wrapper for report charts with header, actions, and loading state. */
 import React from 'react'
 import type { LucideIcon } from 'lucide-react'
 

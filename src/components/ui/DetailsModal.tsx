@@ -1,3 +1,4 @@
+/** Read-only modal for displaying structured record details. */
 import { type ReactNode, useEffect, useRef } from 'react'
 import { XIcon } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'

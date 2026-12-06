@@ -1,3 +1,4 @@
+/** Reusable incident date, time, location, and narrative input fields. */
 import { NatureInputField } from "./NatureInputField";
 
 type IncidentOption = {

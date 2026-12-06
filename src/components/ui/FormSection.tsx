@@ -1,3 +1,4 @@
+/** Section container with heading and divider for multi-part forms. */
 import { type ReactNode } from 'react'
 
 interface FormSectionProps {

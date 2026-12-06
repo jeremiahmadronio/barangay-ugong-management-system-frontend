@@ -1,3 +1,4 @@
+/** List panel for rendering itemized records inside a detail tab. */
 import { type ReactNode } from 'react'
 
 export interface DetailListItem {

@@ -1,3 +1,4 @@
+/** Status banner showing active mediation, conciliation, or BPO countdown. */
 import React from 'react'
 import { Clock, CalendarPlus, CheckCircle2 } from 'lucide-react'
 

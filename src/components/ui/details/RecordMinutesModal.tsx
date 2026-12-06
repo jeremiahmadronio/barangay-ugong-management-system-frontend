@@ -1,3 +1,4 @@
+/** Modal for recording hearing minutes, attendance, and session outcomes. */
 import React, { useState, useEffect } from 'react'
 import {
   X,

@@ -1,3 +1,4 @@
+/** Horizontal tab bar and content switcher for detail views. */
 import { type ReactNode, useEffect, useState } from 'react'
 
 export interface DetailTab {

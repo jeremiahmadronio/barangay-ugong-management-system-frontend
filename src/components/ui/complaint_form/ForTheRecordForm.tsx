@@ -1,3 +1,4 @@
+/** Blotter 'For the Record' incident entry form. */
 import React, { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Save, AlertCircle, Link2, Check, X, Search, Loader2 } from "lucide-react";

@@ -1,3 +1,4 @@
+/** Card displaying settlement rate and resolution efficiency metrics. */
 import React, { useState, useEffect } from 'react'
 import { Lightbulb, type LucideIcon } from 'lucide-react'
 import { ChartInsightBox } from './ChartInsightBox'

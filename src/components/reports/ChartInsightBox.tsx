@@ -1,3 +1,4 @@
+/** Collapsible insight summary box rendered beneath report charts. */
 import React from 'react'
 import { Lightbulb } from 'lucide-react'
 

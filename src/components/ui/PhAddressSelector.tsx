@@ -1,3 +1,4 @@
+/** Philippine address selector (region, province, city, barangay). */
 import { useEffect, useState } from 'react'
 import {
   regions,

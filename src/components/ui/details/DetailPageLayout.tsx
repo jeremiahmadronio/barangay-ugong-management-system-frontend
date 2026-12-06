@@ -1,3 +1,4 @@
+/** Page layout wrapper for profile and administrative detail views. */
 import { type ReactNode } from 'react'
 import { ArrowLeftIcon } from 'lucide-react'
 

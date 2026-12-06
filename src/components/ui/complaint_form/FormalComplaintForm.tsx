@@ -1,3 +1,4 @@
+/** Formal Blotter complaint intake form. */
 import React, { useState, useEffect } from "react";
 import { FileCheck, AlertCircle } from "lucide-react";
 import { ComplaintFormSection } from "./ComplaintFormSection";

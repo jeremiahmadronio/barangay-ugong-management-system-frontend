@@ -1,3 +1,4 @@
+/** Empty-state placeholder card for detail view tabs. */
 import { type ReactNode } from 'react'
 
 interface DetailEmptyPanelProps {

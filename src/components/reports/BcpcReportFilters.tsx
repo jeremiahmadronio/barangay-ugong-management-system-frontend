@@ -1,3 +1,4 @@
+/** Filter bar for BCPC analytics reports (date range and classification). */
 import React from 'react'
 import { Printer, RotateCcw, Lightbulb, FileSpreadsheet } from 'lucide-react'
 import { FilterBar, FilterButton, DateField } from './FilterBar'

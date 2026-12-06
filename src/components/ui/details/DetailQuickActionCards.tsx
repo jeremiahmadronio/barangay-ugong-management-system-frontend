@@ -1,3 +1,4 @@
+/** Horizontal quick-action cards rendered inside case overview tabs. */
 import React, { type ComponentType } from 'react'
 import { Calendar, Scale, Edit3, CheckCircle2, XCircle, RotateCcw, FileCheck2 } from 'lucide-react'
 

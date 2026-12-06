@@ -1,3 +1,4 @@
+/** Grid preview and management component for uploaded case evidence files. */
 import { useState, useRef } from 'react'
 import { ChevronDown, ChevronUp, Upload, Paperclip, X } from 'lucide-react'
 

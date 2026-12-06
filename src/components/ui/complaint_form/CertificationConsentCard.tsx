@@ -1,3 +1,4 @@
+/** Sworn certification and data privacy consent card for complaint forms. */
 interface CertificationConsentCardProps {
   id: string;
   checked: boolean;

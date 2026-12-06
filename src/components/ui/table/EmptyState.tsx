@@ -1,3 +1,4 @@
+/** Empty-state view displayed when a table or list has no records. */
 import { type ReactNode } from 'react'
 import { SearchX } from 'lucide-react'
 

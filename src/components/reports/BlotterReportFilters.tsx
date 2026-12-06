@@ -1,3 +1,4 @@
+/** Filter bar for Blotter analytics reports (date range, status, and entry mode). */
 import React from 'react'
 import { Printer, RotateCcw, Lightbulb, FileSpreadsheet } from 'lucide-react'
 import { FilterBar, FilterButton, DateField } from './FilterBar'

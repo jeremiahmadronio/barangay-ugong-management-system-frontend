@@ -1,3 +1,4 @@
+/** Searchable dropdown select component for large option lists. */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CheckIcon, SearchIcon } from 'lucide-react'
 

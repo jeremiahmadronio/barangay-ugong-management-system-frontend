@@ -1,3 +1,4 @@
+/** Panel displaying and managing department/custom user permissions. */
 interface DetailPermissionPanelProps {
   role: string
   permissions: string[]

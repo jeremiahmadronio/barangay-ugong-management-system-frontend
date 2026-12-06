@@ -1,3 +1,4 @@
+/** Search and dropdown filter toolbar for DataTable headers. */
 import React, { useState, useEffect } from 'react'
 import { Search, Filter, X, ChevronDown } from 'lucide-react'
 import type { FilterConfig, FilterValues } from './types'

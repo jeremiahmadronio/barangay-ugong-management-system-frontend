@@ -1,3 +1,4 @@
+/** Overview tab layout displaying complainant, respondent, incident, and files. */
 import { User, FileText, Users, Paperclip, Clipboard } from 'lucide-react'
 import { Badge } from '@/components/ui/table/Badge'
 import { DetailInfoCard } from './DetailInfoCard'

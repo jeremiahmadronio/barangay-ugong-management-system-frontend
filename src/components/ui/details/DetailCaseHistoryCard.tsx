@@ -1,3 +1,4 @@
+/** Summary card displaying linked previous/reopened case history. */
 import { ArrowRight, History } from 'lucide-react'
 import { Badge } from '@/components/ui/table/Badge'
 

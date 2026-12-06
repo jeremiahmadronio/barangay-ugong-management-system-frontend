@@ -1,3 +1,4 @@
+/** Reusable styled button component with variant and size presets. */
 import { forwardRef, type ButtonHTMLAttributes } from 'react'
 import { cn } from '@/utils/classNames'
 

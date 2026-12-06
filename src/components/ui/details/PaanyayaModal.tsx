@@ -1,3 +1,4 @@
+/** Modal for configuring and printing a Paanyaya (hearing invitation) notice. */
 import { useState, useEffect } from 'react'
 import { X, Printer, Download, Loader2 } from 'lucide-react'
 import { buildPaanyayaPdfDoc } from './generatePaanyayaCertificate'

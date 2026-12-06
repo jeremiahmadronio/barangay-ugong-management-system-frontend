@@ -1,3 +1,4 @@
+/** Numbered section wrapper used inside complaint intake forms. */
 import { type ReactNode } from 'react'
 
 interface ComplaintFormSectionProps {

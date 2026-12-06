@@ -1,3 +1,4 @@
+/** Success/error/info feedback dialog shown after user actions. */
 import { useEffect, useRef } from 'react'
 import { CheckIcon, XIcon } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'

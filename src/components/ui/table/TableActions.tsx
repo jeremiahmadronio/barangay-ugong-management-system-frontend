@@ -1,3 +1,4 @@
+/** Row action buttons or 3-dot dropdown menu for DataTable rows. */
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { MoreHorizontal } from 'lucide-react'

@@ -1,3 +1,4 @@
+/** Shared responsive filter bar container used across report pages. */
 import React from 'react'
 import { ChevronDown } from 'lucide-react'
 import { cn } from '@/utils/classNames'
