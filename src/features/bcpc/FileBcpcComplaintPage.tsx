@@ -1,3 +1,4 @@
+/** Page wrapper for filing a new BCPC complaint. */
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { BcpcComplaintForm } from '@/components/ui/complaint_form/BcpcComplaintForm'

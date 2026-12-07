@@ -1,3 +1,4 @@
+/** Modal for referring an unsettled Blotter case to Lupong Tagapamayapa. */
 import React, { useState, useEffect, useMemo } from 'react'
 import { Scale, X, Loader2, AlertCircle } from 'lucide-react'
 import { officerService } from '@/config/api/officers/officer.service'

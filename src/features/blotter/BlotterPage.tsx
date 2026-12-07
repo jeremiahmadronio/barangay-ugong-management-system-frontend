@@ -1,3 +1,4 @@
+/** Main Blotter case files listing page with filters, stats, and case detail navigation. */
 import { useState, useEffect, useMemo } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import {

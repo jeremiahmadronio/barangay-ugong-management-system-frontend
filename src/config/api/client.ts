@@ -1,3 +1,4 @@
+/** Shared HTTP client helper for typed GET, POST, PUT, PATCH, and DELETE requests. */
 import axios, { type AxiosInstance, type AxiosRequestConfig, type AxiosResponse } from 'axios'
 
 export const API_BASE_URL =

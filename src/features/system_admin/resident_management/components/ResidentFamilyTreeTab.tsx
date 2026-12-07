@@ -1,3 +1,4 @@
+/** Family tree org chart and list roster tab inside resident profile details. */
 import { useState, useMemo } from 'react'
 import {
   GitBranch,

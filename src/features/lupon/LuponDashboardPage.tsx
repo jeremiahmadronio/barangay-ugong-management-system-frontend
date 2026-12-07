@@ -1,3 +1,4 @@
+/** Lupon operational dashboard with KPIs, daily conciliation trend, and upcoming hearings. */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {

@@ -1,3 +1,4 @@
+/** Referrals tab listing BCPC endorsements with status filters and feedback actions. */
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import {
   Building2,

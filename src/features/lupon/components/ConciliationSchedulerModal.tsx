@@ -1,3 +1,4 @@
+/** Modal form for scheduling a new Lupon conciliation hearing. */
 import { useState, useMemo } from 'react'
 import { X, MapPin, ChevronLeft, ChevronRight, CheckCircle, AlertTriangle, Calendar } from 'lucide-react'
 import { luponService } from '@/config/api/lupon/lupon.service'

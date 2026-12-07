@@ -1,3 +1,4 @@
+/** Standalone public Contact Us page. */
 import { useEffect } from "react";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";

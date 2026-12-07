@@ -1,3 +1,4 @@
+/** Main VAWC case files listing page with filters, stats, and detail view routing. */
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {

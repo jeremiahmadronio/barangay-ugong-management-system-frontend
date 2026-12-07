@@ -1,3 +1,4 @@
+/** New password submission page for completing password recovery. */
 import React, { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { Lock, Eye, EyeOff, Loader2, Check, X, ArrowLeft } from 'lucide-react'

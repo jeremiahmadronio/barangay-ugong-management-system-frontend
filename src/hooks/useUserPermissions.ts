@@ -1,3 +1,4 @@
+/** Hook for checking role-based and custom department permissions for the current user. */
 import { useAuth } from '@/hooks/useAuth'
 
 export function useUserPermissions() {

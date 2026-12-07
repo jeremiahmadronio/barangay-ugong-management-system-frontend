@@ -1,3 +1,4 @@
+/** Helper utilities for parsing and formatting structured resident addresses. */
 export interface ResidentAddressFields {
   houseUnitBuilding: string
   streetName: string

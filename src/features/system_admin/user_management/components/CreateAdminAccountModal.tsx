@@ -1,3 +1,4 @@
+/** Modal form for creating a new System Admin or Barangay Admin account. */
 import { useEffect, useState } from 'react'
 import { AlertTriangle, Search, Check, AlertCircle, Loader2, CheckCircle2, XCircle } from 'lucide-react'
 import { FormModal } from '@/components/ui/FormModal'

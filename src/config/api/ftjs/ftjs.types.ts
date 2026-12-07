@@ -1,3 +1,4 @@
+/** TypeScript types for FTJS applications, stats, and timeline events. */
 export interface FtjsIssuanceHistoryResponse {
   ftjsNumber: string
   issuedAt: string | null

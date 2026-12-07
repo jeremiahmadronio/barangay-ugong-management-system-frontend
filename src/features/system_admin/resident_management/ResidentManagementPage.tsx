@@ -1,3 +1,4 @@
+/** Resident Directory listing page with search, filters, and CRUD modals. */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   Users,

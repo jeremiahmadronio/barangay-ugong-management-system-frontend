@@ -1,3 +1,4 @@
+/** Issued clearances listing page with search, filters, and detail view. */
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { PageHeader } from '@/components/ui/PageHeader'

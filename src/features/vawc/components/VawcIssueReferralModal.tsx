@@ -1,3 +1,4 @@
+/** Modal form for issuing a new VAWC inter-agency referral. */
 import { useState, useEffect, type FormEvent } from 'react'
 import { X, Loader2 } from 'lucide-react'
 import { vawcService } from '@/config/api/vawc/vawc.service'

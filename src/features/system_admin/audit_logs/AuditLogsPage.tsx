@@ -1,3 +1,4 @@
+/** System Admin audit logs viewer with severity badges, search, and filters. */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   AlertTriangle,

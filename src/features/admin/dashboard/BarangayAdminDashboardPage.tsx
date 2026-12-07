@@ -1,3 +1,4 @@
+/** Barangay Admin dashboard displaying weekly department overview and KPIs. */
 import { useEffect, useState, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {

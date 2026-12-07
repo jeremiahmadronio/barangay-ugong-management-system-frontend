@@ -1,3 +1,4 @@
+/** API service for login, logout, MFA/TOTP verification, and password reset flows. */
 import { http } from '../client'
 import type {
   LoginRequest,

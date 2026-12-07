@@ -1,3 +1,4 @@
+/** React context managing user authentication state, JWT session, and role/department info. */
 import { createContext, useState, useEffect, type ReactNode } from 'react'
 import type { User, UserRole } from '@/types'
 import { userService } from '@/config/api/users/users.service'

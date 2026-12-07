@@ -1,3 +1,4 @@
+/** System Admin global archive and recycle bin management page. */
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import {
   BarChart2,

@@ -1,3 +1,4 @@
+/** Public emergency hotlines directory section. */
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, PhoneCall, ShieldAlert, Flame, Ambulance, X } from "lucide-react";

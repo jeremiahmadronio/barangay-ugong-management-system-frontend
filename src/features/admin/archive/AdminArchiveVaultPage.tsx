@@ -1,3 +1,4 @@
+/** Barangay Admin archive and trash vault page across departments. */
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import {
   BarChart2,

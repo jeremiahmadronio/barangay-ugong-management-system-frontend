@@ -1,3 +1,4 @@
+/** Entry page for choosing between Formal Complaint and For the Record blotter filing. */
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { FormalComplaintForm } from '@/components/ui/complaint_form/FormalComplaintForm'

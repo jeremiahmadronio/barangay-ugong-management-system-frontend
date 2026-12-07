@@ -1,3 +1,4 @@
+/** TypeScript types for Lupon case records, hearings, and conciliation stats. */
 import type { SessionFollowUp, SessionMinutes } from '../blotter/blotter.types'
 
 export interface LuponTableRowResponse {

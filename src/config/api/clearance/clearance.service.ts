@@ -1,3 +1,4 @@
+/** API service for Barangay Clearance issuance, templates, archive, and reports. */
 import { http } from '../client'
 import type {
   ClearanceArchivePageResponse,

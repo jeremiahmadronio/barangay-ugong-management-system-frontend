@@ -1,3 +1,4 @@
+/** Modal for logging progress updates on an active BCPC intervention plan. */
 import React, { useState, useMemo } from 'react'
 import {
   X,

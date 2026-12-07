@@ -1,3 +1,4 @@
+/** TypeScript interfaces for authentication requests, tokens, and user sessions. */
 export interface LoginRequest {
   email: string
   password: string

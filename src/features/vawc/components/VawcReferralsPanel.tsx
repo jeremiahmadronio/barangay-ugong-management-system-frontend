@@ -1,3 +1,4 @@
+/** Referrals tab panel listing VAWC endorsements with status filters and feedback records. */
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import {
   FileText,

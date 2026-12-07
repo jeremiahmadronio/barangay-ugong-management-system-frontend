@@ -1,3 +1,4 @@
+/** Multi-factor authentication (TOTP/email code) verification page. */
 import React, { useEffect, useState, useRef } from 'react'
 import { useNavigate, Link, useLocation } from 'react-router-dom'
 import { Loader2, ArrowLeft, Smartphone, ChevronDown, ChevronUp } from 'lucide-react'

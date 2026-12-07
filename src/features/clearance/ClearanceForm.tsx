@@ -1,3 +1,4 @@
+/** Form for issuing a new Barangay Clearance or certificate. */
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { SearchSelect, type SearchSelectOption } from '@/components/ui/SearchSelect'

@@ -1,3 +1,4 @@
+/** Landing page barangay services and programs showcase section. */
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronDown, ChevronUp, FileText, Activity, Shield, Users, Briefcase, Heart, BookOpen, Truck, Monitor, Map } from "lucide-react";

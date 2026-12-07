@@ -1,3 +1,4 @@
+/** Executive dashboard for the Office of the Punong Barangay (Kapitana). */
 import { useEffect, useState, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {

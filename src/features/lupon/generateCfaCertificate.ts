@@ -1,3 +1,4 @@
+/** Printable HTML/PDF generator for Certificate to File Action (CFA) documents. */
 import { PDFDocument, rgb, StandardFonts, degrees } from "pdf-lib";
 import { documentAssets, loadDocumentAsset } from '@/utils/documentAssets'
 

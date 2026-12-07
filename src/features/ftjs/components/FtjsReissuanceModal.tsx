@@ -1,3 +1,4 @@
+/** Modal form for requesting or processing an FTJS certificate re-issuance. */
 import { useEffect, useState } from 'react'
 import { CheckCircle2, Loader2 } from 'lucide-react'
 import { DetailsModal } from '@/components/ui/DetailsModal'

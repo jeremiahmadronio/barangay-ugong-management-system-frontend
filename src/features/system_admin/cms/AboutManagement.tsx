@@ -1,3 +1,4 @@
+/** CMS management page for editing public About Us content. */
 import { useState, useEffect, useRef } from "react";
 import { settingsService } from '@/config/api/cms/cms.service'
 import { Save, Pencil, Trash2, Upload, Image as ImageIcon, Plus, X } from "lucide-react";

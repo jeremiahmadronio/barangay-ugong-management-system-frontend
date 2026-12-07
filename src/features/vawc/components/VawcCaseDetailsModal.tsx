@@ -1,3 +1,4 @@
+/** Modal preview for VAWC case details. */
 import React, { useState, useEffect } from 'react'
 import {
   X,

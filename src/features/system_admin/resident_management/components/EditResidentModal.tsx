@@ -1,3 +1,4 @@
+/** Modal form for editing an existing resident profile. */
 import { useEffect, useRef, useState } from 'react'
 import { Camera, X, Users, Paperclip, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react'
 import { FormModal } from '@/components/ui/FormModal'

@@ -1,3 +1,4 @@
+/** Barangay Protection Order (BPO) management panel for activation, printing, and service tracking. */
 import {
   useEffect,
   useMemo,

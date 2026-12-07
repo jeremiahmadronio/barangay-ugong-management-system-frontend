@@ -1,3 +1,4 @@
+/** Fetch-based API client wrapper with auth header and error handling. */
 const BASE_URL = (import.meta.env.VITE_API_BASE_URL).replace(/\/$/, "");
 
 export interface ApiOptions {

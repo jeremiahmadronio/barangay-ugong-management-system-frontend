@@ -1,3 +1,4 @@
+/** TypeScript types for Blotter case payloads, responses, and stats. */
 export interface CaseHistoryItemBackend {
   id: number
   caseNumber: string

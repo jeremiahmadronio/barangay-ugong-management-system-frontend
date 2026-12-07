@@ -1,3 +1,4 @@
+/** Full-page resident profile view with personal info, family tree, and case history tabs. */
 import { useEffect, useState } from 'react'
 import { Edit3Icon, RotateCcw, Paperclip, Scale, FileCheck, GraduationCap, Search, X, Eye, Download } from 'lucide-react'
 import { Badge } from '@/components/ui/table/Badge'

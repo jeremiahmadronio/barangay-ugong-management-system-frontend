@@ -1,3 +1,4 @@
+/** CMS management page for creating, editing, and publishing announcements. */
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import {
   Plus,

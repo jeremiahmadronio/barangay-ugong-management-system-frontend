@@ -1,3 +1,4 @@
+/** TypeScript types for system user accounts, roles, and custom permissions. */
 export interface User {
   id: string
   name: string

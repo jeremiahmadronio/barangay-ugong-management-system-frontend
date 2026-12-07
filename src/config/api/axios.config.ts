@@ -1,3 +1,4 @@
+/** Configured Axios instance with JWT interceptors and base URL setup. */
 import axios from 'axios'
 
 export const API_BASE_URL =

@@ -1,3 +1,4 @@
+/** Chronological timeline tab for BCPC case events. */
 import React from 'react'
 import {
   DetailTimelinePanel,

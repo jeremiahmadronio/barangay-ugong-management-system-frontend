@@ -1,3 +1,4 @@
+/** Modal for updating a resident's status (active, deceased, relocated, etc.). */
 import { useState, useEffect } from 'react'
 import { FormModal } from '@/components/ui/FormModal'
 import { residentService } from '@/config/api/residents/residents.service'

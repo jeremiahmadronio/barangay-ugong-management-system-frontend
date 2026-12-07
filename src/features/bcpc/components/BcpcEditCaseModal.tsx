@@ -1,3 +1,4 @@
+/** Modal for editing existing BCPC case intake information. */
 import React, { useState, useEffect, useRef } from 'react'
 import {
   X,

@@ -1,3 +1,4 @@
+/** API service for Executive / Office of the Captain dashboard metrics and summaries. */
 import { axiosInstance } from '../axios.config'
 import type {
   KapitanaDashboardKpiResponse,

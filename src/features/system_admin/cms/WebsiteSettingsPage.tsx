@@ -1,3 +1,4 @@
+/** CMS settings page for theme colors, branding, and site-wide configuration. */
 import React, { useState, useRef } from 'react';
 import { Image as ImageIcon, UploadCloud, Pencil, Save, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';

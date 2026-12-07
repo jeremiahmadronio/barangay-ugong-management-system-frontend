@@ -1,3 +1,4 @@
+/** API service for managing barangay officers and department assignments. */
 import { axiosInstance } from '../axios.config'
 import { http } from '../client'
 import type {

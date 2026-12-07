@@ -1,3 +1,4 @@
+/** Modal for configuring automatic retention and purge intervals for deleted records. */
 import { useState, useEffect } from 'react'
 import { FormModal } from '@/components/ui/FormModal'
 import { FormSection } from '@/components/ui/FormSection'

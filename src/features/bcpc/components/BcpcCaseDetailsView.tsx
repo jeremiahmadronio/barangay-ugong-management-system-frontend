@@ -1,3 +1,4 @@
+/** Full BCPC case detail view with tabs for overview, custody, referrals, interventions, notes, and timeline. */
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import {
   FileText,

@@ -1,3 +1,4 @@
+/** API service for BCPC cases, custody records, referrals, interventions, and reports. */
 import { http } from '../client'
 import { blotterService } from '../blotter/blotter.service'
 

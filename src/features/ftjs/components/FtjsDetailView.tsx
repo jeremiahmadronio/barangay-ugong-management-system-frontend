@@ -1,3 +1,4 @@
+/** Detail view for a First Time Job Seeker (FTJS) application with notes, timeline, and re-issuance tabs. */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Printer,

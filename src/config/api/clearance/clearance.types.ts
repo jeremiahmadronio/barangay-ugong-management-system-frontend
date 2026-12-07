@@ -1,3 +1,4 @@
+/** TypeScript types for issued clearances, templates, and filter parameters. */
 export interface TemplateOptionResponse {
   id: number
   certTitle: string

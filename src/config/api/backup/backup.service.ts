@@ -1,3 +1,4 @@
+/** API service for database backup creation, listing, download, and restore. */
 import { apiClient } from '@/config/api/apiClients';
 import type {
   BackupItem,

@@ -1,3 +1,4 @@
+/** Page wrapper for filing a new confidential VAWC complaint. */
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { VawcComplaintForm } from '@/components/ui/complaint_form/VawcComplaintForm'

@@ -1,3 +1,4 @@
+/** Public landing page About Us section with history, mission, and vision tabs. */
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Shield, Heart, Building } from "lucide-react";

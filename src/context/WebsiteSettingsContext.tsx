@@ -1,3 +1,4 @@
+/** React context providing public website CMS settings, theme colors, and live-edit state. */
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { settingsService } from '@/config/api/cms/cms.service'
 import { 

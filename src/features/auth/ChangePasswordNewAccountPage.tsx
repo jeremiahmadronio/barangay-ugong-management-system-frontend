@@ -1,3 +1,4 @@
+/** First-login forced password change page for newly created accounts. */
 import React, { useState } from "react";
 import { useNavigate, Link, useLocation } from "react-router-dom";
 import { Lock, Eye, EyeOff, Loader2, Check, X, ArrowLeft } from "lucide-react";

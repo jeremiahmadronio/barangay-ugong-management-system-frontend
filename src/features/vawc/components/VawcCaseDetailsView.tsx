@@ -1,3 +1,4 @@
+/** Full VAWC case detail view with overview, notes, referrals, BPO management, and timeline tabs. */
 import { useCallback, useEffect, useState, useMemo, useRef } from 'react'
 import {
   FileText,

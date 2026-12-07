@@ -1,3 +1,4 @@
+/** Public barangay officials organizational directory section. */
 import React, { useState, useEffect } from 'react';
 import { User, Loader2 } from 'lucide-react';
 import { officialService } from "@/config/api/cms/cms.service";

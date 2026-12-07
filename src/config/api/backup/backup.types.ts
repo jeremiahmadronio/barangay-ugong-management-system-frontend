@@ -1,3 +1,4 @@
+/** TypeScript types for database backup metadata and schedule settings. */
 export interface BackupItem {
   id?: number
   fileName: string

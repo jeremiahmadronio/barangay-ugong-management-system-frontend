@@ -1,3 +1,4 @@
+/** Modal form for creating a new department officer/staff user account. */
 import { useEffect, useMemo, useState, useRef } from 'react'
 import { Search, Check, AlertCircle, Loader2, CheckCircle2, XCircle, ChevronDown } from 'lucide-react'
 import { FormModal } from '@/components/ui/FormModal'

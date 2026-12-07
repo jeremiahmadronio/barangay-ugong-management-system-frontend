@@ -1,3 +1,4 @@
+/** TypeScript types for audit log entries, filters, and pagination. */
 export type AuditLogSeverity = "INFO" | "WARNING" | "CRITICAL" | string;
 
 export interface AuditLogResponse {

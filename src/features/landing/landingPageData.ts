@@ -1,3 +1,4 @@
+/** Default fallback content and static seed data for public landing page sections. */
 import type { LucideIcon } from "lucide-react";
 import {
   MapPin,

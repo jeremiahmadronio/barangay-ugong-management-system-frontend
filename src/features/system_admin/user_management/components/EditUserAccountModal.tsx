@@ -1,3 +1,4 @@
+/** Modal form for editing a user account's departments, permissions, and status. */
 import { useEffect, useMemo, useState, useRef } from 'react'
 import { Pencil, X, ChevronDown, Check } from 'lucide-react'
 import { FormModal }

@@ -1,3 +1,4 @@
+/** Main Clearance module router/page handling sub-views. */
 export { ClearanceDashboardPage } from './ClearanceDashboardPage'
 export { ClearanceIssuedPage } from './ClearanceIssuedPage'
 export { ClearanceIssuePage } from './ClearanceIssuePage'

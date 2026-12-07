@@ -1,3 +1,4 @@
+/** Slide-over drawer displaying system user account details. */
 import { useEffect, useState } from 'react'
 import { X, Edit3Icon, LockKeyholeIcon, Unlock, UserX, RotateCcw } from 'lucide-react'
 import { Badge } from '@/components/ui/table/Badge'

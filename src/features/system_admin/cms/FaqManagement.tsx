@@ -1,3 +1,4 @@
+/** CMS management page for managing public FAQ entries. */
 import { useState, useEffect, useMemo } from "react";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 import { settingsService } from '@/config/api/cms/cms.service'

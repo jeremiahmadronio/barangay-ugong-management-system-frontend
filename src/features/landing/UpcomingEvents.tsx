@@ -1,3 +1,4 @@
+/** Landing page upcoming barangay events preview section. */
 import { Link } from "react-router-dom";
 import { ArrowRight, MapPin, Clock } from "lucide-react";
 import { ScrollReveal, HoverCard } from "./MotionWrappers";

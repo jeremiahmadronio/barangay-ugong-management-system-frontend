@@ -1,3 +1,4 @@
+/** Public landing page hero banner section. */
 import { useWebsiteSettings } from "@/context/WebsiteSettingsContext";
 import { EditableText } from "@/components/EditableText";
 import { sharedService } from "@/config/api/shared_api/shared.service";

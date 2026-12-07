@@ -1,3 +1,4 @@
+/** Shared TypeScript interfaces used across multiple department APIs. */
 export interface Department {
   id: string | number
   name: string

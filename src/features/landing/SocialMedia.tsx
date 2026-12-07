@@ -1,3 +1,4 @@
+/** Landing page social media links and embeds section. */
 import { motion } from 'framer-motion';
 
 export const SocialMedia = () => {

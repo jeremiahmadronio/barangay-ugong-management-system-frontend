@@ -1,3 +1,4 @@
+/** API service for public website CMS settings, announcements, events, FAQs, and officials. */
 import { api } from '../apiClients'
 import type {
   Announcement,

@@ -1,3 +1,4 @@
+/** Main FTJS records listing page with sub-route views and detail navigation. */
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import {

@@ -1,3 +1,4 @@
+/** Standalone public map page wrapper. */
 import { useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Maps from './Maps';

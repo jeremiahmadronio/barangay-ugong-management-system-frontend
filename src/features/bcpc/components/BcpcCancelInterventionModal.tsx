@@ -1,3 +1,4 @@
+/** Modal for cancelling an active BCPC intervention with a required reason. */
 import React, { useState, useMemo } from 'react'
 import {
   X,

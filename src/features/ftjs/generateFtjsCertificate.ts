@@ -1,3 +1,4 @@
+/** Printable HTML/PDF generator for First Time Job Seeker certificates. */
 import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
 import { documentAssets, loadDocumentAsset } from '@/utils/documentAssets'
 

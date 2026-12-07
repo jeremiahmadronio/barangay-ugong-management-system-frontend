@@ -1,3 +1,4 @@
+/** Read-only modal displaying VAWC referral endorsement details. */
 import {
   X,
   Printer,

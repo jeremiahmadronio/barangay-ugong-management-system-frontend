@@ -1,3 +1,4 @@
+/** Panel for managing Lupon conciliation hearings and Pangkat attendance. */
 import { useState, useEffect, useCallback } from 'react'
 import {
   CalendarClock,

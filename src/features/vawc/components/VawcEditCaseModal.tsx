@@ -1,3 +1,4 @@
+/** Modal form for editing an existing VAWC case record. */
 import React, { useState, useEffect, useRef } from 'react'
 import {
   X,

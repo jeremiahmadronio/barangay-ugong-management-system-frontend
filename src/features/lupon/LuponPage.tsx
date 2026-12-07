@@ -1,3 +1,4 @@
+/** Main Lupon case files listing page with filters, stats, and detail view routing. */
 import { useState, useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {

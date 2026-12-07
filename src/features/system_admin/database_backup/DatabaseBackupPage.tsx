@@ -1,3 +1,4 @@
+/** System Admin database backup and restore management page. */
 import React, { useState, useEffect, useMemo } from 'react'
 import {
   Download,

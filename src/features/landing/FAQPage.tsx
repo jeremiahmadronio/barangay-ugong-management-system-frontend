@@ -1,3 +1,4 @@
+/** Public Frequently Asked Questions (FAQ) page with category filters. */
 import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, X, MessageCircle, Search, HelpCircle, ChevronDown, Check } from "lucide-react";

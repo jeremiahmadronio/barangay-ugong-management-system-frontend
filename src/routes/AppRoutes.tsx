@@ -1,3 +1,4 @@
+/** Central React Router route definitions for public, auth, and protected department pages. */
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { MainLayout } from '@/layouts/MainLayout'
 import { PublicLayout } from '@/layouts/PublicLayout'

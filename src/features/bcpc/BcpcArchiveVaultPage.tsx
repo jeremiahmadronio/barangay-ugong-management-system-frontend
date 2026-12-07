@@ -1,3 +1,4 @@
+/** BCPC archive and recycle bin page with restore and permanent delete actions. */
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import {
   Archive,

@@ -1,3 +1,4 @@
+/** Printable HTML/PDF generator for VAWC inter-agency referral letters. */
 import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
 import { documentAssets, loadDocumentAsset } from '@/utils/documentAssets'
 

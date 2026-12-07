@@ -1,3 +1,4 @@
+/** Intake and issuance form for First Time Job Seeker (RA 11261) applications. */
 import { useState, useCallback, useEffect, useRef, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { PageHeader } from '@/components/ui/PageHeader'

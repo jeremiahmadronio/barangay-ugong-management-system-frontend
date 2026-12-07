@@ -1,3 +1,4 @@
+/** Officer directory and management page for registering and updating barangay officers. */
 import { useState, useEffect, useMemo, useCallback } from 'react'
 import {
   ShieldCheck,

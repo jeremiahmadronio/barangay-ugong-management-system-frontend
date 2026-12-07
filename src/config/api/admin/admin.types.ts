@@ -1,3 +1,4 @@
+/** TypeScript interfaces for Barangay Admin API responses and payloads. */
 export interface AdminDashboardData {
   totalUsers: number
   totalResidents: number

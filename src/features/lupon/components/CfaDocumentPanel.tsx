@@ -1,3 +1,4 @@
+/** Certificate to File Action (CFA) tab panel for Lupon cases. */
 import React, { useState, useEffect } from 'react'
 import { Printer, Loader2, Download } from 'lucide-react'
 import type { BlotterBackendResponse } from '@/config/api/blotter/blotter.types'

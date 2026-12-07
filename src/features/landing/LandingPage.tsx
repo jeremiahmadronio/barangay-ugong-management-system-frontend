@@ -1,3 +1,4 @@
+/** Main public landing page assembling hero, stats, services, announcements, and officials. */
 import { useRef, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { Hero } from "./Hero";

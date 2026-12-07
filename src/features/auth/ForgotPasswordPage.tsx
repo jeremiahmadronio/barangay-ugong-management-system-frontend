@@ -1,3 +1,4 @@
+/** Forgot password request page for sending a reset verification code. */
 import React, { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { Mail, ArrowLeft, Loader2 } from 'lucide-react'

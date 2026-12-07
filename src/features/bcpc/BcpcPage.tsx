@@ -1,3 +1,4 @@
+/** Main BCPC case files listing page with filters, stats, and detail view routing. */
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import {

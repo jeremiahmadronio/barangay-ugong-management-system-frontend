@@ -1,3 +1,4 @@
+/** VAWC operational dashboard with KPI cards, trends, and active BPO overview. */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {

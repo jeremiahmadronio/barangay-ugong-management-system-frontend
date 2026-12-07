@@ -1,3 +1,4 @@
+/** CMS management page for managing upcoming public barangay events. */
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 import { settingsService } from '@/config/api/cms/cms.service'

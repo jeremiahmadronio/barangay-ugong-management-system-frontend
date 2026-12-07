@@ -1,3 +1,4 @@
+/** Modal for choosing account type (Admin vs Officer/Staff) before creating a user. */
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 

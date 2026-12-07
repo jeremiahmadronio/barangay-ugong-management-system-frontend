@@ -1,3 +1,4 @@
+/** Barangay Admin user management page for viewing and managing staff accounts. */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   Users,

@@ -1,3 +1,4 @@
+/** API service for Blotter cases, hearings, notes, files, archive, and reports. */
 import { http } from '../client'
 import type { ComplaintFormData } from '@/components/ui/complaint_form/types'
 import { DEFAULT_EVIDENCE_ITEMS } from '@/components/ui/complaint_form/ComplaintEvidenceGrid'

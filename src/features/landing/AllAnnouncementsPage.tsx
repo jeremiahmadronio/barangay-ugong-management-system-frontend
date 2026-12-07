@@ -1,3 +1,4 @@
+/** Public page listing all barangay announcements with search and filters. */
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";

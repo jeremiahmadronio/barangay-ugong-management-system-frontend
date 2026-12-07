@@ -1,3 +1,4 @@
+/** Public website top navigation bar with search and responsive mobile menu. */
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X, Calendar, Search, FileText, Bell, MessageCircle } from "lucide-react";

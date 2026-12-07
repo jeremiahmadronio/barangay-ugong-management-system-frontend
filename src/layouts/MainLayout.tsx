@@ -1,3 +1,4 @@
+/** Main authenticated application shell with sidebar, top bar, mobile nav, and outlet. */
 import { useState, useEffect, useRef } from 'react'
 import { Outlet, useNavigate } from 'react-router-dom'
 import { Sidebar } from '@/layouts/Sidebar'

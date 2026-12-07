@@ -1,3 +1,4 @@
+/** Full-page detail view for a system user account and its permissions. */
 import { useEffect, useState, useMemo } from 'react'
 import {
   Edit3Icon,

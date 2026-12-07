@@ -1,3 +1,4 @@
+/** Public detail page showing requirements and steps for a barangay service. */
 import { useEffect, useState } from "react";
 import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";

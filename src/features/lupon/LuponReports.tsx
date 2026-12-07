@@ -1,3 +1,4 @@
+/** Lupon analytics and reports page with charts and Excel export. */
 import React, { useState, useEffect, useCallback } from 'react'
 import {
   Scale,

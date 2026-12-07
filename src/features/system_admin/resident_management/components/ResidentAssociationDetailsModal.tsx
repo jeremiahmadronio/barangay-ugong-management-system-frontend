@@ -1,3 +1,4 @@
+/** Modal displaying details of a linked family/household relative. */
 import { DetailsModal } from '@/components/ui/DetailsModal'
 import { DetailInfoCard } from '@/components/ui/details/DetailInfoCard'
 import { ExternalLink } from 'lucide-react'

@@ -1,3 +1,4 @@
+/** Blotter archive and recycle bin page. */
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import {
   Archive,

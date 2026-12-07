@@ -1,3 +1,4 @@
+/** Utility for exporting VAWC report data to an Excel workbook. */
 import ExcelJS from 'exceljs'
 import { formatDate, maskConfidentialName } from '@/utils/formatters'
 import type {

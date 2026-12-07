@@ -1,3 +1,4 @@
+/** Page wrapper for filing a Formal Blotter Complaint. */
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { FormalComplaintForm } from '@/components/ui/complaint_form/FormalComplaintForm'

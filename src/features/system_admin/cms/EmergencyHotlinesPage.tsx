@@ -1,3 +1,4 @@
+/** CMS management page for maintaining public emergency hotline numbers. */
 import React, { useState, useEffect, useMemo } from 'react';
 import { Phone, Plus, Trash2, Pencil, Shield, Flame, Ambulance } from 'lucide-react';
 import { useWebsiteSettings } from '../../../context/WebsiteSettingsContext';

@@ -1,3 +1,4 @@
+/** TypeScript types for CMS content entities and website settings. */
 export interface Announcement {
   id: number
   title: string

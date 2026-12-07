@@ -1,3 +1,4 @@
+/** Blotter operational dashboard with KPIs, trend charts, and upcoming mediations. */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {

@@ -1,3 +1,4 @@
+/** TypeScript types for BCPC case records, assessments, and referrals. */
 export interface BcpcDashboardKpiResponse {
   weekStartDate: string
   weekEndDate: string

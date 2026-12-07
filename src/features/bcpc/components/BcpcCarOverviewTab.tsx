@@ -1,3 +1,4 @@
+/** Overview tab displaying Child at Risk (CAR) assessment and intake details. */
 import React from 'react'
 import {
   FileText,

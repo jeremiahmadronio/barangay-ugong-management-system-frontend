@@ -1,3 +1,4 @@
+/** Reusable Framer Motion animation wrappers for landing page sections. */
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 

@@ -1,3 +1,4 @@
+/** CMS management page for managing public Barangay Officials profiles. */
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { officialService } from '@/config/api/cms/cms.service'
 import { sharedService } from '@/config/api/shared_api/shared.service'

@@ -1,3 +1,4 @@
+/** Page wrapper for the Barangay Clearance issuance workflow. */
 import { ClearanceForm } from './ClearanceForm'
 import { useUserPermissions } from '@/hooks/useUserPermissions'
 import { PermissionDeniedPage } from '@/components/ui/PermissionDeniedPage'

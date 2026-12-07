@@ -1,3 +1,4 @@
+/** Full Lupon case detail view with overview, conciliation hearings, notes, timeline, and CFA tabs. */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FileSearch, RotateCcw } from "lucide-react";
 import { DetailActionButton } from "@/components/ui/details/DetailActionButton";

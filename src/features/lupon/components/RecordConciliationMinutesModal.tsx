@@ -1,3 +1,4 @@
+/** Modal for recording Lupon conciliation hearing minutes and Pangkat attendance. */
 import React, { useState, useEffect } from 'react'
 import {
   X,

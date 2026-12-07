@@ -1,3 +1,4 @@
+/** API service for VAWC cases, BPO management, referrals, notes, and reports. */
 import { http } from '../client'
 import type {
   TimelineEventResponse,

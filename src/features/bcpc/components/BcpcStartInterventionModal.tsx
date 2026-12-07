@@ -1,3 +1,4 @@
+/** Modal form for initiating a new BCPC intervention program. */
 import React, { useState, useEffect } from 'react'
 import {
   X,

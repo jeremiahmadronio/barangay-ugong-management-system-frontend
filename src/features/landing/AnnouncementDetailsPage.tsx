@@ -1,3 +1,4 @@
+/** Public detail page for viewing a single barangay announcement. */
 import { useState, useEffect, useRef } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";

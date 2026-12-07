@@ -1,3 +1,4 @@
+/** User login page supporting credential authentication and MFA redirection. */
 import React, { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { Eye, EyeOff, Loader2, ArrowLeft } from 'lucide-react'

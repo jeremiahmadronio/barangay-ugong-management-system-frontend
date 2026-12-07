@@ -1,3 +1,4 @@
+/** Full Blotter case detail view with overview, mediation hearings, notes, and timeline tabs. */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Edit3, FileSearch, RotateCcw, AlertTriangle, Check, Clock, FileText } from "lucide-react";
 import { DetailActionButton } from "@/components/ui/details/DetailActionButton";

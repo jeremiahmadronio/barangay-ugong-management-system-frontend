@@ -1,3 +1,4 @@
+/** TypeScript types for officer profiles, options, and create/update requests. */
 export interface OfficerOption {
   id: number
   personId: number

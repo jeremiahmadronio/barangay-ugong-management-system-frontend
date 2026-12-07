@@ -1,3 +1,4 @@
+/** Public barangay events calendar page with monthly grid and event details. */
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { eventService } from "@/config/api/cms/cms.service";

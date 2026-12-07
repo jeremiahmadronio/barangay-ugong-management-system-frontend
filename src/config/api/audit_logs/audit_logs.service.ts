@@ -1,3 +1,4 @@
+/** API service for fetching and filtering system audit logs. */
 import { http } from '../client'
 import type {
   AuditLogListParams,

@@ -1,3 +1,4 @@
+/** Full-page detail view for a barangay officer profile. */
 import { useState, useEffect } from 'react'
 import {
   Edit3Icon,

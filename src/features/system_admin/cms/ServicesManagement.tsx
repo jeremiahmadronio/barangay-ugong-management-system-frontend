@@ -1,3 +1,4 @@
+/** CMS management page for managing public barangay services and requirements. */
 import React, { useState, useEffect, useMemo, useCallback } from 'react'
 import {
   Plus,

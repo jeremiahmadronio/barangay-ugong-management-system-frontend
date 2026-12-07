@@ -1,3 +1,4 @@
+/** FTJS analytics and reports page with charts and Excel export. */
 import { useAuth } from '@/hooks/useAuth'
 import {
   getEducationInsight,

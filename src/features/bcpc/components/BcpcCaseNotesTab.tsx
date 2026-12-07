@@ -1,3 +1,4 @@
+/** Case notes tab wrapper for BCPC case records. */
 import React from 'react'
 import {
   DetailCaseNotesPanel,

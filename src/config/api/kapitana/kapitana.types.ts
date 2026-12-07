@@ -1,3 +1,4 @@
+/** TypeScript types for Kapitana executive dashboard KPIs and breakdowns. */
 export interface KapitanaDepartmentMetrics {
   department: string
   activeCases: number

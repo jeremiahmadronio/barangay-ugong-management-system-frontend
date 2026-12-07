@@ -1,3 +1,4 @@
+/** API service for First Time Job Seeker (FTJS) applications, re-issuance, notes, and archive. */
 import { axiosInstance } from '@/config/api/axios.config'
 import type {
   FtjsRequestEntryPayload,

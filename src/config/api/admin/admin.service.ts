@@ -1,3 +1,4 @@
+/** API service for Barangay Admin dashboard KPIs, archive vault, and system overview. */
 import { axiosInstance } from '../axios.config'
 import type {
   AdminDashboardData,

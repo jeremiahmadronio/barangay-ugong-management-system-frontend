@@ -1,3 +1,4 @@
+/** System Admin dashboard displaying system health, user/resident growth, and recent actions. */
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { StatsCards, type StatCard } from '@/components/ui/StatsCards'

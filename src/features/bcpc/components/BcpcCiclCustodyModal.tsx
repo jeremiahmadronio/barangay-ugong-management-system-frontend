@@ -1,3 +1,4 @@
+/** Modal for recording CICL custody and turnover details. */
 import React, { useState } from 'react'
 import { X, FileText, Loader2, Calendar, Clock } from 'lucide-react'
 import type { BcpcCustodyLog, UpdateCiclCustodyPayload } from '@/config/api/bcpc/bcpc.types'

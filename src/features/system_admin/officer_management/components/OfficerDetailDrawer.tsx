@@ -1,3 +1,4 @@
+/** Slide-over drawer displaying barangay officer profile details. */
 import { X, Edit3Icon, UserX, RotateCcw, Building2 } from 'lucide-react'
 import { Badge } from '@/components/ui/table/Badge'
 import { DetailHeader } from '@/components/ui/details/DetailHeader'

@@ -1,3 +1,4 @@
+/** Modal for cancelling a pending BCPC inter-agency referral. */
 import React, { useState, useMemo } from 'react'
 import {
   X,

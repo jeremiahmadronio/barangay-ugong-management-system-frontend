@@ -1,3 +1,4 @@
+/** Floating mobile bottom navigation bar and drawer for small screens. */
 import { useState, useEffect } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'

@@ -1,3 +1,4 @@
+/** Read-only modal displaying recorded BCPC custody and turnover details. */
 import React, { useState } from 'react'
 import {
   X,

@@ -1,3 +1,4 @@
+/** Page wrapper for filing a For the Record blotter entry. */
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ForTheRecordForm } from '@/components/ui/complaint_form/ForTheRecordForm'

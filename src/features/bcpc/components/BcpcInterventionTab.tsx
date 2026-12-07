@@ -1,3 +1,4 @@
+/** Intervention and monitoring tab for tracking BCPC diversion/guidance plans. */
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import {
   ClipboardList,

@@ -1,3 +1,4 @@
+/** TypeScript types for VAWC case records, BPO details, and referral feedback. */
 export interface VawcDashboardKpiResponse {
   weekStartDate: string
   weekEndDate: string

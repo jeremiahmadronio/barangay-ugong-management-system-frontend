@@ -1,3 +1,4 @@
+/** Hook for managing confirmation and feedback dialog states and props. */
 import { useState, useCallback } from 'react'
 
 export type ConfirmationTone = 'default' | 'warning' | 'danger' | 'emerald' | 'primary' | 'rose' | 'sky'

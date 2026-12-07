@@ -1,3 +1,4 @@
+/** Utility for exporting Clearance report data to an Excel workbook. */
 import ExcelJS from 'exceljs'
 import { formatDate } from '@/utils/formatters'
 import type {

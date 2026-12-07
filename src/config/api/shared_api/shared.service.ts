@@ -1,3 +1,4 @@
+/** Shared API helpers for file blob previews, departments, and common lookups. */
 import { API_BASE_URL, axiosInstance } from '@/config/api/axios.config'
 import type {
   BarangayInfo,

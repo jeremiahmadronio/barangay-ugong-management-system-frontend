@@ -1,3 +1,4 @@
+/** System Admin user accounts management page. */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   Users,

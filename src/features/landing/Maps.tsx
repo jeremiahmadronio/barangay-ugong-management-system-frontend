@@ -1,3 +1,4 @@
+/** Interactive/embedded Barangay Ugong location map component. */
 import { useState} from 'react';
 import { GoogleMap, useJsApiLoader, Polyline, Marker } from '@react-google-maps/api';
 

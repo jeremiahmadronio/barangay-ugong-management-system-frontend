@@ -1,3 +1,4 @@
+/** Formal Blotter complaint filing page. */
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {

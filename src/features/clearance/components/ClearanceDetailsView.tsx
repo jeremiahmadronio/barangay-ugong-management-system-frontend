@@ -1,3 +1,4 @@
+/** Detail view for an issued Barangay Clearance record with preview and print actions. */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,

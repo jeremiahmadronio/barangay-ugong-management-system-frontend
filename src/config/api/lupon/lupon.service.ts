@@ -1,3 +1,4 @@
+/** API service for Lupong Tagapamayapa cases, pangkat members, conciliations, and reports. */
 import { http } from '../client'
 import { axiosInstance } from '../axios.config'
 import { blotterService } from '../blotter/blotter.service'

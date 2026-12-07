@@ -1,3 +1,4 @@
+/** Shared layout wrapper for authentication pages (login, MFA, password reset). */
 import React from 'react'
 import { sharedService } from '@/config/api/shared_api/shared.service'
 

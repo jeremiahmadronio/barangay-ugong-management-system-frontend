@@ -1,3 +1,4 @@
+/** Verification code entry page for the password reset flow. */
 import React, { useEffect, useState, useRef } from 'react'
 import { useNavigate, Link, useLocation } from 'react-router-dom'
 import { Loader2, ArrowLeft } from 'lucide-react'

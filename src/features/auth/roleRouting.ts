@@ -1,3 +1,4 @@
+/** Helper mapping authenticated user roles and departments to their default landing route. */
 import type { UserRole } from '@/types'
 
 export function getRoleAndRouteFromBackend(

@@ -1,3 +1,4 @@
+/** Floating CMS live-edit toolbar shown to admins when editing public page text. */
 import React, { useState } from 'react';
 import { useWebsiteSettings } from "@/context/WebsiteSettingsContext";
 import { Save, X, Edit3, Loader2, CheckCircle, AlertTriangle } from 'lucide-react';

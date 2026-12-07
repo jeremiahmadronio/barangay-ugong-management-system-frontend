@@ -1,3 +1,4 @@
+/** Landing page key barangay statistics banner. */
 import React, { useEffect, useState, useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { statsItems } from "./landingPageData";

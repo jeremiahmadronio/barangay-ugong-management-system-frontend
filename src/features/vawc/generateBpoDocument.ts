@@ -1,3 +1,4 @@
+/** Printable HTML/PDF generator for Barangay Protection Order (BPO) certificates. */
 import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
 import { documentAssets, loadDocumentAsset } from '@/utils/documentAssets'
 

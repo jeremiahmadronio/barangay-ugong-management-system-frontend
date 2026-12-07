@@ -1,3 +1,4 @@
+/** API service for Resident Directory CRUD, search, and family lineage queries. */
 import { axiosInstance } from '../axios.config'
 import { http } from '../client'
 import type {

@@ -1,3 +1,4 @@
+/** Public website footer with quick links, document types, and contact info. */
 import React, { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Clock, MapPin, Phone, Mail, ChevronUp, ExternalLink } from "lucide-react";

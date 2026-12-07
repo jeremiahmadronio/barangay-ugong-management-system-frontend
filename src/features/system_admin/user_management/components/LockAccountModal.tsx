@@ -1,3 +1,4 @@
+/** Modal for locking or unlocking a user account with remarks. */
 import { useState } from 'react'
 import { FormModal } from '@/components/ui/FormModal'
 

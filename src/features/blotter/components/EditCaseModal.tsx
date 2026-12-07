@@ -1,3 +1,4 @@
+/** Modal for editing existing Blotter case details and parties. */
 import React, { useState, useEffect, useRef } from 'react'
 import {
   X,

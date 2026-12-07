@@ -1,3 +1,4 @@
+/** Modal displaying full metadata and payload diff for a single audit log entry. */
 import { useMemo } from 'react'
 import {
   ArrowRightLeft,

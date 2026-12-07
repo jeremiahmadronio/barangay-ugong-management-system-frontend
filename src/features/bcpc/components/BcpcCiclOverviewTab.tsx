@@ -1,3 +1,4 @@
+/** Overview tab displaying Child in Conflict with the Law (CICL) case details. */
 import React from 'react'
 import {
   FileText,

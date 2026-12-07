@@ -1,3 +1,4 @@
+/** Clearance analytics and reports page with charts and Excel export. */
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import {
   FileText,

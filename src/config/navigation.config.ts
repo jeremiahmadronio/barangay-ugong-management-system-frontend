@@ -1,3 +1,4 @@
+/** Role-based sidebar and mobile navigation menu definitions. */
 import type { ComponentType } from 'react'
 import type { UserRole } from '@/types'
 import {

@@ -1,3 +1,4 @@
+/** User account settings page for profile info, password change, and MFA/TOTP setup. */
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import {
