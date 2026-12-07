@@ -1,3 +1,4 @@
+# SerbisyoKo Frontend
 
 **SerbisyoKo: A Web-Based Barangay Operations Management System** for Barangay Ugong, Valenzuela City.
 
@@ -56,7 +57,7 @@ Residents do not have accounts; only authorized barangay personnel can sign in.
 
 ## Getting Started
 
-**Requirements:** Node.js 20+ (with npm) and a running instance of the [UgongConnect Backend](https://github.com/jeremiahmadronio/barangay-ugong-management-system-backend).
+**Requirements:** Node.js 20+ (with npm) and a running instance of the [SerbisyoKo Backend](https://github.com/jeremiahmadronio/barangay-ugong-management-system-backend).
 
 ### 1. Clone and install
 
@@ -123,7 +124,7 @@ flowchart LR
     U[Browser] --> R[React SPA<br/>Routes & Features]
     R --> C[Context & Hooks<br/>Auth / Permissions / CMS]
     R --> A[API Services<br/>src/config/api/*]
-    A -->|HTTPS + JWT Bearer| B[UgongConnect Backend<br/>Spring Boot REST API]
+    A -->|HTTPS + JWT Bearer| B[SerbisyoKo Backend<br/>Spring Boot REST API]
 ```
 
 Each frontend module talks to its corresponding backend controller through typed service modules under `src/config/api/`:
